@@ -36,7 +36,12 @@ export function RecentPayments({ payments, selectedPaymentId, onSelect }: Props)
             >
               <span className="payment-row__identity">
                 <strong>{payment.beneficiaryName}</strong>
-                <span>{shortId(payment.paymentId)} at {timeLabel(payment.createdAt)}</span>
+                <span>
+                  {shortId(payment.paymentId)} at {timeLabel(payment.createdAt)}
+                  {payment.sourceSystem === "teller-import" && (
+                    <span className="legacy-chip">Teller 1996</span>
+                  )}
+                </span>
               </span>
               <span className="payment-row__amount">{payment.amount.display}</span>
               <StateMark state={payment.state} />

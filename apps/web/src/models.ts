@@ -33,6 +33,28 @@ export interface Payment {
   createdAt: string;
   updatedAt: string;
   idempotentReplay: boolean;
+  sourceSystem: "payment-control" | "teller-import";
+  legacyReference: string | null;
+  schemaRev: number;
+}
+
+export type DependencyState = "up" | "down";
+
+export interface ServiceStatus {
+  status: DependencyState;
+  detail: string;
+}
+
+export interface PlatformHealth {
+  fictional: boolean;
+  services: Record<string, ServiceStatus>;
+  bus: {
+    transport: string;
+    events: number;
+    deliveries: Record<string, number>;
+    consumers: Record<string, Record<string, number>>;
+  } | null;
+  degraded: string[];
 }
 
 export interface EventRecord {
@@ -116,4 +138,5 @@ export interface PaymentDetail {
   events: EventRecord[];
   journal: Journal | null;
   reconciliation: Reconciliation | null;
+  dependencies?: Record<string, DependencyState>;
 }

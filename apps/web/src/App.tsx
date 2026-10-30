@@ -7,13 +7,14 @@ import {
   WarningDiamond,
 } from "@phosphor-icons/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ApiError, loadBootstrap, loadPayment } from "./api";
+import { ApiError, loadBootstrap, loadPayment, loadPlatformHealth } from "./api";
 import { ChangeBriefs } from "./components/ChangeBriefs";
 import { ExceptionQueue } from "./components/ExceptionQueue";
 import { PaymentForm } from "./components/PaymentForm";
 import { ProofLane } from "./components/ProofLane";
 import { RecentPayments } from "./components/RecentPayments";
-import type { Bootstrap, Payment, PaymentDetail, Role, View } from "./models";
+import { ServiceBoard } from "./components/ServiceBoard";
+import type { Bootstrap, Payment, PaymentDetail, PlatformHealth, Role, View } from "./models";
 
 const navigation: Array<{ view: View; label: string; icon: typeof PlusCircle }> = [
   { view: "initiate", label: "Initiate", icon: PlusCircle },
@@ -31,6 +32,7 @@ export function App() {
   const [role, setRole] = useState<Role>("operator");
   const [view, setView] = useState<View>(viewFromUrl);
   const [bootstrap, setBootstrap] = useState<Bootstrap | null>(null);
+  const [platformHealth, setPlatformHealth] = useState<PlatformHealth | null>(null);
   const [selectedPaymentId, setSelectedPaymentId] = useState<string | null>(null);
   const [detail, setDetail] = useState<PaymentDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -48,6 +50,11 @@ export function App() {
     const result = await loadBootstrap(role);
     setBootstrap(result);
     setSelectedPaymentId((current) => current ?? result.payments[0]?.paymentId ?? null);
+    // The service board is diagnosis context: its failure must never block
+    // the workbench, so it degrades to an offline notice instead of an error.
+    loadPlatformHealth(role)
+      .then(setPlatformHealth)
+      .catch(() => setPlatformHealth(null));
     return result;
   }, [role]);
 
@@ -171,6 +178,8 @@ export function App() {
           );
         })}
       </nav>
+
+      <ServiceBoard health={platformHealth} loading={loading} />
 
       <main className="main-content">
         {error && (

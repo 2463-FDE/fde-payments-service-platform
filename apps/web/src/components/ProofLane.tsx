@@ -37,6 +37,8 @@ export function ProofLane({ detail, loading, role, onRefresh }: Props) {
 
   const retryEvent = detail.events.find((event) => event.status === "retry");
   const replayable = detail.events.find((event) => event.topic === "payment.created.v1");
+  const isLegacy = detail.payment.sourceSystem === "teller-import";
+  const down = (service: string) => detail?.dependencies?.[service] === "down";
 
   async function perform(action: () => Promise<unknown>, success: string) {
     setActionState("loading");
@@ -70,6 +72,14 @@ export function ProofLane({ detail, loading, role, onRefresh }: Props) {
           <div><dt>Memo</dt><dd>{detail.payment.memoDisplay || "No memo supplied"}</dd></div>
           <div><dt>Idempotency</dt><dd>{shortId(detail.payment.idempotencyKey)}</dd></div>
         </dl>
+        {isLegacy && (
+          <p className="legacy-note">
+            Teller import {detail.payment.legacyReference} (schema rev {detail.payment.schemaRev}),
+            batch TLR-EXPORT-1996-11. This record is frozen history from the retired teller
+            system: its journal was archived to microfiche before the cutover and it can never
+            change state or emit events.
+          </p>
+        )}
         {(retryEvent || replayable) && (
           <div className="evidence-actions">
             {retryEvent && (
@@ -110,6 +120,21 @@ export function ProofLane({ detail, loading, role, onRefresh }: Props) {
           </div>
           <FileMagnifyingGlass aria-hidden="true" weight="duotone" className="panel-icon" />
         </div>
+        {down("event-bus") && (
+          <div className="empty-state empty-state--offline" role="status">
+            <strong>Event bus unreachable.</strong>
+            <span>
+              Delivery evidence is owned by the event-bus process. Restart it with
+              scripts/launch_platform.py --only event-bus.
+            </span>
+          </div>
+        )}
+        {!down("event-bus") && isLegacy && detail.events.length === 0 && (
+          <div className="empty-state">
+            <strong>No events exist for this docket.</strong>
+            <span>The teller import predates the event-driven platform.</span>
+          </div>
+        )}
         <ol className="event-lane">
           {detail.events.map((event) => (
             <li key={event.eventId} className="event-step" data-status={event.status}>
@@ -156,6 +181,19 @@ export function ProofLane({ detail, loading, role, onRefresh }: Props) {
                 <tfoot><tr><th colSpan={2}>Balanced</th><td>{detail.journal.balanced ? "Yes" : "No"}</td></tr></tfoot>
               </table>
             </div>
+          ) : down("ledger") ? (
+            <div className="empty-state empty-state--offline" role="status">
+              <strong>Ledger service unreachable.</strong>
+              <span>
+                The journal store belongs to the ledger process. Restart it with
+                scripts/launch_platform.py --only ledger; pending deliveries catch up.
+              </span>
+            </div>
+          ) : isLegacy ? (
+            <div className="empty-state">
+              <strong>Journal archived to microfiche.</strong>
+              <span>Teller journals never migrated into the ledger service.</span>
+            </div>
           ) : (
             <div className="empty-state">
               <strong>No journal posted.</strong>
@@ -185,6 +223,22 @@ export function ProofLane({ detail, loading, role, onRefresh }: Props) {
               {detail.reconciliation.resolutionNoteDisplay && (
                 <p className="resolution-note">Resolution: {detail.reconciliation.resolutionNoteDisplay}</p>
               )}
+            </div>
+          ) : down("reconciliation") ? (
+            <div className="empty-state empty-state--offline" role="status">
+              <strong>Reconciliation service unreachable.</strong>
+              <span>
+                Clearing comparisons belong to the reconciliation process. Restart it with
+                scripts/launch_platform.py --only reconciliation.
+              </span>
+            </div>
+          ) : isLegacy ? (
+            <div className="empty-state">
+              <strong>No clearing record exists.</strong>
+              <span>
+                The teller import predates the reconciliation service; its flagged mismatch was
+                never carried over.
+              </span>
             </div>
           ) : (
             <div className="empty-state">

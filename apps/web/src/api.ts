@@ -2,6 +2,7 @@ import type {
   Bootstrap,
   Payment,
   PaymentDetail,
+  PlatformHealth,
   Reconciliation,
   Role,
   Simulation,
@@ -34,6 +35,10 @@ export function loadBootstrap(role: Role): Promise<Bootstrap> {
 
 export function loadPayment(paymentId: string, role: Role): Promise<PaymentDetail> {
   return request<PaymentDetail>(`/api/payments/${paymentId}`, role);
+}
+
+export function loadPlatformHealth(role: Role): Promise<PlatformHealth> {
+  return request<PlatformHealth>("/api/platform/health", role);
 }
 
 export interface CreatePaymentInput {

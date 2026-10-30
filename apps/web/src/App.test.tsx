@@ -2,7 +2,7 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
-import { bootstrapFixture, paymentDetailFixture } from "./test/fixtures";
+import { bootstrapFixture, paymentDetailFixture, platformHealthFixture } from "./test/fixtures";
 
 function jsonResponse(payload: unknown, status = 200): Response {
   return new Response(JSON.stringify(payload), {
@@ -19,6 +19,7 @@ describe("Morrowfield app shell", () => {
       vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
         const url = String(input);
         if (url.includes("/api/bootstrap")) return jsonResponse(bootstrapFixture);
+        if (url.includes("/api/platform/health")) return jsonResponse(platformHealthFixture);
         if (url.endsWith("/api/payments") && init?.method === "POST") {
           return jsonResponse(paymentDetailFixture.payment, 201);
         }
@@ -56,6 +57,14 @@ describe("Morrowfield app shell", () => {
     expect(await screen.findByRole("heading", { name: "Payment proof lane" })).toBeInTheDocument();
     expect(screen.getByText("Harbor Tool Supply")).toBeInTheDocument();
     expect(new URLSearchParams(window.location.search).get("view")).toBe("proof");
+  });
+
+  it("shows the four local processes on the service board", async () => {
+    render(<App />);
+    expect(await screen.findByLabelText("Local service processes")).toBeInTheDocument();
+    expect(screen.getByText("Ledger")).toBeInTheDocument();
+    expect(screen.getByText("Event bus")).toBeInTheDocument();
+    expect(screen.getByText(/bus idle/)).toBeInTheDocument();
   });
 
   it("stores the selected task in the URL", async () => {
