@@ -1,0 +1,40 @@
+{
+  "id": "CR-007",
+  "week": 7,
+  "fictional": true,
+  "title": "Make cloud placement reviewable before anything is created",
+  "requester": {"name": "Rina Solberg", "role": "platform lead", "fictional": true},
+  "sourceObjectives": [
+    "Terraform plan discipline, modules, state, AWS and GCP providers",
+    "Ansible inventory, playbooks, idempotency and CI plan review"
+  ],
+  "request": "Design AWS, GCP and Both profiles for the same service boundaries. Produce plan-only evidence and a configuration path. Do not apply infrastructure.",
+  "constraints": [
+    "No cloud credentials or spend",
+    "No remote state is created",
+    "Local execution remains the supported first-days path"
+  ],
+  "ambiguity": [
+    "Choose the smallest provider resources that preserve the teaching objective",
+    "Define state boundaries and secret references",
+    "Explain cross-cloud egress and operational ownership in the Both profile"
+  ],
+  "pushback": "Finance asks whether maintaining two provider paths doubles the support burden.",
+  "simulatedReply": {
+    "availableAfterSeconds": 120,
+    "from": "Dale Okafor, technology finance partner (fictional)",
+    "body": "Show the cost and ownership assumptions behind each profile. A diagram without a plan diff is not enough."
+  },
+  "formativeCoaching": [
+    "Keep provider modules parallel only where the capability is genuinely equivalent",
+    "Treat plan output as evidence, not authorization to apply",
+    "Make teardown and drift responsibilities explicit"
+  ],
+  "acceptanceEvidence": [
+    "Validated Terraform configuration for AWS, GCP and Both",
+    "Saved plan summaries with no apply",
+    "Ansible check-mode evidence",
+    "Placement memo covering egress, state and ownership"
+  ],
+  "ownerSeams": ["platform profile", "service configuration", "shared CI policy"]
+}

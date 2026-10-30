@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/morrowfield/deployment-profile.schema.json",
+  "title": "Planned cloud placement profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "plannedOnly", "curriculumWeek", "services", "eventing", "state", "evidenceRequired"],
+  "properties": {
+    "profile": {"enum": ["aws", "gcp", "both"]},
+    "plannedOnly": {"const": true},
+    "curriculumWeek": {"const": 7},
+    "services": {"type": "array", "items": {"type": "object"}},
+    "eventing": {"type": "object"},
+    "state": {"type": "object"},
+    "evidenceRequired": {"type": "array", "items": {"type": "string"}}
+  }
+}

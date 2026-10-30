@@ -1,0 +1,22 @@
+{
+  "profile": "both",
+  "plannedOnly": true,
+  "curriculumWeek": 7,
+  "services": [
+    {"boundary": "payment producer", "candidate": "AWS placement", "implemented": false},
+    {"boundary": "ledger and reconciliation consumers", "candidate": "GCP placement", "implemented": false}
+  ],
+  "eventing": {
+    "candidate": "cross-cloud Kafka-compatible path",
+    "implemented": false,
+    "weekIntroduced": 6,
+    "requiredDecision": "egress, identity, ordering and failure ownership"
+  },
+  "state": {"candidate": "service-owned stores in each provider", "implemented": false},
+  "evidenceRequired": [
+    "separate provider plan summaries without apply",
+    "egress and data-gravity estimate",
+    "cross-cloud identity design",
+    "failure and rollback ownership"
+  ]
+}

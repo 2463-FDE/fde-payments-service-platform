@@ -1,0 +1,40 @@
+{
+  "id": "CR-006",
+  "week": 6,
+  "fictional": true,
+  "title": "Move the payment-created seam to a real stream",
+  "requester": {"name": "Elena Park", "role": "technical lead", "fictional": true},
+  "sourceObjectives": [
+    "Kafka topics, partitions, offsets, producers, consumers, delivery semantics, retries and dead-letter handling",
+    "Event-triggered processing, backpressure, idempotency, lag and trace propagation"
+  ],
+  "request": "Keep the local fixture for tests, but add a Kafka-backed transport profile that can survive redelivery and show consumer lag. Do not change the payment API contract.",
+  "constraints": [
+    "No managed broker is provisioned by this starter",
+    "The default quickstart must remain container-free",
+    "A Kafka screenshot or an in-memory event is not broker execution evidence"
+  ],
+  "ambiguity": [
+    "Choose the topic and key strategy",
+    "Define the retry and dead-letter policy",
+    "Decide which service owns schema compatibility"
+  ],
+  "pushback": "A stakeholder asks why the team cannot call the ledger synchronously and skip the broker.",
+  "simulatedReply": {
+    "availableAfterSeconds": 90,
+    "from": "Marcus Ibarra, payment operations stakeholder (fictional)",
+    "body": "Preserve a clear operator-visible payment state when ledger processing is delayed. We will not accept silent duplicate postings."
+  },
+  "formativeCoaching": [
+    "Separate producer idempotency from consumer idempotency",
+    "Measure redelivery and lag instead of claiming exactly-once behavior",
+    "Carry the trace identifier in headers and prove it survives consumption"
+  ],
+  "acceptanceEvidence": [
+    "Executable broker profile and local fixture profile",
+    "Redelivery test with one journal entry",
+    "Lag or throughput evidence with stated test conditions",
+    "Failure runbook and schema decision"
+  ],
+  "ownerSeams": ["payment initiation", "ledger", "shared event contract"]
+}

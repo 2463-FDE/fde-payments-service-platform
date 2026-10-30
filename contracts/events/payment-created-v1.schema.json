@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/morrowfield/events/payment-created-v1.schema.json",
+  "title": "payment.created.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "topic", "eventKey", "payload", "metadata"],
+  "properties": {
+    "eventId": {"type": "string", "pattern": "^payment-created:pay_[a-f0-9]{16}$"},
+    "topic": {"const": "payment.created.v1"},
+    "eventKey": {"type": "string", "pattern": "^pay_[a-f0-9]{16}$"},
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paymentId", "fromAccountId", "amountCents", "currency", "simulation"],
+      "properties": {
+        "paymentId": {"type": "string", "pattern": "^pay_[a-f0-9]{16}$"},
+        "fromAccountId": {"type": "string"},
+        "amountCents": {"type": "integer", "minimum": 1, "maximum": 1000000},
+        "currency": {"const": "USD"},
+        "simulation": {"enum": ["standard", "ledger-timeout-once", "clearing-amount-mismatch"]}
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["traceId", "schemaVersion", "producer"],
+      "properties": {
+        "traceId": {"type": "string", "minLength": 1},
+        "schemaVersion": {"const": 1},
+        "producer": {"const": "payment"}
+      }
+    }
+  }
+}

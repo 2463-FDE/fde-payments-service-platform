@@ -1,0 +1,40 @@
+{
+  "id": "CR-008",
+  "week": 8,
+  "fictional": true,
+  "title": "Trace a payment that stalls between ledger and clearing",
+  "requester": {"name": "Noah Bains", "role": "site reliability lead", "fictional": true},
+  "sourceObjectives": [
+    "OpenTelemetry traces, metrics and logs with HTTP and Kafka context propagation",
+    "SLOs, alerts, circuit breakers, graceful degradation and failure drills"
+  ],
+  "request": "Instrument the implemented path with OpenTelemetry and diagnose a replay that never reaches reconciliation. Propose one service-level objective and one alert that does not page on harmless delay.",
+  "constraints": [
+    "The starter has structured local logs and trace identifiers, not an OpenTelemetry backend",
+    "No hosted telemetry account is required",
+    "Cost per span and data retention assumptions must be stated"
+  ],
+  "ambiguity": [
+    "Choose span boundaries and low-cardinality metrics",
+    "Define the symptom window for stalled payments",
+    "Decide which fallback is safe when reconciliation is unavailable"
+  ],
+  "pushback": "Operations rejects an alert that fires for every synthetic retry.",
+  "simulatedReply": {
+    "availableAfterSeconds": 75,
+    "from": "Priya Mendez, payment operations manager (fictional)",
+    "body": "Page us for customer-impacting backlog, not for one recoverable retry. The runbook must start from the operator view."
+  },
+  "formativeCoaching": [
+    "Correlate the API trace to the event and the journal",
+    "Measure age and backlog together",
+    "Prove the alert with a controlled failure, then show recovery"
+  ],
+  "acceptanceEvidence": [
+    "OTel-instrumented HTTP and event path",
+    "Trace showing the diagnosed failure",
+    "SLO and alert rationale",
+    "Failure drill and updated runbook"
+  ],
+  "ownerSeams": ["payment observability", "ledger instrumentation", "reconciliation SRE"]
+}

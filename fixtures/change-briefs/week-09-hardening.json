@@ -1,0 +1,40 @@
+{
+  "id": "CR-009",
+  "week": 9,
+  "fictional": true,
+  "title": "Replace demo authority with a production-shaped trust boundary",
+  "requester": {"name": "Samira Cole", "role": "security architect", "fictional": true},
+  "sourceObjectives": [
+    "Threat modeling, OWASP LLM threats, RBAC, least privilege, privacy and secrets hygiene",
+    "Cross-cloud identity, automated scanning, audit and red-team exercises"
+  ],
+  "request": "Threat-model the payment path and replace the local role header in a new hardened profile. Keep the demo profile obvious and isolated for first-days use.",
+  "constraints": [
+    "Do not add a real identity provider to the default quickstart",
+    "No credentials are committed",
+    "Every mutating action remains authorized server-side"
+  ],
+  "ambiguity": [
+    "Choose short-lived identity claims and service audiences",
+    "Define replay and reconciliation permissions",
+    "Decide what payment data must be minimized or masked"
+  ],
+  "pushback": "The delivery lead asks to keep a shared admin token because it is faster for the showcase.",
+  "simulatedReply": {
+    "availableAfterSeconds": 105,
+    "from": "Alexei Ward, delivery lead (fictional)",
+    "body": "Do not trade the audit trail for a convenient showcase. Give us a safe demo path and a credible production-shaped design."
+  },
+  "formativeCoaching": [
+    "Separate user identity from service identity",
+    "Keep authorization decisions near the protected resource",
+    "Red-team idempotency, replay, output handling and role confusion"
+  ],
+  "acceptanceEvidence": [
+    "Threat model with trust boundaries",
+    "Hardened authentication and authorization profile",
+    "Adversarial tests and scanning results",
+    "Residual risk and governance mapping"
+  ],
+  "ownerSeams": ["API security", "service identity", "shared threat model"]
+}

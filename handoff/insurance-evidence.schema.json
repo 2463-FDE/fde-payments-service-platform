@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/morrowfield/insurance-evidence.schema.json",
+  "title": "Solo insurance to team payments evidence handoff",
+  "description": "A synthetic evidence manifest. It transfers decisions and patterns, never insurance customer records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "sourceProject",
+    "exportedAt",
+    "syntheticOnly",
+    "compatibilityStatus",
+    "decisions",
+    "evaluationBaselines",
+    "graphPatterns",
+    "evidenceFiles"
+  ],
+  "properties": {
+    "contractVersion": {"const": "1.0"},
+    "sourceProject": {"const": "fde-pc-insurance-modernization"},
+    "exportedAt": {"type": "string", "format": "date-time"},
+    "syntheticOnly": {"const": true},
+    "compatibilityStatus": {
+      "enum": ["example-only-not-tested", "validated-by-team"]
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "status", "summary"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^ADR-[0-9]{4}$"},
+          "title": {"type": "string", "minLength": 3},
+          "status": {"enum": ["accepted", "superseded", "deferred"]},
+          "summary": {"type": "string", "minLength": 8}
+        }
+      }
+    },
+    "evaluationBaselines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "metric", "fixture", "result", "limitations"],
+        "properties": {
+          "name": {"type": "string"},
+          "metric": {"type": "string"},
+          "fixture": {"type": "string"},
+          "result": {"type": ["number", "string", "boolean"]},
+          "limitations": {"type": "string"}
+        }
+      }
+    },
+    "graphPatterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "purpose", "portablePattern", "insuranceSpecificFieldsExcluded"],
+        "properties": {
+          "name": {"type": "string"},
+          "purpose": {"type": "string"},
+          "portablePattern": {"type": "string"},
+          "insuranceSpecificFieldsExcluded": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
+      }
+    },
+    "evidenceFiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "description"],
+        "properties": {
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "description": {"type": "string"}
+        }
+      }
+    }
+  }
+}

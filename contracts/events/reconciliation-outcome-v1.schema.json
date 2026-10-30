@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/morrowfield/events/reconciliation-outcome-v1.schema.json",
+  "title": "Reconciliation outcome v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "topic", "eventKey", "payload", "metadata"],
+  "properties": {
+    "eventId": {"type": "string"},
+    "topic": {"enum": ["reconciliation.matched.v1", "reconciliation.exception.v1"]},
+    "eventKey": {"type": "string", "pattern": "^pay_[a-f0-9]{16}$"},
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paymentId", "reconciliationId", "differenceCents", "reason"],
+      "properties": {
+        "paymentId": {"type": "string", "pattern": "^pay_[a-f0-9]{16}$"},
+        "reconciliationId": {"type": "string", "pattern": "^recon_[a-f0-9]{16}$"},
+        "differenceCents": {"type": "integer", "minimum": 0},
+        "reason": {"type": ["string", "null"]}
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["traceId", "schemaVersion", "producer"],
+      "properties": {
+        "traceId": {"type": "string", "minLength": 1},
+        "schemaVersion": {"const": 1},
+        "producer": {"const": "reconciliation"}
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/morrowfield/events/ledger-posted-v1.schema.json",
+  "title": "ledger.posted.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "topic", "eventKey", "payload", "metadata"],
+  "properties": {
+    "eventId": {"type": "string", "pattern": "^ledger-posted:pay_[a-f0-9]{16}$"},
+    "topic": {"const": "ledger.posted.v1"},
+    "eventKey": {"type": "string", "pattern": "^pay_[a-f0-9]{16}$"},
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paymentId", "journalId", "amountCents", "currency", "simulation"],
+      "properties": {
+        "paymentId": {"type": "string", "pattern": "^pay_[a-f0-9]{16}$"},
+        "journalId": {"type": "string", "pattern": "^jrnl_[a-f0-9]{16}$"},
+        "amountCents": {"type": "integer", "minimum": 1, "maximum": 1000000},
+        "currency": {"const": "USD"},
+        "simulation": {"enum": ["standard", "ledger-timeout-once", "clearing-amount-mismatch"]}
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["traceId", "schemaVersion", "producer"],
+      "properties": {
+        "traceId": {"type": "string", "minLength": 1},
+        "schemaVersion": {"const": 1},
+        "producer": {"const": "ledger"}
+      }
+    }
+  }
+}

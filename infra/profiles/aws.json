@@ -1,0 +1,18 @@
+{
+  "profile": "aws",
+  "plannedOnly": true,
+  "curriculumWeek": 7,
+  "services": [
+    {"boundary": "payment", "candidate": "ECS service", "implemented": false},
+    {"boundary": "ledger", "candidate": "ECS service", "implemented": false},
+    {"boundary": "reconciliation", "candidate": "ECS service", "implemented": false}
+  ],
+  "eventing": {"candidate": "Amazon MSK", "implemented": false, "weekIntroduced": 6},
+  "state": {"candidate": "provider-managed relational stores", "implemented": false},
+  "evidenceRequired": [
+    "terraform validate",
+    "saved plan summary without apply",
+    "state and locking decision",
+    "teardown and cost assumptions"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "CR-010",
+  "week": 10,
+  "fictional": true,
+  "title": "Prepare a reversible clearing cutover",
+  "requester": {"name": "Theo Nguyen", "role": "engagement lead", "fictional": true},
+  "sourceObjectives": [
+    "Rollout planning, ambiguity resolution, regression, performance and observability verification",
+    "Security sign-off, rollback readiness, ADR consolidation and final handoff"
+  ],
+  "request": "Plan a phased cutover from the local clearing fixture to a production adapter. Show rollback triggers, ownership, validation evidence and the final handoff package.",
+  "constraints": [
+    "No production deployment occurs in this repository",
+    "The release plan must preserve in-flight payment evidence",
+    "Final sign-off cannot rely on a live dashboard that learners cannot access"
+  ],
+  "ambiguity": [
+    "Choose the migration unit and freeze window",
+    "Define smoke tests and rollback thresholds",
+    "Assign the final operational owner for each service"
+  ],
+  "pushback": "The stakeholder asks for a big-bang launch to avoid running two paths.",
+  "simulatedReply": {
+    "availableAfterSeconds": 60,
+    "from": "Marcus Ibarra, payment operations stakeholder (fictional)",
+    "body": "A short parallel run is acceptable if the reconciliation evidence is clear and the rollback does not duplicate ledger entries."
+  },
+  "formativeCoaching": [
+    "Make the cutover unit smaller than the whole platform",
+    "Tie every rollback trigger to observable evidence",
+    "Hand off decisions, limitations and access, not just code"
+  ],
+  "acceptanceEvidence": [
+    "Phased rollout and rollback plan",
+    "System-wide smoke and failure-drill results",
+    "Consolidated ADR and runbook index",
+    "Named 2-3 person ownership and final handoff checklist"
+  ],
+  "ownerSeams": ["rollout lead", "service owners", "shared evidence curator"]
+}

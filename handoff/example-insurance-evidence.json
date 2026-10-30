@@ -1,0 +1,38 @@
+{
+  "contractVersion": "1.0",
+  "sourceProject": "fde-pc-insurance-modernization",
+  "exportedAt": "2026-10-30T00:00:00Z",
+  "syntheticOnly": true,
+  "compatibilityStatus": "example-only-not-tested",
+  "decisions": [
+    {
+      "id": "ADR-0001",
+      "title": "Keep provider boundaries behind explicit adapters",
+      "status": "accepted",
+      "summary": "Example only: carry the decision shape, evidence fields, and replacement conditions into the team project."
+    }
+  ],
+  "evaluationBaselines": [
+    {
+      "name": "Synthetic citation fixture",
+      "metric": "fixture pass count",
+      "fixture": "example-only/no-insurance-records.json",
+      "result": "not-run-against-solo-repository",
+      "limitations": "This example proves the manifest shape only and is not a compatibility result."
+    }
+  ],
+  "graphPatterns": [
+    {
+      "name": "Decision-to-evidence relationship",
+      "purpose": "Connect an engineering decision to the tests and artifacts that support it.",
+      "portablePattern": "Decision -SUPPORTED_BY-> Evidence -SCOPED_TO-> Service",
+      "insuranceSpecificFieldsExcluded": [
+        "policy identifiers",
+        "claim records",
+        "people and addresses",
+        "source documents"
+      ]
+    }
+  ],
+  "evidenceFiles": []
+}

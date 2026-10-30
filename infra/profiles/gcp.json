@@ -1,0 +1,23 @@
+{
+  "profile": "gcp",
+  "plannedOnly": true,
+  "curriculumWeek": 7,
+  "services": [
+    {"boundary": "payment", "candidate": "Cloud Run service", "implemented": false},
+    {"boundary": "ledger", "candidate": "Cloud Run service", "implemented": false},
+    {"boundary": "reconciliation", "candidate": "Cloud Run service", "implemented": false}
+  ],
+  "eventing": {
+    "candidate": "Google Managed Service for Apache Kafka",
+    "alternativeToEvaluate": "Pub/Sub where Kafka semantics are not required",
+    "implemented": false,
+    "weekIntroduced": 6
+  },
+  "state": {"candidate": "provider-managed relational stores", "implemented": false},
+  "evidenceRequired": [
+    "terraform validate",
+    "saved plan summary without apply",
+    "resource hierarchy and identity decision",
+    "teardown and cost assumptions"
+  ]
+}
