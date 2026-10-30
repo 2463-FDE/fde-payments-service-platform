@@ -165,6 +165,23 @@ def test_settlement_crosses_processes_and_survives_a_killed_ledger(
             "reconciliation": "up",
         }
 
+        # The real legacy client binary works against the live gateway.
+        terminal = subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "clients" / "branch_terminal.py"),
+                "--base",
+                f"http://127.0.0.1:{local_platform.ports['gateway']}",
+                "list",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        assert terminal.returncode == 0, terminal.stderr
+        assert "pay_teller_000214" in terminal.stdout
+        assert first in terminal.stdout
+
         # SIGKILL the ledger: payments stay accepted, the failure is visible.
         local_platform.kill("ledger")
         second = create_payment(client, "proc-sep-key-00002")

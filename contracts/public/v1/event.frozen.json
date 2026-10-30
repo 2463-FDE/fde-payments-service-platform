@@ -1,0 +1,18 @@
+{
+  "$comment": "Frozen public v1 event row as exposed by GET /api/events and payment detail. The aggregate status vocabulary predates the distributed bus and must keep rendering for v1 clients.",
+  "frozenKeys": {
+    "eventId": "string",
+    "topic": "string",
+    "eventKey": "string",
+    "payload": "object",
+    "metadata": "object",
+    "status": "pending | processing | retry | processed | dead_letter",
+    "attempts": "int",
+    "createdAt": "string",
+    "lastError": "string|null"
+  },
+  "notes": [
+    "Since the service split, status and attempts aggregate the per-consumer deliveries tracked by the event-bus fixture; the aggregation keeps the single-process vocabulary.",
+    "Additive fields (producer, deliveries) expose the per-consumer truth for new tooling."
+  ]
+}

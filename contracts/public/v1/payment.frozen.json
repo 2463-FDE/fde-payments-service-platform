@@ -1,0 +1,23 @@
+{
+  "$comment": "Frozen public v1 payment shape. tests/test_contract_compatibility.py enforces it against the live API; clients/branch_terminal.py reads exactly these keys. Additive fields are allowed, removals and renames are not.",
+  "frozenKeys": {
+    "paymentId": "string",
+    "idempotencyKey": "string",
+    "fromAccountId": "string",
+    "beneficiaryName": "string",
+    "beneficiaryAccountMasked": "string",
+    "amount": {"cents": "int", "currency": "string", "display": "string"},
+    "memoDisplay": "string",
+    "simulation": "string",
+    "state": "string",
+    "failureReason": "string|null",
+    "createdAt": "string",
+    "updatedAt": "string",
+    "idempotentReplay": "bool"
+  },
+  "notes": [
+    "state is one of accepted | ledger-posted | settled | exception for payment-control records; teller-import records only ever show settled or exception.",
+    "beneficiaryAccountMasked is ****NNNN for payment-control records; teller-import records keep the retired A/NNNN format and v1 clients must render it verbatim.",
+    "amount.cents is integer cents; display is a $ string for human terminals."
+  ]
+}

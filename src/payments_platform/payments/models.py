@@ -70,6 +70,11 @@ class PaymentRecord:
     created_at: str
     updated_at: str
     failure_reason: str | None = None
+    # Records imported from the retired Morrowfield Teller system keep their
+    # 1996 shapes: schema_rev 1, legacy masked formats, teller memo codes.
+    source_system: str = "payment-control"
+    legacy_reference: str | None = None
+    schema_rev: int = 2
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)

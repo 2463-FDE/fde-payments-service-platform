@@ -61,6 +61,11 @@ def _payment(record, *, replayed: bool = False) -> dict[str, object]:
         "createdAt": record.created_at,
         "updatedAt": record.updated_at,
         "idempotentReplay": replayed,
+        # Additive fields only: v1 clients that predate the teller import
+        # ignore them, and the frozen keys above never change.
+        "sourceSystem": record.source_system,
+        "legacyReference": record.legacy_reference,
+        "schemaRev": record.schema_rev,
     }
 
 
@@ -455,6 +460,30 @@ def create_app(
         except ServiceRequestError as exc:
             raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
         return _reconciliation_v1(item)
+
+    @app.get("/api/accounts/{account_id}/statement")
+    def account_statement(
+        account_id: str, role: DemoRole = Depends(read_role)
+    ) -> dict[str, object]:
+        del role
+        try:
+            statement = runtime.payment_repository.statement(account_id)
+        except KeyError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Account not found.",
+            ) from exc
+        currency = "USD"
+        return {
+            "accountId": statement["account_id"],
+            "entries": [_payment(item) for item in statement["payments"]],
+            "totals": {
+                "settled": _money(statement["settled_cents"], currency),
+                "exception": _money(statement["exception_cents"], currency),
+                "legacySettled": _money(statement["legacy_settled_cents"], currency),
+            },
+            "tellerImportBatches": runtime.payment_repository.teller_import_batches(),
+        }
 
     @app.get("/api/change-briefs")
     def change_briefs(role: DemoRole = Depends(read_role)) -> list[dict[str, object]]:

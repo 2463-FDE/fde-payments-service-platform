@@ -60,7 +60,10 @@ def test_idempotent_retry_returns_original_and_conflict_is_rejected(
 
     after = client.get("/api/bootstrap", headers=operator_headers).json()
     assert after["accounts"][0]["available"]["cents"] == initial_balance - 18_425
-    assert len(after["payments"]) == 1
+    created = [
+        item for item in after["payments"] if item["sourceSystem"] == "payment-control"
+    ]
+    assert len(created) == 1
 
 
 def test_one_time_ledger_timeout_requires_a_new_cycle(

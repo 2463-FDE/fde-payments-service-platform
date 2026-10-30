@@ -1,0 +1,33 @@
+{
+  "$comment": "Frozen public v1 payment detail envelope. journal and reconciliation are null while pending, while the owning service is unreachable, or forever for teller-import history whose journals were archived to microfiche before the 1996 cutover.",
+  "frozenKeys": {
+    "payment": "payment.frozen.json",
+    "events": "array of event rows (frozen keys in event.frozen.json)",
+    "journal": "object|null",
+    "reconciliation": "object|null"
+  },
+  "journalFrozenKeys": {
+    "journalId": "string",
+    "paymentId": "string",
+    "currency": "string",
+    "createdAt": "string",
+    "debit": "money",
+    "credit": "money",
+    "balanced": "bool",
+    "lines": "array of {accountCode, direction, amount}"
+  },
+  "reconciliationFrozenKeys": {
+    "reconciliationId": "string",
+    "paymentId": "string",
+    "journalId": "string",
+    "clearingReference": "string",
+    "expected": "money",
+    "clearing": "money",
+    "difference": "money",
+    "state": "string",
+    "reason": "string|null",
+    "resolutionNoteDisplay": "string|null",
+    "createdAt": "string",
+    "updatedAt": "string"
+  }
+}
