@@ -1,0 +1,47 @@
+{
+  "schema": "morrowfield.archify-guarded-context.v1",
+  "artifact": {
+    "path": "docs/architecture/stalled-payment-diagnosis.html",
+    "sha256": "cf8551ed11d01c490e1de4738fde4f560627026fe2ebd6a3398cc494bac7fafd",
+    "bytes": 856604
+  },
+  "preNavigation": {
+    "order": "The deny probe completed before the Archify browser-check command was started.",
+    "proxyListener": "Python PID 23262 on 127.0.0.1:8469",
+    "proxyCommand": "scripts/deny_egress_proxy.py --port 8469 --log /tmp/fm-fde-new-payments-brownfield-build/qa-005/egress-denied.jsonl",
+    "proxyScriptSha256": "1a5964ef85b5fec6956eaba7e9dabc1d02a384445c8d155bb2ef84bdb00a2587",
+    "probe": {
+      "method": "CONNECT",
+      "target": "archify-stalled-payment-diagnosis-pre-navigation.invalid:443",
+      "at": "2026-10-30T05:34:47.295406+00:00",
+      "curlExit": 56,
+      "response": "403 CONNECT tunnel denied",
+      "proxyAction": "denied-without-upstream-connection"
+    }
+  },
+  "browserOwnership": {
+    "startedAt": "2026-10-30T05:34:47Z",
+    "wrapperPid": 38770,
+    "parentPid": 38611,
+    "realChrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "taskOwnedWrapperAtRun": "/tmp/fm-fde-new-payments-brownfield-build/qa-005/archify-chrome-guard.sh",
+    "wrapperSha256": "711e41f0a9f0044338e157dc4b171f69db2a9dd7846d081aa417cfcfba163f08",
+    "guardArguments": [
+      "--proxy-server=http://127.0.0.1:8469",
+      "--proxy-bypass-list=<-loopback>",
+      "--remote-debugging-pipe",
+      "--disable-background-networking",
+      "--user-data-dir=/private/var/folders/0q/0jvmgjp97mx7cqmbmhwlgl_r0000gn/T/archify-visual-check-profile-QOKaA2"
+    ]
+  },
+  "browserCheck": {
+    "receipt": "stalled-payment-diagnosis.browser-check.json",
+    "status": "pass",
+    "provenance": "current",
+    "visualReview": "not-requested"
+  },
+  "limitations": [
+    "This receipt proves the separate Archify browser launch used the task-owned deny-only proxy after a pre-navigation denial; it does not constitute perceptual review.",
+    "The earlier browser-check receipt remains valid automated layout evidence, but it had no separately retained pre-navigation ownership and enforcement receipt and is not used for the local-only enforcement claim."
+  ]
+}

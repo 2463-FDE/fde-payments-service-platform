@@ -104,6 +104,7 @@ Read:
 - [Curriculum map](curriculum-map.md)
 - [ADRs](adr/README.md)
 - [Architecture views](architecture/README.md)
+- [Solo insurance evidence handoff](insurance-handoff.md), whose recorded producer bytes and six evidence digests are technically accepted while broader payment-domain adoption remains untested
 
 ## 8. Troubleshooting
 

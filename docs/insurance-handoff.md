@@ -37,6 +37,20 @@ The example has `compatibilityStatus: example-only-not-tested` and no evidence f
 
 Do not transfer policy identifiers, claim records, people, addresses, documents, prompts containing customer content, vector data, graph data, screenshots, messages, learner submissions, or private evaluation reports.
 
-## Genuine remaining prerequisite
+## Recorded contract milestone
 
-The final compatibility result depends on the other repository producing a real manifest and evidence set. Independent implementation here is complete without it, but final cross-project alignment must remain `not tested` until that check occurs.
+On 2026-10-30, the consumer checked the exact committed producer export without copying it into this repository:
+
+- producer export commit: `c6073716343f22274917c8fce407c181db405717`;
+- producer HEAD observed at check time: `ce76b17c40a64a222c3f59d912baa9186adbca2a`;
+- export path: `handoff/payments-insurance-evidence.json`;
+- export SHA-256: `13bcbb84bad51be2f2b5cbd21b99c8af37432b14498df81134595f2a06de1ded`;
+- consumer schema: `handoff/insurance-evidence.schema.json`, contract version `1.0`, SHA-256 `61271cc5bf6dfb60c02c581621136cda5ba546b6743694375e8aa7a1438015a8`;
+- strict local validator: passed;
+- named committed evidence digests: 6 of 6 matched.
+
+This accepts the bytes as a conforming synthetic contract, not as tested team compatibility. The producer correctly declares `compatibilityStatus: example-only-not-tested`; the applicability, local ADR and consumer-rerun steps above remain open.
+
+## Remaining applicability work
+
+The producer has supplied a real committed manifest and all six named evidence files; the technical contract and digest prerequisite is complete. Broader adoption remains `not tested` until this payments repository evaluates domain applicability, records the resulting local decision and reruns only the relevant payments checks. No learner or cohort pilot, runtime coupling, or invented manual-review gate is required.

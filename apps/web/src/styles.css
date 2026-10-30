@@ -80,6 +80,34 @@ body {
   scrollbar-color: var(--color-rule-strong) var(--color-paper-2);
 }
 
+.no-script {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+}
+
+.no-script__panel {
+  width: min(100%, 38rem);
+  padding: var(--space-xl);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-cotton);
+  box-shadow: var(--shadow-panel);
+}
+
+.no-script__panel p {
+  margin-top: var(--space-sm);
+}
+
+.no-script__panel a {
+  display: inline-block;
+  margin-top: var(--space-lg);
+  color: var(--color-ink);
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
 button,
 input,
 select,
@@ -1387,7 +1415,11 @@ blockquote p,
   .task-nav__item,
   .payment-row,
   summary,
-  .button {
+  .button,
+  .role-control select,
+  input,
+  select,
+  textarea {
     min-height: 3rem;
   }
 }
@@ -1396,9 +1428,9 @@ blockquote p,
   *,
   *::before,
   *::after {
-    scroll-behavior: auto;
-    transition-duration: 0.01ms;
-    animation-duration: 0.01ms;
-    animation-iteration-count: 1;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

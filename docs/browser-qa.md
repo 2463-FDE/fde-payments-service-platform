@@ -15,6 +15,8 @@ The browser was opened only after both local identity and deny-by-default egress
 
 No public site was opened in the browser session.
 
+The supplemental original-scope checks reused that guarded task-owned Chrome context. Native zoom used a second temporary profile and debugging listener on `127.0.0.1:9476`; before that Chrome process started, `/api/health` was rechecked, the API and proxy listeners were re-identified, and `zoom-pre-navigation.invalid:443` was denied with 403. Its inspected command line also included `--proxy-server=http://127.0.0.1:8469`.
+
 ## Exercised flows
 
 Using `chrome-devtools-axi` against the local application:
@@ -29,6 +31,32 @@ Using `chrome-devtools-axi` against the local application:
 - mobile task navigation remained intentionally horizontally scrollable and controls were at least 48px high;
 - the final mobile proof-lane Lighthouse snapshot scored 100 for Accessibility, Best Practices, SEO and Agentic Browsing, with zero failed audits;
 - the final console contained no messages.
+
+## Original responsive and accessibility matrix
+
+The missing original acceptance checks were completed in the guarded local contexts above:
+
+- At `320x720` with DPR 2, document `clientWidth` and `scrollWidth` were both 320. The task rail remained intentionally horizontally scrollable (`320/479`), and the smallest measured control height was 48px.
+- At `768x1024` with DPR 2 and coarse-pointer emulation, document `clientWidth` and `scrollWidth` were both 768, the task rail did not overflow, every measured control was at least 48px, and no control was below 44px.
+- Genuine Chrome 200% page zoom was checked in the separate desktop profile, not by CSS scaling or device emulation. `outerWidth/innerWidth` was 2, DPR doubled from 2 to 4, `visualViewport.scale` remained 1, and both the document and task rail had `scrollWidth` equal to `clientWidth` at the resulting 600px CSS viewport.
+- Keyboard Tab traversal was sampled through the first eight interactive controls in DOM order: product link, role selector, four task tabs, account selector and beneficiary input. Every sampled target exposed a 2px visible focus outline.
+- With `prefers-reduced-motion: reduce`, the media query matched and measured transition and animation durations were `0.00001s` with one animation iteration.
+- With script execution disabled, the page rendered one bounded `<noscript>` explanation and a link to `/api/health`; it did not attempt to provide a second no-JavaScript payment application.
+- A controlled local 503 for `/api/bootstrap` produced the workbench error message and a **Retry load** action.
+- With the auditor role selected, payment initiation was disabled and the interface stated that auditors may inspect evidence but cannot initiate a payment.
+- The normal final console and the native-zoom console contained no messages.
+
+Corrections required by these checks were limited to the no-JavaScript fallback, effective reduced-motion overrides and 48px coarse-pointer form controls. Static tests now pin those three rules.
+
+## Evidence limits
+
+This is a bounded original-acceptance matrix, not a claim of exhaustive assistive-technology or device coverage. The 320px and 768px checks used Chrome viewport emulation rather than physical devices; native 200% zoom covered one desktop initiation view; keyboard evidence sampled the first eight controls rather than every state; the error test covered controlled bootstrap failure; and the permission check covered auditor initiation in addition to the previously exercised analyst-only exception resolution. No screen-reader session, production identity, external network, or complete browser/OS matrix was used.
+
+## Architecture browser-context evidence
+
+The original Archify browser-check receipts remain valid automated layout evidence, but their separate browser contexts are **unverified for pre-navigation ownership and deny enforcement** because those process-specific receipts were not retained. They are therefore not used for that local-only safety claim.
+
+Each unchanged architecture HTML artifact was rechecked with Archify in a fresh browser process launched through the task-owned deny-only proxy. Before each launch, a unique reserved `.invalid` CONNECT was denied, and each effective Chrome command recorded the proxy, loopback-bypass removal, DevTools pipe, disabled background networking and private profile. The guarded browser checks all passed with current provenance. Their browser-check and guarded-context receipts are under each artifact's `docs/architecture/evidence/*/guarded-review-1/` directory. These are automated checks; perceptual visual review remains `not-requested`.
 
 ## Mechanical detector limitation
 

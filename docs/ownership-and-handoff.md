@@ -44,6 +44,8 @@ A change is not complete when one service test passes. It is complete when:
 - documentation and diagrams match the source;
 - the other owner can reproduce the evidence from a clean local reset.
 
-## Current compatibility prerequisite
+## Current compatibility status
 
-The independently built solo repository has not been inspected or modified by this project. A genuine compatibility check remains pending until it provides a synthetic manifest matching `handoff/insurance-evidence.schema.json`. The team must validate the manifest, confirm that referenced evidence exists and matches its digest in the solo repository, then record which decisions or patterns are accepted, adapted, or rejected here.
+The independently built solo repository remains uncoupled from this runtime. Its exact committed export at `c6073716343f22274917c8fce407c181db405717:handoff/payments-insurance-evidence.json` passed the local `1.0` schema validator, and all six named committed evidence files matched their declared digests. See [Solo insurance evidence handoff](insurance-handoff.md) for the recorded hashes.
+
+That is technical contract acceptance only. The producer still declares `compatibilityStatus: example-only-not-tested`; payment-domain applicability and any accepted, adapted, deferred or rejected local decision remain untested.
