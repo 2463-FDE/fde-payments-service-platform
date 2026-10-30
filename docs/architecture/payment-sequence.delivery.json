@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b6f1e8e7-8e4b-47b9-b80c-29a94ca59667",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/sources/payment-sequence.sequence.json",
+  "output": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/payment-sequence.html",
+  "specification": {
+    "sha256": "d9bd15529f951ad28cbc5398500665084c05939040879ef409a4c8ffef86ac4d",
+    "bytes": 7083
+  },
+  "artifact": {
+    "sha256": "93e89f81949c042879bb33db4a7fb2ab6447c59b8fb6a0934abfa72b500ba0de",
+    "bytes": 850679
+  }
+}

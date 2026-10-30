@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/sources/payment-sequence.sequence.json",
+    "sha256": "d9bd15529f951ad28cbc5398500665084c05939040879ef409a4c8ffef86ac4d",
+    "bytes": 7083
+  },
+  "artifact": {
+    "path": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/payment-sequence.html",
+    "sha256": "93e89f81949c042879bb33db4a7fb2ab6447c59b8fb6a0934abfa72b500ba0de",
+    "bytes": 850679
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/evidence/payment-sequence/payment-sequence.finalize.json",
+    "summaryReceipt": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/evidence/payment-sequence/payment-sequence.finalize-summary.json",
+    "browserCheckReceipt": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/evidence/payment-sequence/payment-sequence.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-30T04:55:39.188Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1783,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

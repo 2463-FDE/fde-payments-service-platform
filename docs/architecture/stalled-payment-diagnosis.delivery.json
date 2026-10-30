@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a9227b14-affa-4e8a-94f8-cfecfbe34b08",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/sources/stalled-payment-diagnosis.workflow.json",
+  "output": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/stalled-payment-diagnosis.html",
+  "specification": {
+    "sha256": "963384866e89f47999da31fef8c548d2816d3a776f1a2232389edf506cd11b0a",
+    "bytes": 8601
+  },
+  "artifact": {
+    "sha256": "cf8551ed11d01c490e1de4738fde4f560627026fe2ebd6a3398cc494bac7fafd",
+    "bytes": 856604
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Payment lifecycle with retry and reconciliation branches",
+    "locale": "en",
+    "output": "docs/architecture/payment-lifecycle.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://example.invalid/fde-payments-service-platform.git",
+      "link_mode": "local-only",
+      "revision": "a9b87a2ae039003aa36f8cece13d4fd45bd0d464"
+    },
+    "views": [
+      {
+        "id": "happyPath",
+        "label": "Settled payment",
+        "focus": ["accepted", "ledgerPosted", "settled"],
+        "note": "The normal payment projection path."
+      },
+      {
+        "id": "retryPath",
+        "label": "Delivery retry",
+        "focus": ["accepted", "retry", "deadLetter", "ledgerPosted"],
+        "note": "Event delivery can pause without changing the payment from accepted."
+      },
+      {
+        "id": "exceptionPath",
+        "label": "Clearing exception",
+        "focus": ["ledgerPosted", "exception", "resolvedEvidence"],
+        "note": "Resolution closes the reconciliation item; the payment remains exception evidence."
+      }
+    ]
+  },
+  "mainPath": ["accepted", "ledgerPosted", "settled"],
+  "states": [
+    {
+      "id": "accepted",
+      "type": "start",
+      "label": "Accepted",
+      "sublabel": "payment + reservation committed",
+      "tag": "payment state",
+      "step": "01",
+      "sources": [
+        {"path": "src/payments_platform/payments/models.py", "line": 10, "end_line": 14},
+        {"path": "src/payments_platform/payments/repository.py", "line": 124, "end_line": 171}
+      ]
+    },
+    {
+      "id": "ledgerPosted",
+      "type": "active",
+      "label": "Ledger posted",
+      "sublabel": "one balanced journal exists",
+      "tag": "payment state",
+      "step": "02",
+      "sources": [
+        {"path": "src/payments_platform/ledger/repository.py", "line": 49, "end_line": 95},
+        {"path": "src/payments_platform/payments/service.py", "line": 53, "end_line": 58}
+      ]
+    },
+    {
+      "id": "settled",
+      "type": "success",
+      "label": "Settled",
+      "sublabel": "clearing amount matched",
+      "tag": "payment state",
+      "step": "03",
+      "sources": [
+        {"path": "src/payments_platform/reconciliation/repository.py", "line": 56, "end_line": 104},
+        {"path": "src/payments_platform/payments/service.py", "line": 57, "end_line": 58}
+      ]
+    },
+    {
+      "id": "retry",
+      "type": "waiting",
+      "label": "Event retry",
+      "sublabel": "attempt failed; payment still accepted",
+      "tag": "event status",
+      "sources": [
+        {"path": "src/payments_platform/events/store.py", "line": 126, "end_line": 142},
+        {"path": "src/payments_platform/events/pump.py", "line": 42, "end_line": 56}
+      ]
+    },
+    {
+      "id": "deadLetter",
+      "type": "failure",
+      "label": "Dead letter",
+      "sublabel": "three attempts exhausted",
+      "tag": "event status",
+      "sources": [{"path": "src/payments_platform/events/store.py", "line": 126, "end_line": 142}]
+    },
+    {
+      "id": "exception",
+      "type": "failure",
+      "label": "Clearing exception",
+      "sublabel": "difference recorded with reason",
+      "tag": "payment + reconciliation",
+      "sources": [
+        {"path": "src/payments_platform/reconciliation/repository.py", "line": 56, "end_line": 104},
+        {"path": "src/payments_platform/payments/service.py", "line": 59, "end_line": 64}
+      ]
+    },
+    {
+      "id": "resolvedEvidence",
+      "type": "neutral",
+      "label": "Resolution recorded",
+      "sublabel": "item resolved; payment remains exception",
+      "tag": "reconciliation state",
+      "sources": [{"path": "src/payments_platform/reconciliation/repository.py", "line": 116, "end_line": 146}]
+    },
+    {
+      "id": "replayed",
+      "type": "active",
+      "label": "Replay event",
+      "sublabel": "new transport ID, same business key",
+      "tag": "operator action",
+      "sources": [
+        {"path": "src/payments_platform/events/store.py", "line": 144, "end_line": 159},
+        {"path": "src/payments_platform/api.py", "line": 267, "end_line": 287}
+      ]
+    }
+  ],
+  "transitions": [
+    {"id": "acceptedLedger", "from": "accepted", "to": "ledgerPosted", "label": "journal posted"},
+    {"id": "ledgerSettled", "from": "ledgerPosted", "to": "settled", "label": "amount matches"},
+    {"id": "acceptedRetry", "from": "accepted", "to": "retry", "label": "delivery fails", "variant": "dashed"},
+    {"id": "retryLedger", "from": "retry", "to": "ledgerPosted", "label": "next attempt succeeds", "note": "The controlled timeout succeeds on attempt two."},
+    {"id": "retryDead", "from": "retry", "to": "deadLetter", "label": "third failure", "variant": "security"},
+    {"id": "deadReplay", "from": "deadLetter", "to": "replayed", "label": "repair + confirmed replay", "variant": "security"},
+    {"id": "replayLedger", "from": "replayed", "to": "ledgerPosted", "label": "idempotent consume", "note": "A prior journal is returned instead of duplicated."},
+    {"id": "ledgerException", "from": "ledgerPosted", "to": "exception", "label": "amount differs", "variant": "security"},
+    {"id": "exceptionResolved", "from": "exception", "to": "resolvedEvidence", "label": "analyst records resolution"}
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "State layers",
+      "items": [
+        "Accepted, ledger-posted, settled and exception are payment projection states.",
+        "Retry and dead letter belong to event delivery.",
+        "Resolved belongs to the reconciliation item, not the payment state."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety boundaries",
+      "items": [
+        "Automatic processing stops on a failed round so the retry is observable.",
+        "Replay creates a new transport event but consumers still enforce business idempotency."
+      ]
+    }
+  ]
+}

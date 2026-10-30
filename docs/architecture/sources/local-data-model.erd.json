@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Morrowfield local SQLite data model",
+    "locale": "en",
+    "output": "docs/architecture/local-data-model.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://example.invalid/fde-payments-service-platform.git",
+      "link_mode": "local-only",
+      "revision": "a9b87a2ae039003aa36f8cece13d4fd45bd0d464"
+    },
+    "views": [
+      {
+        "id": "paymentStore",
+        "label": "Payment store",
+        "focus": ["accounts", "payments", "paymentOutbox"],
+        "note": "Account reservation, idempotency and payment-owned outbox."
+      },
+      {
+        "id": "ledgerStore",
+        "label": "Ledger store",
+        "focus": ["journalEntries", "journalLines", "ledgerOutbox"],
+        "note": "One journal header, two balanced lines and a ledger outbox."
+      },
+      {
+        "id": "reconciliationStore",
+        "label": "Reconciliation store",
+        "focus": ["reconciliationItems", "reconciliationOutbox"],
+        "note": "Clearing comparison, resolution evidence and outcome outbox."
+      },
+      {
+        "id": "eventStore",
+        "label": "Event fixture",
+        "focus": ["events", "deliveries"],
+        "note": "Transport attempts and one consumer result per event."
+      }
+    ]
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 74,
+    "gapY": 44,
+    "entityW": 270,
+    "rowH": 21
+  },
+  "entities": [
+    {
+      "id": "accounts",
+      "label": "accounts",
+      "tag": "payment store",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {"name": "account_id", "type": "TEXT", "key": "pk"},
+        {"name": "display_name", "type": "TEXT"},
+        {"name": "customer_name", "type": "TEXT"},
+        {"name": "available_cents", "type": "INTEGER"},
+        {"name": "currency", "type": "TEXT"},
+        {"name": "status", "type": "TEXT"}
+      ],
+      "sources": [{"path": "src/payments_platform/payments/repository.py", "line": 52, "end_line": 63}]
+    },
+    {
+      "id": "payments",
+      "label": "payments",
+      "tag": "payment store",
+      "row": 1,
+      "col": 0,
+      "width": 310,
+      "attributes": [
+        {"name": "payment_id", "type": "TEXT", "key": "pk"},
+        {"name": "idempotency_key", "type": "TEXT", "key": "uk"},
+        {"name": "request_hash", "type": "TEXT"},
+        {"name": "from_account_id", "type": "TEXT", "key": "fk", "references": "accounts.account_id"},
+        {"name": "beneficiary_name", "type": "TEXT"},
+        {"name": "beneficiary_account_masked", "type": "TEXT"},
+        {"name": "amount_cents", "type": "INTEGER"},
+        {"name": "currency", "type": "TEXT"},
+        {"name": "memo_display", "type": "TEXT"},
+        {"name": "simulation", "type": "TEXT"},
+        {"name": "state", "type": "TEXT"},
+        {"name": "created_at", "type": "TEXT"},
+        {"name": "updated_at", "type": "TEXT"},
+        {"name": "failure_reason", "type": "TEXT nullable"}
+      ],
+      "sources": [{"path": "src/payments_platform/payments/repository.py", "line": 64, "end_line": 81}]
+    },
+    {
+      "id": "paymentOutbox",
+      "label": "outbox",
+      "sublabel": "payments.sqlite3",
+      "tag": "payment store",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        {"name": "event_id", "type": "TEXT", "key": "pk"},
+        {"name": "topic", "type": "TEXT"},
+        {"name": "event_key", "type": "TEXT"},
+        {"name": "payload_json", "type": "TEXT"},
+        {"name": "metadata_json", "type": "TEXT"},
+        {"name": "created_at", "type": "TEXT"},
+        {"name": "dispatched_at", "type": "TEXT nullable"}
+      ],
+      "sources": [
+        {"path": "src/payments_platform/shared/db.py", "line": 30, "end_line": 43},
+        {"path": "src/payments_platform/payments/repository.py", "line": 158, "end_line": 171}
+      ]
+    },
+    {
+      "id": "journalEntries",
+      "label": "journal_entries",
+      "tag": "ledger store",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {"name": "journal_id", "type": "TEXT", "key": "pk"},
+        {"name": "payment_id", "type": "TEXT", "key": "uk"},
+        {"name": "source_event_id", "type": "TEXT", "key": "uk"},
+        {"name": "currency", "type": "TEXT"},
+        {"name": "created_at", "type": "TEXT"}
+      ],
+      "sources": [{"path": "src/payments_platform/ledger/repository.py", "line": 16, "end_line": 26}]
+    },
+    {
+      "id": "journalLines",
+      "label": "journal_lines",
+      "tag": "ledger store",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        {"name": "line_id", "type": "INTEGER", "key": "pk"},
+        {"name": "journal_id", "type": "TEXT", "key": "fk", "references": "journalEntries.journal_id"},
+        {"name": "account_code", "type": "TEXT"},
+        {"name": "direction", "type": "TEXT debit|credit"},
+        {"name": "amount_cents", "type": "INTEGER > 0"}
+      ],
+      "sources": [{"path": "src/payments_platform/ledger/repository.py", "line": 27, "end_line": 33}]
+    },
+    {
+      "id": "ledgerOutbox",
+      "label": "outbox",
+      "sublabel": "ledger.sqlite3",
+      "tag": "ledger store",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        {"name": "event_id", "type": "TEXT", "key": "pk"},
+        {"name": "topic", "type": "TEXT"},
+        {"name": "event_key", "type": "TEXT"},
+        {"name": "payload_json", "type": "TEXT"},
+        {"name": "metadata_json", "type": "TEXT"},
+        {"name": "created_at", "type": "TEXT"},
+        {"name": "dispatched_at", "type": "TEXT nullable"}
+      ],
+      "sources": [
+        {"path": "src/payments_platform/shared/db.py", "line": 30, "end_line": 43},
+        {"path": "src/payments_platform/ledger/repository.py", "line": 82, "end_line": 95}
+      ]
+    },
+    {
+      "id": "reconciliationItems",
+      "label": "reconciliation_items",
+      "tag": "reconciliation store",
+      "row": 0,
+      "col": 2,
+      "width": 310,
+      "attributes": [
+        {"name": "reconciliation_id", "type": "TEXT", "key": "pk"},
+        {"name": "payment_id", "type": "TEXT", "key": "uk"},
+        {"name": "journal_id", "type": "TEXT", "key": "uk"},
+        {"name": "clearing_reference", "type": "TEXT", "key": "uk"},
+        {"name": "expected_cents", "type": "INTEGER"},
+        {"name": "clearing_cents", "type": "INTEGER"},
+        {"name": "difference_cents", "type": "INTEGER"},
+        {"name": "currency", "type": "TEXT"},
+        {"name": "state", "type": "TEXT"},
+        {"name": "reason", "type": "TEXT nullable"},
+        {"name": "resolution_note_display", "type": "TEXT nullable"},
+        {"name": "created_at", "type": "TEXT"},
+        {"name": "updated_at", "type": "TEXT"}
+      ],
+      "sources": [{"path": "src/payments_platform/reconciliation/repository.py", "line": 16, "end_line": 35}]
+    },
+    {
+      "id": "reconciliationOutbox",
+      "label": "outbox",
+      "sublabel": "reconciliation.sqlite3",
+      "tag": "reconciliation store",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        {"name": "event_id", "type": "TEXT", "key": "pk"},
+        {"name": "topic", "type": "TEXT"},
+        {"name": "event_key", "type": "TEXT"},
+        {"name": "payload_json", "type": "TEXT"},
+        {"name": "metadata_json", "type": "TEXT"},
+        {"name": "created_at", "type": "TEXT"},
+        {"name": "dispatched_at", "type": "TEXT nullable"}
+      ],
+      "sources": [
+        {"path": "src/payments_platform/shared/db.py", "line": 30, "end_line": 43},
+        {"path": "src/payments_platform/reconciliation/repository.py", "line": 91, "end_line": 104}
+      ]
+    },
+    {
+      "id": "events",
+      "label": "events",
+      "tag": "event fixture store",
+      "row": 0,
+      "col": 3,
+      "attributes": [
+        {"name": "event_id", "type": "TEXT", "key": "pk"},
+        {"name": "topic", "type": "TEXT"},
+        {"name": "event_key", "type": "TEXT"},
+        {"name": "payload_json", "type": "TEXT"},
+        {"name": "metadata_json", "type": "TEXT"},
+        {"name": "status", "type": "TEXT"},
+        {"name": "attempts", "type": "INTEGER"},
+        {"name": "created_at", "type": "TEXT"},
+        {"name": "updated_at", "type": "TEXT"},
+        {"name": "last_error", "type": "TEXT nullable"}
+      ],
+      "sources": [{"path": "src/payments_platform/events/store.py", "line": 18, "end_line": 35}]
+    },
+    {
+      "id": "deliveries",
+      "label": "deliveries",
+      "tag": "event fixture store",
+      "row": 1,
+      "col": 3,
+      "attributes": [
+        {"name": "event_id", "type": "TEXT", "key": "pk"},
+        {"name": "consumer", "type": "TEXT", "key": "pk"},
+        {"name": "result", "type": "TEXT"},
+        {"name": "processed_at", "type": "TEXT"}
+      ],
+      "sources": [{"path": "src/payments_platform/events/store.py", "line": 36, "end_line": 42}]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "paymentAccount",
+      "from": "payments",
+      "to": "accounts",
+      "label": "reserves from",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "lineEntry",
+      "from": "journalLines",
+      "to": "journalEntries",
+      "label": "belongs to",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "journalPaymentLogical",
+      "from": "journalEntries",
+      "to": "payments",
+      "label": "payment_id logical link",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "reconciliationPaymentLogical",
+      "from": "reconciliationItems",
+      "to": "payments",
+      "label": "payment_id logical link",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "reconciliationJournalLogical",
+      "from": "reconciliationItems",
+      "to": "journalEntries",
+      "label": "journal_id logical link",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Physical ownership",
+      "items": [
+        "Each vertical band is a separate SQLite file.",
+        "Only payments to accounts and journal lines to entries use SQLite foreign keys.",
+        "Cross-store payment and journal identifiers are logical links, drawn dashed."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Outbox contract",
+      "items": [
+        "Every service store repeats the same physical outbox columns.",
+        "State and the event intent commit in the same service-owned transaction.",
+        "The relay copies undispatched rows into the event fixture."
+      ]
+    }
+  ]
+}

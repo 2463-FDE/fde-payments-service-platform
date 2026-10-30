@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "349d8d5b-51b0-4cd7-9ed8-70cfe9e09ec2",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/sources/local-data-model.erd.json",
+  "output": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/local-data-model.html",
+  "specification": {
+    "sha256": "14dd8d19241cfb7ac6ef1fde1313f55d3af66b6534db99b85a3440b77f533e5d",
+    "bytes": 10795
+  },
+  "artifact": {
+    "sha256": "8303be650dc47ace50cff8713ba95806a2548848f0eb8e37b2588ce89d27742d",
+    "bytes": 890285
+  }
+}

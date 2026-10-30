@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6e11557f-44a2-4794-9cb7-eaa45d6ae6f5",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/sources/system-overview.architecture.json",
+  "output": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/system-overview.html",
+  "specification": {
+    "sha256": "f5a17b668f2815cf3c36ee35f910ffff019daa57e2b42289f92b65ddddb92cbb",
+    "bytes": 6620
+  },
+  "artifact": {
+    "sha256": "ab45a39fac60025ed85cb6078566ef08003464b1bf5b3726f9d4dd50509491d7",
+    "bytes": 850122
+  }
+}

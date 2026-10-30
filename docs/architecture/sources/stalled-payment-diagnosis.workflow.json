@@ -1,0 +1,232 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Diagnose and recover a stalled local payment",
+    "locale": "en",
+    "output": "docs/architecture/stalled-payment-diagnosis.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://example.invalid/fde-payments-service-platform.git",
+      "link_mode": "local-only",
+      "revision": "a9b87a2ae039003aa36f8cece13d4fd45bd0d464"
+    },
+    "views": [
+      {
+        "id": "retryRunbook",
+        "label": "Eligible retry",
+        "focus": ["symptom", "proof", "inspect", "classify", "retry", "verify"],
+        "note": "The normal controlled-timeout diagnosis path."
+      },
+      {
+        "id": "deadLetterRunbook",
+        "label": "Dead letter",
+        "focus": ["classify", "deadLetter", "capture", "repair", "replay", "verify"],
+        "note": "Repair comes before confirmed replay."
+      },
+      {
+        "id": "evidencePacket",
+        "label": "Escalation packet",
+        "focus": ["proof", "identity", "inspect", "escalate"],
+        "note": "The bounded facts needed by another owner."
+      }
+    ]
+  },
+  "lanes": [
+    {"id": "operator", "label": "Operator"},
+    {"id": "evidence", "label": "Identity and evidence"},
+    {"id": "transport", "label": "Event fixture", "variant": "exception"},
+    {"id": "owners", "label": "Service owner and recovery"}
+  ],
+  "phases": [
+    {"id": "observe", "label": "Observe", "fromCol": 0, "toCol": 1},
+    {"id": "diagnose", "label": "Diagnose", "fromCol": 2, "toCol": 3, "variant": "emphasis"},
+    {"id": "recover", "label": "Recover and prove", "fromCol": 4, "toCol": 5, "variant": "dashed"}
+  ],
+  "groups": [
+    {"id": "localEvidence", "label": "Same local fixture", "lane": "evidence", "fromCol": 1, "toCol": 3, "variant": "default"},
+    {"id": "unsafeToReplay", "label": "Do not replay blindly", "lane": "transport", "fromCol": 3, "toCol": 5, "variant": "security"}
+  ],
+  "mainPath": ["symptom", "proof", "inspect", "classify", "retry", "verify"],
+  "semanticChecks": {
+    "allowedRoots": ["symptom"],
+    "allowedTerminals": ["verify", "escalate"],
+    "requiredPaths": [
+      {"from": "symptom", "to": "verify"},
+      {"from": "deadLetter", "to": "verify"},
+      {"from": "classify", "to": "escalate"}
+    ]
+  },
+  "nodes": [
+    {
+      "id": "symptom",
+      "lane": "operator",
+      "col": 0,
+      "type": "external",
+      "label": "Payment stalled",
+      "sublabel": "accepted / retry / dead",
+      "width": 136,
+      "sources": [{"path": "docs/runbooks/payment-stalled.md", "line": 3, "end_line": 5}]
+    },
+    {
+      "id": "proof",
+      "lane": "operator",
+      "col": 1,
+      "type": "frontend",
+      "label": "Open Proof lane",
+      "sublabel": "ID, topic, attempt, error",
+      "width": 136,
+      "sources": [{"path": "docs/runbooks/payment-stalled.md", "line": 7, "end_line": 10}]
+    },
+    {
+      "id": "identity",
+      "lane": "evidence",
+      "col": 1,
+      "type": "security",
+      "label": "Verify API identity",
+      "sublabel": "synthetic local API",
+      "width": 136,
+      "sources": [
+        {"path": "docs/runbooks/payment-stalled.md", "line": 9, "end_line": 10},
+        {"path": "src/payments_platform/api.py", "line": 178, "end_line": 187}
+      ]
+    },
+    {
+      "id": "inspect",
+      "lane": "evidence",
+      "col": 2,
+      "type": "database",
+      "label": "Inspect local state",
+      "sublabel": "events, journal, clearing",
+      "width": 136,
+      "sources": [
+        {"path": "docs/runbooks/payment-stalled.md", "line": 11, "end_line": 15},
+        {"path": "src/payments_platform/api.py", "line": 242, "end_line": 260}
+      ]
+    },
+    {
+      "id": "classify",
+      "lane": "evidence",
+      "col": 3,
+      "type": "security",
+      "label": "Classify status",
+      "sublabel": "retry / dead / contract",
+      "width": 136,
+      "sources": [
+        {"path": "src/payments_platform/events/store.py", "line": 76, "end_line": 87},
+        {"path": "src/payments_platform/events/store.py", "line": 126, "end_line": 142}
+      ]
+    },
+    {
+      "id": "retry",
+      "lane": "operator",
+      "col": 4,
+      "type": "backend",
+      "label": "Advance retry",
+      "sublabel": "one local cycle",
+      "width": 136,
+      "sources": [
+        {"path": "docs/runbooks/payment-stalled.md", "line": 17, "end_line": 25},
+        {"path": "src/payments_platform/api.py", "line": 237, "end_line": 240}
+      ]
+    },
+    {
+      "id": "verify",
+      "lane": "operator",
+      "col": 5,
+      "type": "frontend",
+      "label": "Verify recovery",
+      "sublabel": "journal + reconciliation",
+      "width": 136,
+      "sources": [{"path": "docs/runbooks/payment-stalled.md", "line": 25, "end_line": 29}]
+    },
+    {
+      "id": "deadLetter",
+      "lane": "transport",
+      "col": 4,
+      "type": "messagebus",
+      "label": "Dead letter",
+      "sublabel": "attempts exhausted",
+      "width": 136,
+      "sources": [
+        {"path": "docs/runbooks/payment-stalled.md", "line": 31, "end_line": 33},
+        {"path": "src/payments_platform/events/store.py", "line": 126, "end_line": 142}
+      ]
+    },
+    {
+      "id": "capture",
+      "lane": "transport",
+      "col": 5,
+      "type": "database",
+      "label": "Capture evidence",
+      "sublabel": "event, trace, error",
+      "width": 136,
+      "sources": [{"path": "docs/runbooks/payment-stalled.md", "line": 31, "end_line": 37}]
+    },
+    {
+      "id": "repair",
+      "lane": "owners",
+      "col": 4,
+      "type": "backend",
+      "label": "Repair cause",
+      "sublabel": "transient vs contract",
+      "width": 136,
+      "sources": [{"path": "docs/runbooks/payment-stalled.md", "line": 31, "end_line": 33}]
+    },
+    {
+      "id": "replay",
+      "lane": "owners",
+      "col": 5,
+      "type": "security",
+      "label": "Confirmed replay",
+      "sublabel": "operator + confirmation",
+      "width": 136,
+      "sources": [{"path": "src/payments_platform/api.py", "line": 267, "end_line": 287}]
+    },
+    {
+      "id": "escalate",
+      "lane": "evidence",
+      "col": 5,
+      "type": "external",
+      "label": "Escalation packet",
+      "sublabel": "IDs, trace, commit",
+      "width": 136,
+      "sources": [{"path": "docs/runbooks/payment-stalled.md", "line": 35, "end_line": 37}]
+    }
+  ],
+  "edges": [
+    {"id": "symptomProof", "from": "symptom", "to": "proof", "role": "main"},
+    {"id": "proofIdentity", "from": "proof", "to": "identity", "label": "confirm local target", "variant": "security", "role": "branch"},
+    {"id": "proofInspect", "from": "proof", "to": "inspect", "label": "same payment ID", "role": "main"},
+    {"id": "identityInspect", "from": "identity", "to": "inspect", "role": "return"},
+    {"id": "inspectClassify", "from": "inspect", "to": "classify", "label": "status + attempts", "role": "main"},
+    {"id": "classifyRetry", "from": "classify", "to": "retry", "label": "eligible retry", "variant": "emphasis", "role": "main"},
+    {"id": "retryVerify", "from": "retry", "to": "verify", "label": "cycle completes", "variant": "emphasis", "role": "main"},
+    {"id": "classifyDead", "from": "classify", "to": "deadLetter", "label": "dead_letter", "variant": "security", "role": "error"},
+    {"id": "deadCapture", "from": "deadLetter", "to": "capture", "label": "record before action", "variant": "security", "role": "branch"},
+    {"id": "deadRepair", "from": "deadLetter", "to": "repair", "label": "repair first", "variant": "security", "role": "branch"},
+    {"id": "repairReplay", "from": "repair", "to": "replay", "label": "safe to replay", "variant": "emphasis", "role": "branch"},
+    {"id": "replayVerify", "from": "replay", "to": "verify", "label": "prove no duplicate", "role": "return"},
+    {"id": "classifyEscalate", "from": "classify", "to": "escalate", "label": "invalid or unknown", "variant": "dashed", "role": "branch"},
+    {"id": "captureEscalate", "from": "capture", "to": "escalate", "label": "attach bounded facts", "variant": "dashed", "role": "return"}
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Replay gate",
+      "items": [
+        "Never replay before checking consumer idempotency and repairing the cause.",
+        "The local endpoint requires operator role plus X-Confirm-Replay."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Completion proof",
+      "items": [
+        "One journal exists and debit equals credit.",
+        "Reconciliation appears or an explicit exception remains.",
+        "The recovery packet never includes local database files."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-30T04:58:00Z",
+  "sourceRevision": "a9b87a2ae039003aa36f8cece13d4fd45bd0d464",
+  "repositoryIdentity": "https://example.invalid/fde-payments-service-platform.git",
+  "repositoryIdentityPurpose": "Non-resolving local-only identity used because this repository has no origin remote.",
+  "artifacts": [
+    {
+      "title": "Implemented local architecture",
+      "type": "architecture",
+      "html": "system-overview.html",
+      "candidate": "sources/system-overview.architecture.json",
+      "deliveryReceipt": "system-overview.delivery.json",
+      "finalizeReceipt": "evidence/system-overview/system-overview.finalize.json",
+      "browserCheckReceipt": "evidence/system-overview/system-overview.browser-check.json",
+      "automatedStatus": "pass",
+      "visualReview": "not-requested"
+    },
+    {
+      "title": "Payment request sequence",
+      "type": "sequence",
+      "html": "payment-sequence.html",
+      "candidate": "sources/payment-sequence.sequence.json",
+      "deliveryReceipt": "payment-sequence.delivery.json",
+      "finalizeReceipt": "evidence/payment-sequence/payment-sequence.finalize.json",
+      "browserCheckReceipt": "evidence/payment-sequence/payment-sequence.browser-check.json",
+      "automatedStatus": "pass",
+      "visualReview": "not-requested"
+    },
+    {
+      "title": "Local SQLite data model",
+      "type": "erd",
+      "html": "local-data-model.html",
+      "candidate": "sources/local-data-model.erd.json",
+      "deliveryReceipt": "local-data-model.delivery.json",
+      "finalizeReceipt": "evidence/local-data-model/local-data-model.finalize.json",
+      "browserCheckReceipt": "evidence/local-data-model/local-data-model.browser-check.json",
+      "automatedStatus": "pass",
+      "visualReview": "not-requested"
+    },
+    {
+      "title": "Payment lifecycle",
+      "type": "lifecycle",
+      "html": "payment-lifecycle.html",
+      "candidate": "sources/payment-lifecycle.lifecycle.json",
+      "deliveryReceipt": "payment-lifecycle.delivery.json",
+      "finalizeReceipt": "evidence/payment-lifecycle/payment-lifecycle.finalize.json",
+      "browserCheckReceipt": "evidence/payment-lifecycle/payment-lifecycle.browser-check.json",
+      "automatedStatus": "pass",
+      "visualReview": "not-requested",
+      "advisory": "Automated routing resolved one crossover between retry-to-dead-letter and exception-to-resolution paths."
+    },
+    {
+      "title": "Stalled-payment diagnosis",
+      "type": "workflow",
+      "html": "stalled-payment-diagnosis.html",
+      "candidate": "sources/stalled-payment-diagnosis.workflow.json",
+      "deliveryReceipt": "stalled-payment-diagnosis.delivery.json",
+      "finalizeReceipt": "evidence/stalled-payment-diagnosis/stalled-payment-diagnosis.finalize.json",
+      "browserCheckReceipt": "evidence/stalled-payment-diagnosis/stalled-payment-diagnosis.browser-check.json",
+      "automatedStatus": "pass",
+      "visualReview": "not-requested"
+    }
+  ]
+}

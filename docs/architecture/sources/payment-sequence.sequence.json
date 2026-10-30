@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Payment request to settled or exception evidence",
+    "locale": "en",
+    "output": "docs/architecture/payment-sequence.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://example.invalid/fde-payments-service-platform.git",
+      "link_mode": "local-only",
+      "revision": "a9b87a2ae039003aa36f8cece13d4fd45bd0d464"
+    },
+    "views": [
+      {
+        "id": "acceptance",
+        "label": "Request acceptance",
+        "focus": ["operator", "web", "api", "paymentDb"],
+        "note": "The synchronous path ends with an accepted docket."
+      },
+      {
+        "id": "eventChain",
+        "label": "Async custody",
+        "focus": ["api", "paymentDb", "events", "ledgerDb", "reconDb"],
+        "note": "The background cycle relays and consumes service outboxes."
+      },
+      {
+        "id": "proofRead",
+        "label": "Proof read",
+        "focus": ["web", "api", "paymentDb", "events", "ledgerDb", "reconDb"],
+        "note": "The UI polls one aggregate evidence response."
+      }
+    ]
+  },
+  "participants": [
+    {
+      "id": "operator",
+      "type": "external",
+      "label": "Operator",
+      "sublabel": "local role",
+      "sources": [{"path": "apps/web/src/App.tsx", "line": 127, "end_line": 173}]
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "React workbench",
+      "sublabel": "payment docket",
+      "sources": [{"path": "apps/web/src/api.ts", "line": 19, "end_line": 83}]
+    },
+    {
+      "id": "api",
+      "type": "security",
+      "label": "FastAPI",
+      "sublabel": "role + request boundary",
+      "sources": [{"path": "src/payments_platform/api.py", "line": 210, "end_line": 260}]
+    },
+    {
+      "id": "paymentDb",
+      "type": "database",
+      "label": "Payment store",
+      "sublabel": "reservation + outbox",
+      "sources": [{"path": "src/payments_platform/payments/repository.py", "line": 94, "end_line": 177}]
+    },
+    {
+      "id": "events",
+      "type": "messagebus",
+      "label": "Event fixture",
+      "sublabel": "relay + pump",
+      "sources": [
+        {"path": "src/payments_platform/events/relay.py", "line": 16, "end_line": 44},
+        {"path": "src/payments_platform/events/pump.py", "line": 18, "end_line": 84}
+      ]
+    },
+    {
+      "id": "ledgerDb",
+      "type": "database",
+      "label": "Ledger store",
+      "sublabel": "balanced journal + outbox",
+      "sources": [{"path": "src/payments_platform/ledger/repository.py", "line": 38, "end_line": 102}]
+    },
+    {
+      "id": "reconDb",
+      "type": "database",
+      "label": "Recon store",
+      "sublabel": "comparison + outbox",
+      "sources": [{"path": "src/payments_platform/reconciliation/repository.py", "line": 39, "end_line": 114}]
+    }
+  ],
+  "segments": [
+    {"from": 150, "to": 400, "label": "Synchronous acceptance"},
+    {"from": 410, "to": 610, "label": "Background event cycle"},
+    {"from": 620, "to": 960, "label": "Evidence projection"}
+  ],
+  "messages": [
+    {"id": "enterPayment", "from": "operator", "to": "web", "y": 165, "label": "enter synthetic payment"},
+    {"id": "postPayment", "from": "web", "to": "api", "y": 195, "label": "POST /api/payments + Idempotency-Key", "variant": "emphasis"},
+    {"id": "authorizeCreate", "from": "api", "to": "paymentDb", "y": 225, "label": "reserve + payment + outbox", "variant": "security", "note": "Checks account, hash and funds."},
+    {"id": "acceptedPayment", "from": "paymentDb", "to": "api", "y": 280, "label": "new or idempotent payment", "variant": "return", "note": "Changed payload under the same key returns conflict instead."},
+    {"id": "acceptedDocket", "from": "api", "to": "web", "y": 335, "label": "201 new / 200 replay", "variant": "return", "note": "The response can still show accepted while background custody advances."},
+    {"id": "showDocket", "from": "web", "to": "operator", "y": 390, "label": "open proof lane", "variant": "return"},
+    {"id": "runCycle", "from": "api", "to": "events", "y": 425, "label": "run background cycle", "variant": "dashed"},
+    {"id": "deliverPaymentCreated", "from": "events", "to": "ledgerDb", "y": 455, "label": "payment.created.v1", "variant": "dashed", "note": "Timeout may retry before journaling."},
+    {"id": "publishLedgerPosted", "from": "ledgerDb", "to": "events", "y": 510, "label": "ledger.posted.v1", "variant": "dashed"},
+    {"id": "deliverLedgerPosted", "from": "events", "to": "reconDb", "y": 540, "label": "compare clearing amount", "variant": "dashed"},
+    {"id": "publishOutcome", "from": "reconDb", "to": "events", "y": 570, "label": "matched or exception", "variant": "dashed"},
+    {"id": "projectOutcome", "from": "events", "to": "paymentDb", "y": 600, "label": "project payment state", "variant": "dashed"},
+    {"id": "pollDetail", "from": "web", "to": "api", "y": 640, "label": "GET /api/payments/{id}", "variant": "emphasis"},
+    {"id": "readPayment", "from": "api", "to": "paymentDb", "y": 670, "label": "read state", "variant": "default"},
+    {"id": "paymentState", "from": "paymentDb", "to": "api", "y": 700, "label": "payment", "variant": "return"},
+    {"id": "readEvents", "from": "api", "to": "events", "y": 730, "label": "read event attempts", "variant": "default"},
+    {"id": "eventEvidence", "from": "events", "to": "api", "y": 760, "label": "event evidence", "variant": "return"},
+    {"id": "readJournal", "from": "api", "to": "ledgerDb", "y": 790, "label": "read journal", "variant": "default"},
+    {"id": "journalEvidence", "from": "ledgerDb", "to": "api", "y": 820, "label": "balanced lines", "variant": "return"},
+    {"id": "readComparison", "from": "api", "to": "reconDb", "y": 850, "label": "read comparison", "variant": "default"},
+    {"id": "comparisonEvidence", "from": "reconDb", "to": "api", "y": 880, "label": "match / exception", "variant": "return"},
+    {"id": "proofResponse", "from": "api", "to": "web", "y": 910, "label": "one proof response", "variant": "return"},
+    {"id": "renderProof", "from": "web", "to": "operator", "y": 940, "label": "render causal evidence", "variant": "return"}
+  ],
+  "activations": [
+    {"participant": "web", "from": 190, "to": 395, "type": "frontend"},
+    {"participant": "api", "from": 195, "to": 340, "type": "security"},
+    {"participant": "events", "from": 420, "to": 610, "type": "messagebus"},
+    {"participant": "api", "from": 635, "to": 915, "type": "backend"},
+    {"participant": "web", "from": 635, "to": 945, "type": "frontend"}
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Idempotency",
+      "items": [
+        "The request hash protects one key from changed business payloads.",
+        "Ledger uniqueness protects the journal when a source event is replayed."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Timing",
+      "items": [
+        "The HTTP response accepts the docket before the background cycle finishes.",
+        "The workbench polls only until settled, exception, retry or dead letter."
+      ]
+    }
+  ]
+}

@@ -25,4 +25,8 @@ The process boundary is intentionally small. The service and data ownership boun
 
 ## Provenance and regeneration
 
-Archify candidate JSON, source references, receipts and reproducible commands are stored beside the generated HTML under `docs/architecture/sources` and `docs/architecture/evidence`. Learners do not need Archify to open the HTML or use the fallback docs.
+The machine-readable [manifest](manifest.json) lists every HTML artifact, candidate and receipt. Archify candidate JSON and code line references live under `docs/architecture/sources`; finalize and browser-check receipts live under `docs/architecture/evidence`.
+
+The project has no origin remote. For evidence validation only, generation used a clean ignored clone pinned to commit `a9b87a2ae039003aa36f8cece13d4fd45bd0d464` and assigned the non-resolving local-only identity `https://example.invalid/fde-payments-service-platform.git`. No fetch, push or remote repository was created.
+
+All five automated finalize pipelines passed validation, delivery, strict artifact checking and browser checking. They were not separately perceptually reviewed. The lifecycle receipt carries one advisory resolved crossover; it is disclosed in the manifest. Learners do not need Archify to open the HTML or use the fallback docs.
