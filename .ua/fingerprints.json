@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "0ab8b88cae484e5c9617d9f13a748fb8f610d142",
-  "generatedAt": "2026-10-30T05:05:56.085Z",
+  "gitCommitHash": "bbb832f281c1821eabf29befdfccbfc55ecb2ecf",
+  "generatedAt": "2026-10-30T05:39:07.407Z",
   "files": {
     ".env.example": {
       "filePath": ".env.example",
@@ -95,12 +95,12 @@
     },
     "apps/web/index.html": {
       "filePath": "apps/web/index.html",
-      "contentHash": "7fa2c67a6727e21728d1937d45f7c18bf426c85b00c72abaebce14b1ba55ec75",
+      "contentHash": "53b5f83b2003aa7fe7d3520c04765bfa22202ece6b5684b81c72d8e283782ac8",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 27,
+      "totalLines": 40,
       "hasStructuralAnalysis": false
     },
     "apps/web/package.json": {
@@ -782,12 +782,12 @@
     },
     "apps/web/src/styles.css": {
       "filePath": "apps/web/src/styles.css",
-      "contentHash": "0c0729465f53d06ec4686fbc9d91542a7328eeb30d9ab15574fbdd4c03c7c744",
+      "contentHash": "68741b9d13257dfc6794b211c7d394b608cd0d55a6213ecbf4e3e75cfe2ecb61",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 1405,
+      "totalLines": 1437,
       "hasStructuralAnalysis": false
     },
     "apps/web/src/test/fixtures.ts": {
@@ -931,12 +931,12 @@
     },
     "docs/FIRST_DAYS.md": {
       "filePath": "docs/FIRST_DAYS.md",
-      "contentHash": "d721dbde0bfbf99bb476e2f0f7bb0364f3ddff12f356e8230fc1768a8940b17e",
+      "contentHash": "e5af9a2c3f4d83cc4f964efce90b0d36440ec8609e41b17c8bd7169eb43da876",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 116,
+      "totalLines": 117,
       "hasStructuralAnalysis": false
     },
     "docs/adr/ADR-0001-local-service-composition.md": {
@@ -981,12 +981,12 @@
     },
     "docs/architecture/README.md": {
       "filePath": "docs/architecture/README.md",
-      "contentHash": "5aa0d3e7eccfef05354fd66d375e538a098a48ddeb24f33cea8ec0da44f6f257",
+      "contentHash": "cf2cae09207b14c3d9759fd33dae16e8ffc14f6d48088159f32569d1d10291c7",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 33,
+      "totalLines": 35,
       "hasStructuralAnalysis": false
     },
     "docs/architecture/evidence/local-data-model/local-data-model.browser-check.json": {
@@ -1161,12 +1161,12 @@
     },
     "docs/architecture/manifest.json": {
       "filePath": "docs/architecture/manifest.json",
-      "contentHash": "94acdd21fb2db488c13847f3f24d82f1d7d70a8ddee4306ec7efce3de76c4420",
+      "contentHash": "d9b034e79a295c6573e35b5e6776d70f890bfc1dd518e13066dd003cb36fcef1",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 66,
+      "totalLines": 83,
       "hasStructuralAnalysis": false
     },
     "docs/architecture/payment-lifecycle.delivery.json": {
@@ -1301,12 +1301,12 @@
     },
     "docs/browser-qa.md": {
       "filePath": "docs/browser-qa.md",
-      "contentHash": "38f7d558a3d51330fd49a7bcdeb144b0c2c9052bbc2474edd0d4408dbaeafa5b",
+      "contentHash": "fbd46b52a4ea812ebedd72119c1fb39f36f1e6786152ffcc740e0829c362676c",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 40,
+      "totalLines": 68,
       "hasStructuralAnalysis": false
     },
     "docs/change-requests/CR-006-eventing.md": {
@@ -1399,34 +1399,24 @@
       "totalLines": 19,
       "hasStructuralAnalysis": false
     },
-    "docs/generated/.gitkeep": {
-      "filePath": "docs/generated/.gitkeep",
-      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 1,
-      "hasStructuralAnalysis": false
-    },
     "docs/insurance-handoff.md": {
       "filePath": "docs/insurance-handoff.md",
-      "contentHash": "1e5cfc9e6ce30a425e797cdeb252c434d40bb4b2716301646e1c143753eb7810",
+      "contentHash": "8cb8788e47fe31ca2fbf686f6449528483cc2a631450f37ab453afd9f620e5ed",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 43,
+      "totalLines": 57,
       "hasStructuralAnalysis": false
     },
     "docs/ownership-and-handoff.md": {
       "filePath": "docs/ownership-and-handoff.md",
-      "contentHash": "75096c24671b2c8ceebea7d6f972f039a218ad31c005c84d7d3fc1d0e0d8e7be",
+      "contentHash": "5c35df77f7574124611e2be9c94d423ef67719473396d236808215dc186c1ea5",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 50,
+      "totalLines": 52,
       "hasStructuralAnalysis": false
     },
     "docs/runbooks/payment-stalled.md": {
@@ -3928,6 +3918,141 @@
         "test_untrusted_text_removes_controls_and_escapes_markup"
       ],
       "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "docs/architecture/evidence/local-data-model/guarded-review-1/local-data-model.browser-check.json": {
+      "filePath": "docs/architecture/evidence/local-data-model/guarded-review-1/local-data-model.browser-check.json",
+      "contentHash": "ae6f825ae95a53984638e1a5ae0921abf41636374d0c6ddf5cf6d1ad5f274932",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 699,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/local-data-model/guarded-review-1/local-data-model.guarded-context.json": {
+      "filePath": "docs/architecture/evidence/local-data-model/guarded-review-1/local-data-model.guarded-context.json",
+      "contentHash": "4aa6a9030aa3000aa034bee1c0b59f6641442fe74db6bea3e2bb9aaa2b5b47f5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/payment-lifecycle/guarded-review-1/payment-lifecycle.browser-check.json": {
+      "filePath": "docs/architecture/evidence/payment-lifecycle/guarded-review-1/payment-lifecycle.browser-check.json",
+      "contentHash": "c38fde87b846ba0d389578c1b1ed30861931a2d003bf0b4607d6fd0566001b32",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 699,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/payment-lifecycle/guarded-review-1/payment-lifecycle.guarded-context.json": {
+      "filePath": "docs/architecture/evidence/payment-lifecycle/guarded-review-1/payment-lifecycle.guarded-context.json",
+      "contentHash": "afdb39176be6527a7c1ac6b4c442e4d5e5eef71c8038d772453c097684bfb737",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/payment-sequence/guarded-review-1/payment-sequence.browser-check.json": {
+      "filePath": "docs/architecture/evidence/payment-sequence/guarded-review-1/payment-sequence.browser-check.json",
+      "contentHash": "988f02572f1390cc29a5b38f42cae06bd5c49fcf6af5f1d963fa44d1951616ff",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 723,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/payment-sequence/guarded-review-1/payment-sequence.guarded-context.json": {
+      "filePath": "docs/architecture/evidence/payment-sequence/guarded-review-1/payment-sequence.guarded-context.json",
+      "contentHash": "f0f8570f4f7f863c7acf73a5764f5229941f49315040dd6e47c57747b075c629",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/stalled-payment-diagnosis/guarded-review-1/stalled-payment-diagnosis.browser-check.json": {
+      "filePath": "docs/architecture/evidence/stalled-payment-diagnosis/guarded-review-1/stalled-payment-diagnosis.browser-check.json",
+      "contentHash": "d26aa0ac37353878a8461e364aa7b14aff4b39a80166137f1e5f9ebd65e9c333",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1347,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/stalled-payment-diagnosis/guarded-review-1/stalled-payment-diagnosis.guarded-context.json": {
+      "filePath": "docs/architecture/evidence/stalled-payment-diagnosis/guarded-review-1/stalled-payment-diagnosis.guarded-context.json",
+      "contentHash": "ef30b2898e2e96f64d59b65f9f3fc08e02de5d58ac42a25cba712a2279f6b1b0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/system-overview/guarded-review-1/system-overview.browser-check.json": {
+      "filePath": "docs/architecture/evidence/system-overview/guarded-review-1/system-overview.browser-check.json",
+      "contentHash": "06950e09848fc1bf58b31f2f7c3ea00b32ace1fa0f5656ac326ad371658e41a0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 699,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/system-overview/guarded-review-1/system-overview.guarded-context.json": {
+      "filePath": "docs/architecture/evidence/system-overview/guarded-review-1/system-overview.guarded-context.json",
+      "contentHash": "941228444433819d3d308c83296e90341658114ac44bc73726f16d7dafb208bf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": false
+    },
+    "tests/test_static_accessibility.py": {
+      "filePath": "tests/test_static_accessibility.py",
+      "contentHash": "fd24d2462ea5c28c2c094c0687d2699f4ac68219a4c3f5f93b5cce73a7cb2522",
+      "functions": [
+        {
+          "name": "test_static_shell_has_bounded_no_script_fallback",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_motion_and_coarse_pointer_overrides_are_effective",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "test_static_shell_has_bounded_no_script_fallback",
+        "test_motion_and_coarse_pointer_overrides_are_effective"
+      ],
+      "totalLines": 25,
       "hasStructuralAnalysis": true
     }
   }

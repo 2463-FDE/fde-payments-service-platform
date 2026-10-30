@@ -1,6 +1,6 @@
 # Morrowfield Payment Control onboarding
 
-> Generated from `.ua/knowledge-graph.json`, analyzed at commit `0ab8b88cae484e5c9617d9f13a748fb8f610d142` on 2026-10-30. The graph covers 141 files, 236 nodes, 434 relationships, 10 architecture layers, and a 13-step guided tour.
+> Generated from `.ua/knowledge-graph.json`, analyzed at commit `bbb832f281c1821eabf29befdfccbfc55ecb2ecf` on 2026-10-30. The graph covers 151 files, 248 nodes, 436 relationships, 10 architecture layers, and a 13-step guided tour.
 
 ## Project overview
 
@@ -26,6 +26,8 @@ Keep these distinctions visible while working in the repository:
 - Structured local logs are useful evidence, **not a hosted OpenTelemetry backend**.
 - `X-Demo-Role` is an enforced teaching scaffold, **not production authentication**.
 - The AWS, GCP, and combined profiles are planning records, **not provisioned infrastructure**.
+- The insurance export and six named digests are technically accepted, while broader payment-domain adoption remains **untested**.
+- Automated Archify browser checks are **not perceptual visual review**; only the guarded reruns carry separate pre-navigation ownership and denial receipts.
 - Every bank, person, account, payment, clearing record, and scenario is fictional.
 
 ## Architecture layers
@@ -83,6 +85,12 @@ The server—not only the interface—checks the demo role. Operators initiate, 
 
 The Week 6–10 fixtures supply ambiguity, constraints, ownership seams, coaching prompts, and required evidence. They do not implement Kafka, infrastructure as code, hosted observability, hardened identity, or final rollout work for the learner.
 
+### Bounded browser and handoff evidence
+
+The browser QA record separates prior desktop/mobile flow evidence from the completed 320px, 768px, native 200% zoom, keyboard-focus, reduced-motion, no-script, controlled-error, and auditor-permission checks. It also marks the original Archify browser contexts unverified for pre-navigation ownership and denial enforcement, then points to fresh guarded reruns for all five unchanged HTML artifacts.
+
+The insurance handoff record similarly separates byte-level technical acceptance from broader adoption: the exact committed producer export passed schema validation and all six named evidence digests matched, but `compatibilityStatus: example-only-not-tested` remains authoritative for payment-domain applicability.
+
 ### Commit-bound generated artifacts
 
 The Understand Anything graph records the clean implementation commit. A later commit may add only `.ua/` and this onboarding guide without making the graph stale. Any other source or ordinary documentation change requires graph regeneration.
@@ -95,7 +103,7 @@ Read `README.md` and `PRODUCT.md`. Establish the fictional product journey, loca
 
 ### 2. First-days map
 
-Read `docs/FIRST_DAYS.md`, `docs/service-catalog.md`, and `docs/ownership-and-handoff.md`. These documents explain the recommended exploration sequence and who owns each state transition and evidence seam.
+Read `docs/FIRST_DAYS.md`, `docs/service-catalog.md`, and `docs/ownership-and-handoff.md`. These documents explain the recommended exploration sequence, who owns each state transition, and where the technically accepted but adoption-untested insurance handoff is recorded.
 
 ### 3. Runtime composition
 
@@ -119,7 +127,7 @@ Read `reconciliation/service.py`, `repository.py`, and `models.py`, then inspect
 
 ### 8. Workbench orchestration
 
-Move to `apps/web/src/main.tsx`, `App.tsx`, `api.ts`, and `models.ts`. See how selected-payment state, URL state, roles, bootstrap data, and bounded polling connect the browser to the API.
+Start with `apps/web/index.html`, then move to `main.tsx`, `App.tsx`, `api.ts`, and `models.ts`. The shell supplies the bounded no-script fallback; the React path coordinates selected-payment state, URL state, roles, bootstrap data, and bounded polling.
 
 ### 9. Evidence and exceptions
 
@@ -127,7 +135,7 @@ Read `PaymentForm.tsx`, `ProofLane.tsx`, `RecentPayments.tsx`, `ExceptionQueue.t
 
 ### 10. Behavioral proof
 
-Use `tests/test_payment_journey.py`, `test_security_and_exceptions.py`, `test_event_store.py`, `test_text_safety.py`, and `apps/web/src/App.test.tsx` as executable specifications. They cover the standard journey, replay safety, retries, roles, origin denial, mismatch resolution, escaping, and frontend state preservation.
+Use `tests/test_payment_journey.py`, `test_security_and_exceptions.py`, `test_event_store.py`, `test_text_safety.py`, `test_static_accessibility.py`, and `apps/web/src/App.test.tsx` as executable specifications. They cover the standard journey, replay safety, retries, roles, origin denial, mismatch resolution, escaping, frontend state preservation, no-script guidance, reduced motion, and coarse-pointer controls.
 
 ### 11. Learner change desk
 
@@ -135,16 +143,17 @@ Read `docs/curriculum-map.md`, `src/payments_platform/change_briefs.py`, and the
 
 ### 12. Architecture and diagnosis
 
-Open `docs/architecture/README.md` and the source JSON under `docs/architecture/sources/`. Pair the stalled-payment diagnostic view with `docs/runbooks/payment-stalled.md`; both encourage evidence-first diagnosis rather than blind replay.
+Open `docs/architecture/README.md`, `manifest.json`, and the source JSON under `docs/architecture/sources/`. The guarded-review directories retain fresh automated browser receipts plus process-specific pre-navigation denial and Chrome ownership evidence. Pair the stalled-payment view with `docs/runbooks/payment-stalled.md`; automated checks still do not claim perceptual review.
 
 ### 13. Handoff and freshness
 
-Finish with `docs/insurance-handoff.md`, `handoff/insurance-evidence.schema.json`, `scripts/validate_handoff.py`, `docs/freshness.md`, and `scripts/check_generated_freshness.py`. These define how to make portable, synthetic, verifiable claims after implementation changes.
+Finish with `docs/insurance-handoff.md`, `handoff/insurance-evidence.schema.json`, `scripts/validate_handoff.py`, `docs/freshness.md`, and `scripts/check_generated_freshness.py`. The first set records exact technical acceptance without claiming broader adoption; the second keeps graph evidence bound to the clean implementation commit.
 
 ## File map
 
 ### UI Workbench
 
+- `apps/web/index.html` — document shell, React mount point, and bounded no-JavaScript local identity fallback.
 - `apps/web/src/App.tsx` — root workbench state, URL-backed views, selected-payment custody, roles, loading, and polling.
 - `apps/web/src/api.ts` — typed same-origin API calls and `ApiError` handling.
 - `apps/web/src/models.ts` — shared frontend data contracts.
@@ -193,6 +202,7 @@ Finish with `docs/insurance-handoff.md`, `handoff/insurance-evidence.schema.json
 - `tests/test_payment_journey.py` — settlement, idempotency, retry, and replay behavior.
 - `tests/test_security_and_exceptions.py` — roles, origin checks, blocked accounts, mismatches, and escaped output.
 - `tests/test_event_store.py` — event identity deduplication.
+- `tests/test_static_accessibility.py` — no-script, reduced-motion, and coarse-pointer safeguards.
 - `apps/web/src/App.test.tsx` — bootstrap and frontend state transitions.
 - `scripts/dev.py` — task-owned API and Vite process lifecycle.
 - `scripts/reset_demo.py` — safety-checked synthetic state reset.
@@ -213,7 +223,7 @@ Finish with `docs/insurance-handoff.md`, `handoff/insurance-evidence.schema.json
 - `docs/architecture/sources/*.json` — typed source models for the five views.
 - `docs/architecture/*.html` — standalone interactive renderings.
 - `docs/architecture/*.delivery.json` — delivery receipts.
-- `docs/architecture/evidence/` — strict finalize and browser-check evidence.
+- `docs/architecture/evidence/` — strict finalize and browser-check evidence; each `guarded-review-1/` directory pairs an automated browser receipt with retained pre-navigation ownership and denial evidence.
 
 ### Learning Documentation
 

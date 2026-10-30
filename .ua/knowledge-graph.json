@@ -24,8 +24,8 @@
       "Vitest"
     ],
     "description": "Synthetic local-first payment initiation, ledger, and reconciliation brownfield for small teams learning bounded ownership, idempotency, failure handling, and handoff.",
-    "analyzedAt": "2026-10-30T05:05:35Z",
-    "gitCommitHash": "0ab8b88cae484e5c9617d9f13a748fb8f610d142"
+    "analyzedAt": "2026-10-30T05:39:07.375Z",
+    "gitCommitHash": "bbb832f281c1821eabf29befdfccbfc55ecb2ecf"
   },
   "nodes": [
     {
@@ -1713,19 +1713,6 @@
       "complexity": "simple"
     },
     {
-      "id": "file:apps/web/index.html",
-      "type": "file",
-      "name": "index.html",
-      "filePath": "apps/web/index.html",
-      "summary": "Provides the minimal Vite document shell, metadata, favicon, and React mount point for the workbench.",
-      "tags": [
-        "frontend",
-        "react",
-        "workbench"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "config:apps/web/package.json",
       "type": "config",
       "name": "package.json",
@@ -1817,32 +1804,6 @@
       "complexity": "simple"
     },
     {
-      "id": "document:docs/FIRST_DAYS.md",
-      "type": "document",
-      "name": "FIRST_DAYS.md",
-      "filePath": "docs/FIRST_DAYS.md",
-      "summary": "Guides a new team through setup, system boundaries, the standard journey, failure scenarios, evidence inspection, and initial ownership decisions.",
-      "tags": [
-        "documentation",
-        "learning",
-        "project-guide"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "document:docs/browser-qa.md",
-      "type": "document",
-      "name": "browser-qa.md",
-      "filePath": "docs/browser-qa.md",
-      "summary": "Records task-owned browser isolation, desktop/mobile workflow checks, accessibility results, and honest QA limitations.",
-      "tags": [
-        "documentation",
-        "learning",
-        "project-guide"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "document:docs/curriculum-map.md",
       "type": "document",
       "name": "curriculum-map.md",
@@ -1887,32 +1848,6 @@
       "name": "freshness.md",
       "filePath": "docs/freshness.md",
       "summary": "Defines commit-bound Understand Anything freshness and the limited generated-only drift allowed after analysis.",
-      "tags": [
-        "documentation",
-        "learning",
-        "project-guide"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "document:docs/insurance-handoff.md",
-      "type": "document",
-      "name": "insurance-handoff.md",
-      "filePath": "docs/insurance-handoff.md",
-      "summary": "Describes the optional synthetic evidence contract for a future insurance-modernization handoff and its validation boundaries.",
-      "tags": [
-        "documentation",
-        "learning",
-        "project-guide"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "document:docs/ownership-and-handoff.md",
-      "type": "document",
-      "name": "ownership-and-handoff.md",
-      "filePath": "docs/ownership-and-handoff.md",
-      "summary": "Defines small-team ownership, interfaces, evidence custody, escalation, and handoff expectations.",
       "tags": [
         "documentation",
         "learning",
@@ -1999,19 +1934,6 @@
       "complexity": "simple"
     },
     {
-      "id": "document:docs/architecture/README.md",
-      "type": "document",
-      "name": "README.md",
-      "filePath": "docs/architecture/README.md",
-      "summary": "Indexes five validated, standalone Archify views for system structure, payment sequence, local data, lifecycle, and stalled-payment diagnosis.",
-      "tags": [
-        "documentation",
-        "learning",
-        "project-guide"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "config:docs/architecture/local-data-model.delivery.json",
       "type": "config",
       "name": "local-data-model.delivery.json",
@@ -2036,19 +1958,6 @@
         "evidence"
       ],
       "complexity": "complex"
-    },
-    {
-      "id": "config:docs/architecture/manifest.json",
-      "type": "config",
-      "name": "manifest.json",
-      "filePath": "docs/architecture/manifest.json",
-      "summary": "Pins the validated architecture views to their source commit and records candidate, HTML, receipt, and evidence paths.",
-      "tags": [
-        "architecture",
-        "generated-artifact",
-        "evidence"
-      ],
-      "complexity": "moderate"
     },
     {
       "id": "config:docs/architecture/payment-lifecycle.delivery.json",
@@ -2610,19 +2519,6 @@
       "complexity": "moderate"
     },
     {
-      "id": "file:apps/web/src/styles.css",
-      "type": "file",
-      "name": "styles.css",
-      "filePath": "apps/web/src/styles.css",
-      "summary": "Implements the responsive visual system, custody-docket layout, semantic states, and accessible workbench interactions.",
-      "tags": [
-        "frontend",
-        "react",
-        "workbench"
-      ],
-      "complexity": "complex"
-    },
-    {
       "id": "file:apps/web/src/test/setup.ts",
       "type": "file",
       "name": "setup.ts",
@@ -2671,19 +2567,6 @@
         "api-schema",
         "contract",
         "validation"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "file:docs/generated/.gitkeep",
-      "type": "file",
-      "name": ".gitkeep",
-      "filePath": "docs/generated/.gitkeep",
-      "summary": "Keeps the generated-document directory present before commit-bound onboarding generation.",
-      "tags": [
-        "project-support",
-        "local-first",
-        "brownfield"
       ],
       "complexity": "simple"
     },
@@ -3421,6 +3304,311 @@
         "test"
       ],
       "complexity": "simple"
+    },
+    {
+      "id": "file:apps/web/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "apps/web/index.html",
+      "summary": "Provides the Vite document shell, product metadata, React mount point, and a bounded no-JavaScript fallback that links to the local API identity.",
+      "tags": [
+        "frontend",
+        "document-shell",
+        "accessibility",
+        "no-script",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/FIRST_DAYS.md",
+      "type": "document",
+      "name": "FIRST_DAYS.md",
+      "filePath": "docs/FIRST_DAYS.md",
+      "summary": "Guides a new team through local identity, one payment journey, failure reproduction, bounded first changes, ownership, and the technically accepted but adoption-untested insurance handoff.",
+      "tags": [
+        "documentation",
+        "onboarding",
+        "local-development",
+        "handoff"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/browser-qa.md",
+      "type": "document",
+      "name": "browser-qa.md",
+      "filePath": "docs/browser-qa.md",
+      "summary": "Records deny-first browser ownership, business-flow checks, the 320/768 and native-zoom accessibility matrix, bounded limitations, and guarded Archify browser-context evidence.",
+      "tags": [
+        "documentation",
+        "browser-qa",
+        "accessibility",
+        "local-only",
+        "evidence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/insurance-handoff.md",
+      "type": "document",
+      "name": "insurance-handoff.md",
+      "filePath": "docs/insurance-handoff.md",
+      "summary": "Defines the synthetic insurance evidence contract and records exact producer export, schema, validator, and six-file digest acceptance while keeping broader payment-domain applicability untested.",
+      "tags": [
+        "documentation",
+        "handoff",
+        "contract-validation",
+        "synthetic-evidence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/ownership-and-handoff.md",
+      "type": "document",
+      "name": "ownership-and-handoff.md",
+      "filePath": "docs/ownership-and-handoff.md",
+      "summary": "Defines two- and three-person ownership, handoff packet requirements, cross-service completion rules, and the distinction between technical contract acceptance and untested adoption.",
+      "tags": [
+        "documentation",
+        "ownership",
+        "handoff",
+        "team-boundaries"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/architecture/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "docs/architecture/README.md",
+      "summary": "Indexes the five standalone Archify views and explains architecture scope, provenance, original context-proof limitation, and the later guarded browser reruns.",
+      "tags": [
+        "documentation",
+        "architecture",
+        "archify",
+        "provenance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:docs/architecture/manifest.json",
+      "type": "config",
+      "name": "manifest.json",
+      "filePath": "docs/architecture/manifest.json",
+      "summary": "Pins each architecture view to candidate, HTML, delivery, finalize, original browser, guarded browser, and pre-navigation context receipts while disclosing visual-review status.",
+      "tags": [
+        "architecture",
+        "artifact-manifest",
+        "browser-evidence",
+        "provenance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:apps/web/src/styles.css",
+      "type": "file",
+      "name": "styles.css",
+      "filePath": "apps/web/src/styles.css",
+      "summary": "Implements the responsive custody-docket visual system, semantic states, visible focus, bounded no-script presentation, 48px coarse-pointer controls, and effective reduced-motion overrides.",
+      "tags": [
+        "frontend",
+        "design-system",
+        "responsive",
+        "accessibility",
+        "reduced-motion",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:docs/architecture/evidence/system-overview/guarded-review-1/system-overview.browser-check.json",
+      "type": "config",
+      "name": "system-overview.browser-check.json",
+      "filePath": "docs/architecture/evidence/system-overview/guarded-review-1/system-overview.browser-check.json",
+      "summary": "Archify automated-browser receipt for the unchanged system-overview artifact, binding current provenance and artifact bytes to passing containment, theme, readability, viewer chrome, and still-state checks.",
+      "tags": [
+        "archify",
+        "browser-check",
+        "automated-evidence",
+        "provenance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:docs/architecture/evidence/system-overview/guarded-review-1/system-overview.guarded-context.json",
+      "type": "config",
+      "name": "system-overview.guarded-context.json",
+      "filePath": "docs/architecture/evidence/system-overview/guarded-review-1/system-overview.guarded-context.json",
+      "summary": "Retains the system-overview Archify browser process's pre-navigation denial, task-owned proxy identity, effective guarded Chrome arguments, artifact digest, and explicit non-perceptual limitations.",
+      "tags": [
+        "archify",
+        "browser-ownership",
+        "egress-denial",
+        "evidence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:docs/architecture/evidence/payment-sequence/guarded-review-1/payment-sequence.browser-check.json",
+      "type": "config",
+      "name": "payment-sequence.browser-check.json",
+      "filePath": "docs/architecture/evidence/payment-sequence/guarded-review-1/payment-sequence.browser-check.json",
+      "summary": "Archify automated-browser receipt for the unchanged payment-sequence artifact, binding current provenance and artifact bytes to passing containment, theme, readability, viewer chrome, and still-state checks.",
+      "tags": [
+        "archify",
+        "browser-check",
+        "automated-evidence",
+        "provenance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:docs/architecture/evidence/payment-sequence/guarded-review-1/payment-sequence.guarded-context.json",
+      "type": "config",
+      "name": "payment-sequence.guarded-context.json",
+      "filePath": "docs/architecture/evidence/payment-sequence/guarded-review-1/payment-sequence.guarded-context.json",
+      "summary": "Retains the payment-sequence Archify browser process's pre-navigation denial, task-owned proxy identity, effective guarded Chrome arguments, artifact digest, and explicit non-perceptual limitations.",
+      "tags": [
+        "archify",
+        "browser-ownership",
+        "egress-denial",
+        "evidence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:docs/architecture/evidence/local-data-model/guarded-review-1/local-data-model.browser-check.json",
+      "type": "config",
+      "name": "local-data-model.browser-check.json",
+      "filePath": "docs/architecture/evidence/local-data-model/guarded-review-1/local-data-model.browser-check.json",
+      "summary": "Archify automated-browser receipt for the unchanged local-data-model artifact, binding current provenance and artifact bytes to passing containment, theme, readability, viewer chrome, and still-state checks.",
+      "tags": [
+        "archify",
+        "browser-check",
+        "automated-evidence",
+        "provenance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:docs/architecture/evidence/local-data-model/guarded-review-1/local-data-model.guarded-context.json",
+      "type": "config",
+      "name": "local-data-model.guarded-context.json",
+      "filePath": "docs/architecture/evidence/local-data-model/guarded-review-1/local-data-model.guarded-context.json",
+      "summary": "Retains the local-data-model Archify browser process's pre-navigation denial, task-owned proxy identity, effective guarded Chrome arguments, artifact digest, and explicit non-perceptual limitations.",
+      "tags": [
+        "archify",
+        "browser-ownership",
+        "egress-denial",
+        "evidence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:docs/architecture/evidence/payment-lifecycle/guarded-review-1/payment-lifecycle.browser-check.json",
+      "type": "config",
+      "name": "payment-lifecycle.browser-check.json",
+      "filePath": "docs/architecture/evidence/payment-lifecycle/guarded-review-1/payment-lifecycle.browser-check.json",
+      "summary": "Archify automated-browser receipt for the unchanged payment-lifecycle artifact, binding current provenance and artifact bytes to passing containment, theme, readability, viewer chrome, and still-state checks.",
+      "tags": [
+        "archify",
+        "browser-check",
+        "automated-evidence",
+        "provenance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:docs/architecture/evidence/payment-lifecycle/guarded-review-1/payment-lifecycle.guarded-context.json",
+      "type": "config",
+      "name": "payment-lifecycle.guarded-context.json",
+      "filePath": "docs/architecture/evidence/payment-lifecycle/guarded-review-1/payment-lifecycle.guarded-context.json",
+      "summary": "Retains the payment-lifecycle Archify browser process's pre-navigation denial, task-owned proxy identity, effective guarded Chrome arguments, artifact digest, and explicit non-perceptual limitations.",
+      "tags": [
+        "archify",
+        "browser-ownership",
+        "egress-denial",
+        "evidence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:docs/architecture/evidence/stalled-payment-diagnosis/guarded-review-1/stalled-payment-diagnosis.browser-check.json",
+      "type": "config",
+      "name": "stalled-payment-diagnosis.browser-check.json",
+      "filePath": "docs/architecture/evidence/stalled-payment-diagnosis/guarded-review-1/stalled-payment-diagnosis.browser-check.json",
+      "summary": "Archify automated-browser receipt for the unchanged stalled-payment-diagnosis artifact, binding current provenance and artifact bytes to passing containment, theme, readability, viewer chrome, and still-state checks.",
+      "tags": [
+        "archify",
+        "browser-check",
+        "automated-evidence",
+        "provenance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:docs/architecture/evidence/stalled-payment-diagnosis/guarded-review-1/stalled-payment-diagnosis.guarded-context.json",
+      "type": "config",
+      "name": "stalled-payment-diagnosis.guarded-context.json",
+      "filePath": "docs/architecture/evidence/stalled-payment-diagnosis/guarded-review-1/stalled-payment-diagnosis.guarded-context.json",
+      "summary": "Retains the stalled-payment-diagnosis Archify browser process's pre-navigation denial, task-owned proxy identity, effective guarded Chrome arguments, artifact digest, and explicit non-perceptual limitations.",
+      "tags": [
+        "archify",
+        "browser-ownership",
+        "egress-denial",
+        "evidence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_static_accessibility.py",
+      "type": "file",
+      "name": "test_static_accessibility.py",
+      "filePath": "tests/test_static_accessibility.py",
+      "summary": "Pins the static no-JavaScript fallback plus effective reduced-motion and coarse-pointer CSS rules that were corrected during bounded browser acceptance testing.",
+      "tags": [
+        "test",
+        "accessibility",
+        "no-script",
+        "reduced-motion"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_static_accessibility.py:test_static_shell_has_bounded_no_script_fallback",
+      "type": "function",
+      "name": "test_static_shell_has_bounded_no_script_fallback",
+      "filePath": "tests/test_static_accessibility.py",
+      "summary": "Verifies the HTML shell contains a bounded no-script explanation and a local API identity link.",
+      "tags": [
+        "test",
+        "accessibility",
+        "no-script"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "function:tests/test_static_accessibility.py:test_motion_and_coarse_pointer_overrides_are_effective",
+      "type": "function",
+      "name": "test_motion_and_coarse_pointer_overrides_are_effective",
+      "filePath": "tests/test_static_accessibility.py",
+      "summary": "Verifies reduced-motion declarations use effective overrides and coarse-pointer selectors cover all primary form controls.",
+      "tags": [
+        "test",
+        "accessibility",
+        "reduced-motion",
+        "coarse-pointer"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        14,
+        24
+      ]
     }
   ],
   "edges": [
@@ -3668,202 +3856,6 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:apps/web/src/App.test.tsx",
-      "target": "file:apps/web/src/App.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/App.test.tsx",
-      "target": "file:apps/web/src/test/fixtures.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/App.tsx",
-      "target": "file:apps/web/src/api.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/App.tsx",
-      "target": "file:apps/web/src/components/ChangeBriefs.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/App.tsx",
-      "target": "file:apps/web/src/components/ExceptionQueue.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/App.tsx",
-      "target": "file:apps/web/src/components/PaymentForm.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/App.tsx",
-      "target": "file:apps/web/src/components/ProofLane.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/App.tsx",
-      "target": "file:apps/web/src/components/RecentPayments.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/App.tsx",
-      "target": "file:apps/web/src/models.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/api.ts",
-      "target": "file:apps/web/src/models.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/ChangeBriefs.tsx",
-      "target": "file:apps/web/src/models.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/ExceptionQueue.tsx",
-      "target": "file:apps/web/src/api.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/ExceptionQueue.tsx",
-      "target": "file:apps/web/src/components/StateMark.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/ExceptionQueue.tsx",
-      "target": "file:apps/web/src/format.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/ExceptionQueue.tsx",
-      "target": "file:apps/web/src/models.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/PaymentForm.tsx",
-      "target": "file:apps/web/src/api.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/PaymentForm.tsx",
-      "target": "file:apps/web/src/models.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/ProofLane.tsx",
-      "target": "file:apps/web/src/api.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/ProofLane.tsx",
-      "target": "file:apps/web/src/components/StateMark.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/ProofLane.tsx",
-      "target": "file:apps/web/src/format.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/ProofLane.tsx",
-      "target": "file:apps/web/src/models.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/RecentPayments.tsx",
-      "target": "file:apps/web/src/components/StateMark.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/RecentPayments.tsx",
-      "target": "file:apps/web/src/format.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/RecentPayments.tsx",
-      "target": "file:apps/web/src/models.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/components/StateMark.tsx",
-      "target": "file:apps/web/src/format.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/main.tsx",
-      "target": "file:apps/web/src/App.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/main.tsx",
-      "target": "file:apps/web/src/styles.css",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:apps/web/src/test/fixtures.ts",
-      "target": "file:apps/web/src/models.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "function:apps/web/src/App.tsx:App",
@@ -4207,160 +4199,6 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:src/payments_platform/events/pump.py",
-      "target": "file:src/payments_platform/events/models.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/events/pump.py",
-      "target": "file:src/payments_platform/events/relay.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/events/pump.py",
-      "target": "file:src/payments_platform/events/store.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/events/pump.py",
-      "target": "file:src/payments_platform/observability.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/events/relay.py",
-      "target": "file:src/payments_platform/events/store.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/events/relay.py",
-      "target": "file:src/payments_platform/shared/clock.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/events/relay.py",
-      "target": "file:src/payments_platform/shared/db.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/events/store.py",
-      "target": "file:src/payments_platform/events/models.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/events/store.py",
-      "target": "file:src/payments_platform/shared/clock.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/events/store.py",
-      "target": "file:src/payments_platform/shared/db.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/ledger/repository.py",
-      "target": "file:src/payments_platform/ledger/models.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/ledger/repository.py",
-      "target": "file:src/payments_platform/shared/clock.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/ledger/repository.py",
-      "target": "file:src/payments_platform/shared/db.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/ledger/service.py",
-      "target": "file:src/payments_platform/events/models.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/ledger/service.py",
-      "target": "file:src/payments_platform/ledger/repository.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/reconciliation/repository.py",
-      "target": "file:src/payments_platform/reconciliation/models.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/reconciliation/repository.py",
-      "target": "file:src/payments_platform/shared/clock.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/reconciliation/repository.py",
-      "target": "file:src/payments_platform/shared/db.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/reconciliation/service.py",
-      "target": "file:src/payments_platform/events/models.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/reconciliation/service.py",
-      "target": "file:src/payments_platform/reconciliation/repository.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/reconciliation/service.py",
-      "target": "file:src/payments_platform/shared/text.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/shared/db.py",
-      "target": "file:src/payments_platform/shared/clock.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:src/payments_platform/events/pump.py",
@@ -4973,195 +4811,6 @@
     },
     {
       "source": "file:src/payments_platform/api.py",
-      "target": "file:src/payments_platform/__init__.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/api.py",
-      "target": "file:src/payments_platform/config.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/api.py",
-      "target": "file:src/payments_platform/observability.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/api.py",
-      "target": "file:src/payments_platform/payments/models.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/api.py",
-      "target": "file:src/payments_platform/payments/repository.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/api.py",
-      "target": "file:src/payments_platform/payments/service.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/api.py",
-      "target": "file:src/payments_platform/runtime.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/api.py",
-      "target": "file:src/payments_platform/security.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/payments/repository.py",
-      "target": "file:src/payments_platform/payments/models.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/payments/repository.py",
-      "target": "file:src/payments_platform/shared/clock.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/payments/repository.py",
-      "target": "file:src/payments_platform/shared/db.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/payments/service.py",
-      "target": "file:src/payments_platform/events/models.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/payments/service.py",
-      "target": "file:src/payments_platform/observability.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/payments/service.py",
-      "target": "file:src/payments_platform/payments/models.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/payments/service.py",
-      "target": "file:src/payments_platform/payments/repository.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/payments/service.py",
-      "target": "file:src/payments_platform/shared/text.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/runtime.py",
-      "target": "file:src/payments_platform/change_briefs.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/runtime.py",
-      "target": "file:src/payments_platform/config.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/runtime.py",
-      "target": "file:src/payments_platform/events/pump.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/runtime.py",
-      "target": "file:src/payments_platform/events/relay.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/runtime.py",
-      "target": "file:src/payments_platform/events/store.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/runtime.py",
-      "target": "file:src/payments_platform/ledger/repository.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/runtime.py",
-      "target": "file:src/payments_platform/ledger/service.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/runtime.py",
-      "target": "file:src/payments_platform/payments/repository.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/runtime.py",
-      "target": "file:src/payments_platform/payments/service.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/runtime.py",
-      "target": "file:src/payments_platform/reconciliation/repository.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/runtime.py",
-      "target": "file:src/payments_platform/reconciliation/service.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/payments_platform/api.py",
       "target": "file:tests/test_payment_journey.py",
       "type": "tested_by",
       "direction": "forward",
@@ -5399,13 +5048,6 @@
       "weight": 0.5
     },
     {
-      "source": "document:DESIGN.md",
-      "target": "file:apps/web/src/styles.css",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "config:pyproject.toml",
       "target": "file:src/payments_platform/api.py",
       "type": "configures",
@@ -5535,216 +5177,6 @@
       "source": "document:docs/failure-model.md",
       "target": "file:src/payments_platform/ledger/repository.py",
       "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:docs/ownership-and-handoff.md",
-      "target": "file:src/payments_platform/runtime.py",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:docs/browser-qa.md",
-      "target": "file:apps/web/src/App.tsx",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:docs/design-direction.md",
-      "target": "file:apps/web/src/styles.css",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:docs/architecture/README.md",
-      "target": "file:src/payments_platform/runtime.py",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:docs/architecture/README.md",
-      "target": "file:src/payments_platform/events/pump.py",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/local-data-model.delivery.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/payment-lifecycle.delivery.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/payment-sequence.delivery.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/stalled-payment-diagnosis.delivery.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/system-overview.delivery.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/local-data-model/local-data-model.browser-check.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/local-data-model/local-data-model.finalize-summary.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/local-data-model/local-data-model.finalize.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/payment-lifecycle/payment-lifecycle.browser-check.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/payment-lifecycle/payment-lifecycle.finalize-summary.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/payment-lifecycle/payment-lifecycle.finalize.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/payment-sequence/payment-sequence.browser-check.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/payment-sequence/payment-sequence.finalize-summary.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/payment-sequence/payment-sequence.finalize.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/stalled-payment-diagnosis/stalled-payment-diagnosis.browser-check.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/stalled-payment-diagnosis/stalled-payment-diagnosis.finalize-summary.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/stalled-payment-diagnosis/stalled-payment-diagnosis.finalize.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/system-overview/system-overview.browser-check.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/system-overview/system-overview.finalize-summary.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/evidence/system-overview/system-overview.finalize.json",
-      "target": "config:docs/architecture/manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/sources/local-data-model.erd.json",
-      "target": "document:docs/architecture/README.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/sources/payment-lifecycle.lifecycle.json",
-      "target": "document:docs/architecture/README.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/sources/payment-sequence.sequence.json",
-      "target": "document:docs/architecture/README.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/sources/stalled-payment-diagnosis.workflow.json",
-      "target": "document:docs/architecture/README.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:docs/architecture/sources/system-overview.architecture.json",
-      "target": "document:docs/architecture/README.md",
-      "type": "related",
       "direction": "forward",
       "weight": 0.5
     },
@@ -6288,29 +5720,8 @@
       "weight": 0.5
     },
     {
-      "source": "file:apps/web/index.html",
-      "target": "file:apps/web/src/main.tsx",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "document:docs/FIRST_DAYS.md",
-      "target": "file:src/payments_platform/runtime.py",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "document:docs/freshness.md",
       "target": "file:scripts/check_generated_freshness.py",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:docs/insurance-handoff.md",
-      "target": "file:scripts/validate_handoff.py",
       "type": "documents",
       "direction": "forward",
       "weight": 0.5
@@ -6351,53 +5762,11 @@
       "weight": 0.5
     },
     {
-      "source": "file:docs/architecture/local-data-model.html",
-      "target": "document:docs/architecture/README.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:docs/architecture/payment-lifecycle.html",
-      "target": "document:docs/architecture/README.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:docs/architecture/payment-sequence.html",
-      "target": "document:docs/architecture/README.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:docs/architecture/stalled-payment-diagnosis.html",
-      "target": "document:docs/architecture/README.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:docs/architecture/system-overview.html",
-      "target": "document:docs/architecture/README.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "file:.hallmark/salt",
       "target": "document:DESIGN.md",
       "type": "related",
       "direction": "forward",
       "weight": 0.5
-    },
-    {
-      "source": "config:.impeccable/design.json",
-      "target": "file:apps/web/src/styles.css",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
     },
     {
       "source": "file:apps/web/src/test/setup.ts",
@@ -6410,13 +5779,6 @@
       "source": "document:contracts/README.md",
       "target": "config:contracts/payment-create.schema.json",
       "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:docs/generated/.gitkeep",
-      "target": "document:docs/freshness.md",
-      "type": "related",
       "direction": "forward",
       "weight": 0.5
     },
@@ -6461,6 +5823,923 @@
       "type": "related",
       "direction": "forward",
       "weight": 0.5
+    },
+    {
+      "source": "file:apps/web/index.html",
+      "target": "file:apps/web/src/main.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:docs/FIRST_DAYS.md",
+      "target": "file:src/payments_platform/api.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/FIRST_DAYS.md",
+      "target": "file:src/payments_platform/runtime.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/FIRST_DAYS.md",
+      "target": "document:docs/insurance-handoff.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/browser-qa.md",
+      "target": "file:apps/web/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/browser-qa.md",
+      "target": "file:apps/web/src/styles.css",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/browser-qa.md",
+      "target": "file:tests/test_static_accessibility.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/browser-qa.md",
+      "target": "config:docs/architecture/manifest.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/insurance-handoff.md",
+      "target": "config:handoff/insurance-evidence.schema.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/insurance-handoff.md",
+      "target": "file:scripts/validate_handoff.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/ownership-and-handoff.md",
+      "target": "document:docs/insurance-handoff.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/ownership-and-handoff.md",
+      "target": "document:docs/service-catalog.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/architecture/README.md",
+      "target": "file:docs/architecture/system-overview.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/manifest.json",
+      "target": "file:docs/architecture/system-overview.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/architecture/README.md",
+      "target": "file:docs/architecture/payment-sequence.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/manifest.json",
+      "target": "file:docs/architecture/payment-sequence.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/architecture/README.md",
+      "target": "file:docs/architecture/local-data-model.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/manifest.json",
+      "target": "file:docs/architecture/local-data-model.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/architecture/README.md",
+      "target": "file:docs/architecture/payment-lifecycle.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/manifest.json",
+      "target": "file:docs/architecture/payment-lifecycle.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/architecture/README.md",
+      "target": "file:docs/architecture/stalled-payment-diagnosis.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/manifest.json",
+      "target": "file:docs/architecture/stalled-payment-diagnosis.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/system-overview/guarded-review-1/system-overview.browser-check.json",
+      "target": "file:docs/architecture/system-overview.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/system-overview/guarded-review-1/system-overview.guarded-context.json",
+      "target": "config:docs/architecture/evidence/system-overview/guarded-review-1/system-overview.browser-check.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/system-overview/guarded-review-1/system-overview.guarded-context.json",
+      "target": "file:scripts/deny_egress_proxy.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/payment-sequence/guarded-review-1/payment-sequence.browser-check.json",
+      "target": "file:docs/architecture/payment-sequence.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/payment-sequence/guarded-review-1/payment-sequence.guarded-context.json",
+      "target": "config:docs/architecture/evidence/payment-sequence/guarded-review-1/payment-sequence.browser-check.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/payment-sequence/guarded-review-1/payment-sequence.guarded-context.json",
+      "target": "file:scripts/deny_egress_proxy.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/local-data-model/guarded-review-1/local-data-model.browser-check.json",
+      "target": "file:docs/architecture/local-data-model.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/local-data-model/guarded-review-1/local-data-model.guarded-context.json",
+      "target": "config:docs/architecture/evidence/local-data-model/guarded-review-1/local-data-model.browser-check.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/local-data-model/guarded-review-1/local-data-model.guarded-context.json",
+      "target": "file:scripts/deny_egress_proxy.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/payment-lifecycle/guarded-review-1/payment-lifecycle.browser-check.json",
+      "target": "file:docs/architecture/payment-lifecycle.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/payment-lifecycle/guarded-review-1/payment-lifecycle.guarded-context.json",
+      "target": "config:docs/architecture/evidence/payment-lifecycle/guarded-review-1/payment-lifecycle.browser-check.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/payment-lifecycle/guarded-review-1/payment-lifecycle.guarded-context.json",
+      "target": "file:scripts/deny_egress_proxy.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/stalled-payment-diagnosis/guarded-review-1/stalled-payment-diagnosis.browser-check.json",
+      "target": "file:docs/architecture/stalled-payment-diagnosis.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/stalled-payment-diagnosis/guarded-review-1/stalled-payment-diagnosis.guarded-context.json",
+      "target": "config:docs/architecture/evidence/stalled-payment-diagnosis/guarded-review-1/stalled-payment-diagnosis.browser-check.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:docs/architecture/evidence/stalled-payment-diagnosis/guarded-review-1/stalled-payment-diagnosis.guarded-context.json",
+      "target": "file:scripts/deny_egress_proxy.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_static_accessibility.py",
+      "target": "function:tests/test_static_accessibility.py:test_static_shell_has_bounded_no_script_fallback",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_static_accessibility.py",
+      "target": "function:tests/test_static_accessibility.py:test_motion_and_coarse_pointer_overrides_are_effective",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_static_accessibility.py",
+      "target": "function:tests/test_static_accessibility.py:test_static_shell_has_bounded_no_script_fallback",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_static_accessibility.py",
+      "target": "function:tests/test_static_accessibility.py:test_motion_and_coarse_pointer_overrides_are_effective",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/web/index.html",
+      "target": "file:tests/test_static_accessibility.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:apps/web/src/styles.css",
+      "target": "file:tests/test_static_accessibility.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:apps/web/src/App.test.tsx",
+      "target": "file:apps/web/src/App.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/App.test.tsx",
+      "target": "file:apps/web/src/test/fixtures.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/App.tsx",
+      "target": "file:apps/web/src/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/App.tsx",
+      "target": "file:apps/web/src/components/ChangeBriefs.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/App.tsx",
+      "target": "file:apps/web/src/components/ExceptionQueue.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/App.tsx",
+      "target": "file:apps/web/src/components/PaymentForm.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/App.tsx",
+      "target": "file:apps/web/src/components/ProofLane.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/App.tsx",
+      "target": "file:apps/web/src/components/RecentPayments.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/App.tsx",
+      "target": "file:apps/web/src/models.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/api.ts",
+      "target": "file:apps/web/src/models.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/ChangeBriefs.tsx",
+      "target": "file:apps/web/src/models.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/ExceptionQueue.tsx",
+      "target": "file:apps/web/src/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/ExceptionQueue.tsx",
+      "target": "file:apps/web/src/components/StateMark.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/ExceptionQueue.tsx",
+      "target": "file:apps/web/src/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/ExceptionQueue.tsx",
+      "target": "file:apps/web/src/models.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/PaymentForm.tsx",
+      "target": "file:apps/web/src/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/PaymentForm.tsx",
+      "target": "file:apps/web/src/models.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/ProofLane.tsx",
+      "target": "file:apps/web/src/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/ProofLane.tsx",
+      "target": "file:apps/web/src/components/StateMark.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/ProofLane.tsx",
+      "target": "file:apps/web/src/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/ProofLane.tsx",
+      "target": "file:apps/web/src/models.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/RecentPayments.tsx",
+      "target": "file:apps/web/src/components/StateMark.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/RecentPayments.tsx",
+      "target": "file:apps/web/src/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/RecentPayments.tsx",
+      "target": "file:apps/web/src/models.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/components/StateMark.tsx",
+      "target": "file:apps/web/src/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/main.tsx",
+      "target": "file:apps/web/src/App.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/main.tsx",
+      "target": "file:apps/web/src/styles.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:apps/web/src/test/fixtures.ts",
+      "target": "file:apps/web/src/models.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/api.py",
+      "target": "file:src/payments_platform/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/api.py",
+      "target": "file:src/payments_platform/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/api.py",
+      "target": "file:src/payments_platform/observability.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/api.py",
+      "target": "file:src/payments_platform/payments/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/api.py",
+      "target": "file:src/payments_platform/payments/repository.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/api.py",
+      "target": "file:src/payments_platform/payments/service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/api.py",
+      "target": "file:src/payments_platform/runtime.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/api.py",
+      "target": "file:src/payments_platform/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/events/pump.py",
+      "target": "file:src/payments_platform/events/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/events/pump.py",
+      "target": "file:src/payments_platform/events/relay.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/events/pump.py",
+      "target": "file:src/payments_platform/events/store.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/events/pump.py",
+      "target": "file:src/payments_platform/observability.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/events/relay.py",
+      "target": "file:src/payments_platform/events/store.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/events/relay.py",
+      "target": "file:src/payments_platform/shared/clock.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/events/relay.py",
+      "target": "file:src/payments_platform/shared/db.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/events/store.py",
+      "target": "file:src/payments_platform/events/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/events/store.py",
+      "target": "file:src/payments_platform/shared/clock.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/events/store.py",
+      "target": "file:src/payments_platform/shared/db.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/ledger/repository.py",
+      "target": "file:src/payments_platform/ledger/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/ledger/repository.py",
+      "target": "file:src/payments_platform/shared/clock.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/ledger/repository.py",
+      "target": "file:src/payments_platform/shared/db.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/ledger/service.py",
+      "target": "file:src/payments_platform/events/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/ledger/service.py",
+      "target": "file:src/payments_platform/ledger/repository.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/payments/repository.py",
+      "target": "file:src/payments_platform/payments/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/payments/repository.py",
+      "target": "file:src/payments_platform/shared/clock.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/payments/repository.py",
+      "target": "file:src/payments_platform/shared/db.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/payments/service.py",
+      "target": "file:src/payments_platform/events/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/payments/service.py",
+      "target": "file:src/payments_platform/observability.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/payments/service.py",
+      "target": "file:src/payments_platform/payments/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/payments/service.py",
+      "target": "file:src/payments_platform/payments/repository.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/payments/service.py",
+      "target": "file:src/payments_platform/shared/text.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/reconciliation/repository.py",
+      "target": "file:src/payments_platform/reconciliation/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/reconciliation/repository.py",
+      "target": "file:src/payments_platform/shared/clock.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/reconciliation/repository.py",
+      "target": "file:src/payments_platform/shared/db.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/reconciliation/service.py",
+      "target": "file:src/payments_platform/events/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/reconciliation/service.py",
+      "target": "file:src/payments_platform/reconciliation/repository.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/reconciliation/service.py",
+      "target": "file:src/payments_platform/shared/text.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/runtime.py",
+      "target": "file:src/payments_platform/change_briefs.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/runtime.py",
+      "target": "file:src/payments_platform/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/runtime.py",
+      "target": "file:src/payments_platform/events/pump.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/runtime.py",
+      "target": "file:src/payments_platform/events/relay.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/runtime.py",
+      "target": "file:src/payments_platform/events/store.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/runtime.py",
+      "target": "file:src/payments_platform/ledger/repository.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/runtime.py",
+      "target": "file:src/payments_platform/ledger/service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/runtime.py",
+      "target": "file:src/payments_platform/payments/repository.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/runtime.py",
+      "target": "file:src/payments_platform/payments/service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/runtime.py",
+      "target": "file:src/payments_platform/reconciliation/repository.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/runtime.py",
+      "target": "file:src/payments_platform/reconciliation/service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/payments_platform/shared/db.py",
+      "target": "file:src/payments_platform/shared/clock.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
     }
   ],
   "layers": [
@@ -6559,6 +6838,7 @@
         "file:tests/test_event_store.py",
         "file:tests/test_payment_journey.py",
         "file:tests/test_security_and_exceptions.py",
+        "file:tests/test_static_accessibility.py",
         "file:tests/test_text_safety.py",
         "service:Makefile"
       ]
@@ -6587,18 +6867,28 @@
       "name": "Architecture Evidence",
       "description": "Validated Archify sources, standalone views, manifests, delivery receipts, and browser/finalization evidence.",
       "nodeIds": [
+        "config:docs/architecture/evidence/local-data-model/guarded-review-1/local-data-model.browser-check.json",
+        "config:docs/architecture/evidence/local-data-model/guarded-review-1/local-data-model.guarded-context.json",
         "config:docs/architecture/evidence/local-data-model/local-data-model.browser-check.json",
         "config:docs/architecture/evidence/local-data-model/local-data-model.finalize-summary.json",
         "config:docs/architecture/evidence/local-data-model/local-data-model.finalize.json",
+        "config:docs/architecture/evidence/payment-lifecycle/guarded-review-1/payment-lifecycle.browser-check.json",
+        "config:docs/architecture/evidence/payment-lifecycle/guarded-review-1/payment-lifecycle.guarded-context.json",
         "config:docs/architecture/evidence/payment-lifecycle/payment-lifecycle.browser-check.json",
         "config:docs/architecture/evidence/payment-lifecycle/payment-lifecycle.finalize-summary.json",
         "config:docs/architecture/evidence/payment-lifecycle/payment-lifecycle.finalize.json",
+        "config:docs/architecture/evidence/payment-sequence/guarded-review-1/payment-sequence.browser-check.json",
+        "config:docs/architecture/evidence/payment-sequence/guarded-review-1/payment-sequence.guarded-context.json",
         "config:docs/architecture/evidence/payment-sequence/payment-sequence.browser-check.json",
         "config:docs/architecture/evidence/payment-sequence/payment-sequence.finalize-summary.json",
         "config:docs/architecture/evidence/payment-sequence/payment-sequence.finalize.json",
+        "config:docs/architecture/evidence/stalled-payment-diagnosis/guarded-review-1/stalled-payment-diagnosis.browser-check.json",
+        "config:docs/architecture/evidence/stalled-payment-diagnosis/guarded-review-1/stalled-payment-diagnosis.guarded-context.json",
         "config:docs/architecture/evidence/stalled-payment-diagnosis/stalled-payment-diagnosis.browser-check.json",
         "config:docs/architecture/evidence/stalled-payment-diagnosis/stalled-payment-diagnosis.finalize-summary.json",
         "config:docs/architecture/evidence/stalled-payment-diagnosis/stalled-payment-diagnosis.finalize.json",
+        "config:docs/architecture/evidence/system-overview/guarded-review-1/system-overview.browser-check.json",
+        "config:docs/architecture/evidence/system-overview/guarded-review-1/system-overview.guarded-context.json",
         "config:docs/architecture/evidence/system-overview/system-overview.browser-check.json",
         "config:docs/architecture/evidence/system-overview/system-overview.finalize-summary.json",
         "config:docs/architecture/evidence/system-overview/system-overview.finalize.json",
@@ -6651,8 +6941,7 @@
         "document:docs/runbooks/payment-stalled.md",
         "document:docs/service-catalog.md",
         "document:docs/source-alignment.md",
-        "document:infra/README.md",
-        "file:docs/generated/.gitkeep"
+        "document:infra/README.md"
       ]
     },
     {
@@ -6689,7 +6978,7 @@
     {
       "order": 2,
       "title": "First Days Map",
-      "description": "The first-days guide gives the recommended setup and exploration sequence. Pair it with the service catalog to learn which bounded owner controls payment initiation, ledger posting, reconciliation, and the deterministic event fixture before reading implementation details.",
+      "description": "The first-days guide gives the recommended setup and exploration sequence. Pair it with the service catalog and ownership guide to learn bounded ownership, then follow the insurance handoff link to distinguish exact technical contract acceptance from still-untested payment-domain adoption.",
       "nodeIds": [
         "document:docs/FIRST_DAYS.md",
         "document:docs/service-catalog.md",
@@ -6759,8 +7048,9 @@
     {
       "order": 8,
       "title": "Workbench Orchestration",
-      "description": "The browser client mirrors the backend contracts and always supplies the explicit demo role. App coordinates URL-backed navigation, bootstrap data, selected-payment custody, and bounded polling, while PaymentForm turns operator input and a visible idempotency key into a payment command.",
+      "description": "The browser shell provides metadata, the React mount point, and a bounded no-JavaScript identity fallback. The client mirrors backend contracts and supplies the explicit demo role, while App coordinates URL-backed navigation, selected-payment custody, and bounded polling and PaymentForm creates the payment command.",
       "nodeIds": [
+        "file:apps/web/index.html",
         "file:apps/web/src/main.tsx",
         "file:apps/web/src/App.tsx",
         "file:apps/web/src/api.ts",
@@ -6784,12 +7074,13 @@
     {
       "order": 10,
       "title": "Behavioral Proof",
-      "description": "The API journey tests prove balanced settlement, identical-key replay, changed-payload conflict, controlled ledger retry, and journal-safe event replay. Security and exception tests add role enforcement, denied external origins, blocked accounts, mismatch resolution, escaped output, and fictional fixture checks; the React test protects key workbench state transitions.",
+      "description": "The API journey tests prove balanced settlement, idempotency, controlled retry, and journal-safe replay. Security and exception tests cover roles, origins, blocked accounts, mismatch resolution, and escaped output; React and static accessibility tests protect task state, no-script guidance, reduced motion, and coarse-pointer controls.",
       "nodeIds": [
         "file:tests/test_payment_journey.py",
         "file:tests/test_security_and_exceptions.py",
         "file:tests/test_event_store.py",
         "file:tests/test_text_safety.py",
+        "file:tests/test_static_accessibility.py",
         "file:apps/web/src/App.test.tsx"
       ]
     },
@@ -6808,11 +7099,12 @@
     {
       "order": 12,
       "title": "Architecture and Diagnosis",
-      "description": "The architecture index links five validated standalone views for system structure, payment sequence, data relationships, lifecycle, and stalled-payment diagnosis. Use the runbook with the diagnostic workflow to start from observable event and journal evidence instead of replaying blindly.",
+      "description": "The architecture index links five validated standalone views. The manifest now distinguishes original browser results from guarded reruns whose context receipts retain pre-navigation denial and task-owned Chrome launch evidence; use the QA record and stalled-payment runbook without treating automated checks as perceptual review.",
       "nodeIds": [
         "document:docs/architecture/README.md",
         "config:docs/architecture/manifest.json",
-        "config:docs/architecture/sources/system-overview.architecture.json",
+        "config:docs/architecture/evidence/system-overview/guarded-review-1/system-overview.guarded-context.json",
+        "document:docs/browser-qa.md",
         "config:docs/architecture/sources/stalled-payment-diagnosis.workflow.json",
         "document:docs/runbooks/payment-stalled.md"
       ]
@@ -6820,7 +7112,7 @@
     {
       "order": 13,
       "title": "Handoff and Freshness",
-      "description": "Finish with the synthetic insurance handoff contract and its local validator so compatibility claims remain evidence-bound. The freshness policy and checker explain why the generated graph records the clean implementation commit and why only the graph and graph-derived onboarding guide may differ afterward.",
+      "description": "Finish with the synthetic insurance handoff contract and validator: the exact producer export and all six named digests are technically accepted, while broader applicability remains untested. The freshness policy then explains why only generated graph artifacts may differ from the analyzed implementation commit.",
       "nodeIds": [
         "document:docs/insurance-handoff.md",
         "config:handoff/insurance-evidence.schema.json",

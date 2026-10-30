@@ -35,6 +35,7 @@
 # --- Detected directories (uncomment to exclude) ---
 
 # docs/
+docs/generated/
 # fixtures/
 # scripts/
 # tests/
