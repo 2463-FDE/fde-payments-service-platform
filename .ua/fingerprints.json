@@ -1,0 +1,3934 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "0ab8b88cae484e5c9617d9f13a748fb8f610d142",
+  "generatedAt": "2026-10-30T05:05:56.085Z",
+  "files": {
+    ".env.example": {
+      "filePath": ".env.example",
+      "contentHash": "e95e0bb8c76e90743c6fe68d1369a8bd4249fe51411310d72f10c6bba1bd87eb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    ".hallmark/salt": {
+      "filePath": ".hallmark/salt",
+      "contentHash": "bcaf2c9e6b36940297773304b034a11f91b7de3edbb61927bf30a54c54172de5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    ".impeccable/design.json": {
+      "filePath": ".impeccable/design.json",
+      "contentHash": "10d8d5b5f94370a17827585696e0d430aa0346e8f45cc807d16be67d357359a6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 118,
+      "hasStructuralAnalysis": false
+    },
+    "AGENTS.md": {
+      "filePath": "AGENTS.md",
+      "contentHash": "29b4b59d885deff9e6f60f38be200c8f2ceaad219420214d755aa053d39633b2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "CLAUDE.md": {
+      "filePath": "CLAUDE.md",
+      "contentHash": "71e896252aba5d0b619a26f0a5889420982741550c48d680f17e41f1867b4ff8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "DESIGN.md": {
+      "filePath": "DESIGN.md",
+      "contentHash": "3ce2e31601db249b587f9e7aa298e4fab955862c756cacf2536b571b62fbc5ba",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 222,
+      "hasStructuralAnalysis": false
+    },
+    "Makefile": {
+      "filePath": "Makefile",
+      "contentHash": "08990bed6864d7d3f8783f4c1990e971d2f54a35ec057a641b3841bfefc771ac",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 45,
+      "hasStructuralAnalysis": false
+    },
+    "PRODUCT.md": {
+      "filePath": "PRODUCT.md",
+      "contentHash": "393cee92d30777256a7cbe83ab004530d6ee712bcada79170f716ec6b8cdc912",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 67,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "9ffb1f4001f63520e5606206c3520c6f46bb0d1c3433871761f0be0433ed4784",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 114,
+      "hasStructuralAnalysis": false
+    },
+    "apps/web/index.html": {
+      "filePath": "apps/web/index.html",
+      "contentHash": "7fa2c67a6727e21728d1937d45f7c18bf426c85b00c72abaebce14b1ba55ec75",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": false
+    },
+    "apps/web/package.json": {
+      "filePath": "apps/web/package.json",
+      "contentHash": "17fed7ff78ea12d7733a42b053ec3f4c7dbbdb877671bd6401bcfabc44e97eca",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": false
+    },
+    "apps/web/src/App.test.tsx": {
+      "filePath": "apps/web/src/App.test.tsx",
+      "contentHash": "c5e6bd0b4c636631baf2199ed5d45894809f5ccccfcd6a06aa659851fdf448fc",
+      "functions": [
+        {
+          "name": "jsonResponse",
+          "params": [
+            "payload",
+            "status"
+          ],
+          "returnType": "Response",
+          "exported": false,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "cleanup",
+            "render",
+            "screen",
+            "waitFor"
+          ]
+        },
+        {
+          "source": "@testing-library/user-event",
+          "specifiers": [
+            "userEvent"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "./App",
+          "specifiers": [
+            "App"
+          ]
+        },
+        {
+          "source": "./test/fixtures",
+          "specifiers": [
+            "bootstrapFixture",
+            "paymentDetailFixture"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 70,
+      "hasStructuralAnalysis": true
+    },
+    "apps/web/src/App.tsx": {
+      "filePath": "apps/web/src/App.tsx",
+      "contentHash": "5fdd9c18bbefe5c5b12fad56d927710e60f24858dba8a332adf9f4d10305768f",
+      "functions": [
+        {
+          "name": "viewFromUrl",
+          "params": [],
+          "returnType": "View",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "App",
+          "params": [],
+          "exported": true,
+          "lineCount": 189
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@phosphor-icons/react",
+          "specifiers": [
+            "Bank",
+            "FileText",
+            "GitBranch",
+            "PlusCircle",
+            "ShieldCheck",
+            "WarningDiamond"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useCallback",
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "./api",
+          "specifiers": [
+            "ApiError",
+            "loadBootstrap",
+            "loadPayment"
+          ]
+        },
+        {
+          "source": "./components/ChangeBriefs",
+          "specifiers": [
+            "ChangeBriefs"
+          ]
+        },
+        {
+          "source": "./components/ExceptionQueue",
+          "specifiers": [
+            "ExceptionQueue"
+          ]
+        },
+        {
+          "source": "./components/PaymentForm",
+          "specifiers": [
+            "PaymentForm"
+          ]
+        },
+        {
+          "source": "./components/ProofLane",
+          "specifiers": [
+            "ProofLane"
+          ]
+        },
+        {
+          "source": "./components/RecentPayments",
+          "specifiers": [
+            "RecentPayments"
+          ]
+        },
+        {
+          "source": "./models",
+          "specifiers": [
+            "Bootstrap",
+            "Payment",
+            "PaymentDetail",
+            "Role",
+            "View"
+          ]
+        }
+      ],
+      "exports": [
+        "App"
+      ],
+      "totalLines": 219,
+      "hasStructuralAnalysis": true
+    },
+    "apps/web/src/api.ts": {
+      "filePath": "apps/web/src/api.ts",
+      "contentHash": "ca6cabb669aa9aa3fb44480edaacb6c27611bc2626c8cc314dae2b5f8c0e3a3d",
+      "functions": [
+        {
+          "name": "request",
+          "params": [
+            "path",
+            "role",
+            "init"
+          ],
+          "returnType": "Promise<T>",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "loadBootstrap",
+          "params": [
+            "role"
+          ],
+          "returnType": "Promise<Bootstrap>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "loadPayment",
+          "params": [
+            "paymentId",
+            "role"
+          ],
+          "returnType": "Promise<PaymentDetail>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "createPayment",
+          "params": [
+            "input",
+            "role"
+          ],
+          "returnType": "Promise<Payment>",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "runCycle",
+          "params": [
+            "role"
+          ],
+          "returnType": "Promise<Record<string, number>>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "replayEvent",
+          "params": [
+            "eventId",
+            "role"
+          ],
+          "returnType": "Promise<unknown>",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "resolveException",
+          "params": [
+            "reconciliationId",
+            "note",
+            "role"
+          ],
+          "returnType": "Promise<Reconciliation>",
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [
+            "status"
+          ],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "imports": [
+        {
+          "source": "./models",
+          "specifiers": [
+            "Bootstrap",
+            "Payment",
+            "PaymentDetail",
+            "Reconciliation",
+            "Role",
+            "Simulation"
+          ]
+        }
+      ],
+      "exports": [
+        "ApiError",
+        "loadBootstrap",
+        "loadPayment",
+        "createPayment",
+        "runCycle",
+        "replayEvent",
+        "resolveException"
+      ],
+      "totalLines": 85,
+      "hasStructuralAnalysis": true
+    },
+    "apps/web/src/components/ChangeBriefs.tsx": {
+      "filePath": "apps/web/src/components/ChangeBriefs.tsx",
+      "contentHash": "e7a4813976179e5b9e874f29755204b53434db82827830bb400a44f03090d54e",
+      "functions": [
+        {
+          "name": "ChangeBriefs",
+          "params": [
+            "{ briefs }"
+          ],
+          "exported": true,
+          "lineCount": 58
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@phosphor-icons/react",
+          "specifiers": [
+            "ChatCenteredText",
+            "FileText",
+            "Timer"
+          ]
+        },
+        {
+          "source": "../models",
+          "specifiers": [
+            "ChangeBrief"
+          ]
+        }
+      ],
+      "exports": [
+        "ChangeBriefs"
+      ],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "apps/web/src/components/ExceptionQueue.tsx": {
+      "filePath": "apps/web/src/components/ExceptionQueue.tsx",
+      "contentHash": "5cf55b0dbf513fa016b2d180861b1ba78157786bc34928c7928505b5958429de",
+      "functions": [
+        {
+          "name": "ExceptionQueue",
+          "params": [
+            "{ items, role, onResolved }"
+          ],
+          "exported": true,
+          "lineCount": 84
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@phosphor-icons/react",
+          "specifiers": [
+            "ShieldCheck",
+            "WarningDiamond"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent",
+            "useState"
+          ]
+        },
+        {
+          "source": "../api",
+          "specifiers": [
+            "resolveException"
+          ]
+        },
+        {
+          "source": "../format",
+          "specifiers": [
+            "shortId"
+          ]
+        },
+        {
+          "source": "../models",
+          "specifiers": [
+            "Reconciliation",
+            "Role"
+          ]
+        },
+        {
+          "source": "./StateMark",
+          "specifiers": [
+            "StateMark"
+          ]
+        }
+      ],
+      "exports": [
+        "ExceptionQueue"
+      ],
+      "totalLines": 98,
+      "hasStructuralAnalysis": true
+    },
+    "apps/web/src/components/PaymentForm.tsx": {
+      "filePath": "apps/web/src/components/PaymentForm.tsx",
+      "contentHash": "f39da8c570ad82842fb185dd3b4813f695fa420740de1539cc0195f05126a4d0",
+      "functions": [
+        {
+          "name": "freshKey",
+          "params": [],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "PaymentForm",
+          "params": [
+            "{ accounts, role, onCreated }"
+          ],
+          "exported": true,
+          "lineCount": 191
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@phosphor-icons/react",
+          "specifiers": [
+            "ArrowClockwise",
+            "PaperPlaneTilt"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "../api",
+          "specifiers": [
+            "ApiError",
+            "createPayment"
+          ]
+        },
+        {
+          "source": "../models",
+          "specifiers": [
+            "Account",
+            "Payment",
+            "Role",
+            "Simulation"
+          ]
+        }
+      ],
+      "exports": [
+        "PaymentForm"
+      ],
+      "totalLines": 208,
+      "hasStructuralAnalysis": true
+    },
+    "apps/web/src/components/ProofLane.tsx": {
+      "filePath": "apps/web/src/components/ProofLane.tsx",
+      "contentHash": "1c9ce434f58c320b11533f60e6677fbbded2e17d153db84d54dd1fa73ea6920e",
+      "functions": [
+        {
+          "name": "ProofLane",
+          "params": [
+            "{ detail, loading, role, onRefresh }"
+          ],
+          "exported": true,
+          "lineCount": 179
+        },
+        {
+          "name": "ProofLaneSkeleton",
+          "params": [],
+          "exported": false,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@phosphor-icons/react",
+          "specifiers": [
+            "ArrowClockwise",
+            "ArrowsCounterClockwise",
+            "CheckCircle",
+            "FileMagnifyingGlass",
+            "Scales"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "../api",
+          "specifiers": [
+            "replayEvent",
+            "runCycle"
+          ]
+        },
+        {
+          "source": "../format",
+          "specifiers": [
+            "shortId",
+            "timeLabel"
+          ]
+        },
+        {
+          "source": "../models",
+          "specifiers": [
+            "PaymentDetail",
+            "Role"
+          ]
+        },
+        {
+          "source": "./StateMark",
+          "specifiers": [
+            "StateMark"
+          ]
+        }
+      ],
+      "exports": [
+        "ProofLane"
+      ],
+      "totalLines": 209,
+      "hasStructuralAnalysis": true
+    },
+    "apps/web/src/components/RecentPayments.tsx": {
+      "filePath": "apps/web/src/components/RecentPayments.tsx",
+      "contentHash": "19851fc43510d61c523fbc72942c3b39fa141d4e285ab7f14fbf95574015b97d",
+      "functions": [
+        {
+          "name": "RecentPayments",
+          "params": [
+            "{ payments, selectedPaymentId, onSelect }"
+          ],
+          "exported": true,
+          "lineCount": 39
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@phosphor-icons/react",
+          "specifiers": [
+            "ArrowSquareOut",
+            "Receipt"
+          ]
+        },
+        {
+          "source": "../format",
+          "specifiers": [
+            "shortId",
+            "timeLabel"
+          ]
+        },
+        {
+          "source": "../models",
+          "specifiers": [
+            "Payment"
+          ]
+        },
+        {
+          "source": "./StateMark",
+          "specifiers": [
+            "StateMark"
+          ]
+        }
+      ],
+      "exports": [
+        "RecentPayments"
+      ],
+      "totalLines": 51,
+      "hasStructuralAnalysis": true
+    },
+    "apps/web/src/components/StateMark.tsx": {
+      "filePath": "apps/web/src/components/StateMark.tsx",
+      "contentHash": "e73f5e7aa71e9aa5bd6d69269bf400f5cc0ac7cfb95ce14aab138c7a217e4781",
+      "functions": [
+        {
+          "name": "StateMark",
+          "params": [
+            "{ state }"
+          ],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@phosphor-icons/react",
+          "specifiers": [
+            "CheckCircle",
+            "ClockCounterClockwise",
+            "WarningCircle",
+            "XCircle"
+          ]
+        },
+        {
+          "source": "../format",
+          "specifiers": [
+            "stateLabel"
+          ]
+        }
+      ],
+      "exports": [
+        "StateMark"
+      ],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "apps/web/src/format.ts": {
+      "filePath": "apps/web/src/format.ts",
+      "contentHash": "17fdce8983524372b772daa97e55dff07aa2621a492042ac6010b82ba6b223e8",
+      "functions": [
+        {
+          "name": "shortId",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "timeLabel",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "stateLabel",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "shortId",
+        "timeLabel",
+        "stateLabel"
+      ],
+      "totalLines": 18,
+      "hasStructuralAnalysis": true
+    },
+    "apps/web/src/main.tsx": {
+      "filePath": "apps/web/src/main.tsx",
+      "contentHash": "806173917b12038a05079d5d10bee3b6679a7222e4c95bfc41ff737f0979b0a6",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        },
+        {
+          "source": "react-dom/client",
+          "specifiers": [
+            "ReactDOM"
+          ]
+        },
+        {
+          "source": "./App",
+          "specifiers": [
+            "App"
+          ]
+        },
+        {
+          "source": "./styles.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "apps/web/src/models.ts": {
+      "filePath": "apps/web/src/models.ts",
+      "contentHash": "4ff1bb2652ba0bfbcb23ab3b5cf49e9444d209c83751b27697dc393f8acfe416",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 120,
+      "hasStructuralAnalysis": true
+    },
+    "apps/web/src/styles.css": {
+      "filePath": "apps/web/src/styles.css",
+      "contentHash": "0c0729465f53d06ec4686fbc9d91542a7328eeb30d9ab15574fbdd4c03c7c744",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1405,
+      "hasStructuralAnalysis": false
+    },
+    "apps/web/src/test/fixtures.ts": {
+      "filePath": "apps/web/src/test/fixtures.ts",
+      "contentHash": "bef390b4eda75a8693974c2a9b4f4c570e1809d7cd63f534b7151fb3547d54ba",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../models",
+          "specifiers": [
+            "Bootstrap",
+            "PaymentDetail"
+          ]
+        }
+      ],
+      "exports": [
+        "bootstrapFixture",
+        "paymentDetailFixture"
+      ],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "apps/web/src/test/setup.ts": {
+      "filePath": "apps/web/src/test/setup.ts",
+      "contentHash": "9b328c4843431fa76d8de00008fc159e95f99a840211085ff3b8f25e53d14409",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/jest-dom/vitest",
+          "specifiers": []
+        }
+      ],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "apps/web/tsconfig.app.json": {
+      "filePath": "apps/web/tsconfig.app.json",
+      "contentHash": "b6c0c9cd28b18c660933eba6a379be41a72b5d7559c41642a5618e2812e63dd1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "apps/web/tsconfig.json": {
+      "filePath": "apps/web/tsconfig.json",
+      "contentHash": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "apps/web/tsconfig.node.json": {
+      "filePath": "apps/web/tsconfig.node.json",
+      "contentHash": "afbfcb77c02c521fabe713644a31d0e091499380aa259d698b2c596b31b6797a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": false
+    },
+    "apps/web/vite.config.ts": {
+      "filePath": "apps/web/vite.config.ts",
+      "contentHash": "0167b34ddb06155c19602f736e339fa2f6599300593af786f2ecabe6988c8bab",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest/config",
+          "specifiers": [
+            "defineConfig"
+          ]
+        },
+        {
+          "source": "@vitejs/plugin-react",
+          "specifiers": [
+            "react"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "contracts/README.md": {
+      "filePath": "contracts/README.md",
+      "contentHash": "3da9418412ae48a9bc6bfdf14d86e636fdf187b356e14f9d6948812aee193fe9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "contracts/events/ledger-posted-v1.schema.json": {
+      "filePath": "contracts/events/ledger-posted-v1.schema.json",
+      "contentHash": "72323870becfd872d7506953fd75208dcdcd7c7aa5c7f4493ddbdea5dd3bac77",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "contracts/events/payment-created-v1.schema.json": {
+      "filePath": "contracts/events/payment-created-v1.schema.json",
+      "contentHash": "e09e5ce6b426429d9d22fda2aa7eda9ac2e793e63b2d5dd659f48594b6cf10ec",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "contracts/events/reconciliation-outcome-v1.schema.json": {
+      "filePath": "contracts/events/reconciliation-outcome-v1.schema.json",
+      "contentHash": "bcadc88180f16ddd10bc1db6b5a2891ef62c9423404a173fef190037130aa8a6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "contracts/payment-create.schema.json": {
+      "filePath": "contracts/payment-create.schema.json",
+      "contentHash": "99d292cff378596b41d1bbb57d980e1f82cc143597d865cea14c986a9450aafa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": false
+    },
+    "docs/FIRST_DAYS.md": {
+      "filePath": "docs/FIRST_DAYS.md",
+      "contentHash": "d721dbde0bfbf99bb476e2f0f7bb0364f3ddff12f356e8230fc1768a8940b17e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 116,
+      "hasStructuralAnalysis": false
+    },
+    "docs/adr/ADR-0001-local-service-composition.md": {
+      "filePath": "docs/adr/ADR-0001-local-service-composition.md",
+      "contentHash": "918cbc9f145746863bbab8f53a142eabee028e0b9b945994ac7580353efb6885",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "docs/adr/ADR-0002-event-fixture.md": {
+      "filePath": "docs/adr/ADR-0002-event-fixture.md",
+      "contentHash": "e4d6a9cd42a32a98d32b2bd442565ffe9dad00f75f8f1293cdb10529da735729",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "docs/adr/ADR-0003-demo-authorization.md": {
+      "filePath": "docs/adr/ADR-0003-demo-authorization.md",
+      "contentHash": "d55c6a124fe1f7347dc3918310042cdee036392a2041887e0b27ff57a6a1f70f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "docs/adr/README.md": {
+      "filePath": "docs/adr/README.md",
+      "contentHash": "cf12f0c0a4871a62e2429e471781da0ac1563740f3f069df022278908597c683",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/README.md": {
+      "filePath": "docs/architecture/README.md",
+      "contentHash": "5aa0d3e7eccfef05354fd66d375e538a098a48ddeb24f33cea8ec0da44f6f257",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/local-data-model/local-data-model.browser-check.json": {
+      "filePath": "docs/architecture/evidence/local-data-model/local-data-model.browser-check.json",
+      "contentHash": "6e80ad6546930305af6e541574eac30229802d0649e9582491184e2f41dd806e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 699,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/local-data-model/local-data-model.finalize-summary.json": {
+      "filePath": "docs/architecture/evidence/local-data-model/local-data-model.finalize-summary.json",
+      "contentHash": "745e7995ca36027a021299e377bc1083c48270ea45a1f1a4e39cd1eee074e66e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 52,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/local-data-model/local-data-model.finalize.json": {
+      "filePath": "docs/architecture/evidence/local-data-model/local-data-model.finalize.json",
+      "contentHash": "5c7a709c917d0a9eedead78f3b2e6fb6e53145672db7c1ad71d3505e3e380b03",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 995,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/payment-lifecycle/payment-lifecycle.browser-check.json": {
+      "filePath": "docs/architecture/evidence/payment-lifecycle/payment-lifecycle.browser-check.json",
+      "contentHash": "e75e8f848c3e02abc3a37a3cda6ff740cb9764108eebba76d03631cd0e2af3ad",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 699,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/payment-lifecycle/payment-lifecycle.finalize-summary.json": {
+      "filePath": "docs/architecture/evidence/payment-lifecycle/payment-lifecycle.finalize-summary.json",
+      "contentHash": "0bd51b1726341ce7c5e25f42d8451c7c3c45b16681eb535aabffdae6d8160527",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 88,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/payment-lifecycle/payment-lifecycle.finalize.json": {
+      "filePath": "docs/architecture/evidence/payment-lifecycle/payment-lifecycle.finalize.json",
+      "contentHash": "64af764f758f915965bbd35a2edd40cbb00210cf9a7eef3d756e92f9ad604922",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1015,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/payment-sequence/payment-sequence.browser-check.json": {
+      "filePath": "docs/architecture/evidence/payment-sequence/payment-sequence.browser-check.json",
+      "contentHash": "2f1abe8c77dab44ee9a7d25aa00af75ad6c9ae876daaee4fef4c90e0ec87cff7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 723,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/payment-sequence/payment-sequence.finalize-summary.json": {
+      "filePath": "docs/architecture/evidence/payment-sequence/payment-sequence.finalize-summary.json",
+      "contentHash": "5c70ddc83f1ace044f7a325f7e55b524521a5c02b477df8dc089c04e8b44b98d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 52,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/payment-sequence/payment-sequence.finalize.json": {
+      "filePath": "docs/architecture/evidence/payment-sequence/payment-sequence.finalize.json",
+      "contentHash": "4e0e8935f411f381b236e845b4796d59ca0df3b537cbfa9e3d1f9d2bae77c6b4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1030,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/stalled-payment-diagnosis/stalled-payment-diagnosis.browser-check.json": {
+      "filePath": "docs/architecture/evidence/stalled-payment-diagnosis/stalled-payment-diagnosis.browser-check.json",
+      "contentHash": "dc51708ba114747ae1ca3341e0a0bfa7267f8ac748e13794e38e777c1af4a83a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1347,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/stalled-payment-diagnosis/stalled-payment-diagnosis.finalize-summary.json": {
+      "filePath": "docs/architecture/evidence/stalled-payment-diagnosis/stalled-payment-diagnosis.finalize-summary.json",
+      "contentHash": "c970a5d81b414428225bd0d645148f39dfc491f3a7acec99bcf7eff1da2f9c4d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 52,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/stalled-payment-diagnosis/stalled-payment-diagnosis.finalize.json": {
+      "filePath": "docs/architecture/evidence/stalled-payment-diagnosis/stalled-payment-diagnosis.finalize.json",
+      "contentHash": "22eae246b5469b2270de1b3ba45ff43d642ff31831bfbb314d0788f0f9b216a0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1640,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/system-overview/system-overview.browser-check.json": {
+      "filePath": "docs/architecture/evidence/system-overview/system-overview.browser-check.json",
+      "contentHash": "b76ab68b8c6c97883871f3f23709521b39cd86502feaf693158668ededdf37a3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 699,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/system-overview/system-overview.finalize-summary.json": {
+      "filePath": "docs/architecture/evidence/system-overview/system-overview.finalize-summary.json",
+      "contentHash": "a827775c7b69854a59f14e8edc89fccc147f06accf9fd0d1e9bb7b9e7ed7da9d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 108,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/evidence/system-overview/system-overview.finalize.json": {
+      "filePath": "docs/architecture/evidence/system-overview/system-overview.finalize.json",
+      "contentHash": "6c6d2ea9ee5074741a9b4261d89d52a3520965403911d6c0fcdbf39e6b3589af",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1048,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/local-data-model.delivery.json": {
+      "filePath": "docs/architecture/local-data-model.delivery.json",
+      "contentHash": "bdcbc96e6f47b5051a8d9a642950b970e2768b2c383498abece31a880f2d1467",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/local-data-model.html": {
+      "filePath": "docs/architecture/local-data-model.html",
+      "contentHash": "8303be650dc47ace50cff8713ba95806a2548848f0eb8e37b2588ce89d27742d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15467,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/manifest.json": {
+      "filePath": "docs/architecture/manifest.json",
+      "contentHash": "94acdd21fb2db488c13847f3f24d82f1d7d70a8ddee4306ec7efce3de76c4420",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 66,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/payment-lifecycle.delivery.json": {
+      "filePath": "docs/architecture/payment-lifecycle.delivery.json",
+      "contentHash": "62d793a37c03f6f3f664486a6f77e6d6294bfd6f5b9ff0a909754c3b8e2305fa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/payment-lifecycle.html": {
+      "filePath": "docs/architecture/payment-lifecycle.html",
+      "contentHash": "3a0a21584a15c94cdde7df49b6c393d6461d31d6f6b1b3a313f76faf7ae33471",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14845,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/payment-sequence.delivery.json": {
+      "filePath": "docs/architecture/payment-sequence.delivery.json",
+      "contentHash": "8ec2f4db40af85c3be80e6bdd838569bf62682b0ebf4b0d5b4621024cbb07d95",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/payment-sequence.html": {
+      "filePath": "docs/architecture/payment-sequence.html",
+      "contentHash": "93e89f81949c042879bb33db4a7fb2ab6447c59b8fb6a0934abfa72b500ba0de",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14973,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/sources/local-data-model.erd.json": {
+      "filePath": "docs/architecture/sources/local-data-model.erd.json",
+      "contentHash": "14dd8d19241cfb7ac6ef1fde1313f55d3af66b6534db99b85a3440b77f533e5d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 314,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/sources/payment-lifecycle.lifecycle.json": {
+      "filePath": "docs/architecture/sources/payment-lifecycle.lifecycle.json",
+      "contentHash": "ff96005be8fd5ee48a12a9b192ced8575cd30309f14a984fdbe2344a045d0dae",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 154,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/sources/payment-sequence.sequence.json": {
+      "filePath": "docs/architecture/sources/payment-sequence.sequence.json",
+      "contentHash": "d9bd15529f951ad28cbc5398500665084c05939040879ef409a4c8ffef86ac4d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 145,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/sources/stalled-payment-diagnosis.workflow.json": {
+      "filePath": "docs/architecture/sources/stalled-payment-diagnosis.workflow.json",
+      "contentHash": "963384866e89f47999da31fef8c548d2816d3a776f1a2232389edf506cd11b0a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 233,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/sources/system-overview.architecture.json": {
+      "filePath": "docs/architecture/sources/system-overview.architecture.json",
+      "contentHash": "f5a17b668f2815cf3c36ee35f910ffff019daa57e2b42289f92b65ddddb92cbb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 179,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/stalled-payment-diagnosis.delivery.json": {
+      "filePath": "docs/architecture/stalled-payment-diagnosis.delivery.json",
+      "contentHash": "f526a31292095eb92e5ea3239850566d8b6ab726ef85c7fe4d4c06436aba7337",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/stalled-payment-diagnosis.html": {
+      "filePath": "docs/architecture/stalled-payment-diagnosis.html",
+      "contentHash": "cf8551ed11d01c490e1de4738fde4f560627026fe2ebd6a3398cc494bac7fafd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14927,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/system-overview.delivery.json": {
+      "filePath": "docs/architecture/system-overview.delivery.json",
+      "contentHash": "9e850056ecc13790686bfec5a0b72ce037baa6c239135a7e67e0d3d4cec22041",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "docs/architecture/system-overview.html": {
+      "filePath": "docs/architecture/system-overview.html",
+      "contentHash": "ab45a39fac60025ed85cb6078566ef08003464b1bf5b3726f9d4dd50509491d7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14878,
+      "hasStructuralAnalysis": false
+    },
+    "docs/browser-qa.md": {
+      "filePath": "docs/browser-qa.md",
+      "contentHash": "38f7d558a3d51330fd49a7bcdeb144b0c2c9052bbc2474edd0d4408dbaeafa5b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": false
+    },
+    "docs/change-requests/CR-006-eventing.md": {
+      "filePath": "docs/change-requests/CR-006-eventing.md",
+      "contentHash": "c5dabe5041685c7ba14f0737cd0160cc06fbd0cc8512b88ab13b3c107baa623f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": false
+    },
+    "docs/change-requests/CR-007-iac.md": {
+      "filePath": "docs/change-requests/CR-007-iac.md",
+      "contentHash": "ceac2fe1734520b943b2f41599653db1b46cf12a7fee724f92e6055f8bac9e5b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "docs/change-requests/CR-008-observability.md": {
+      "filePath": "docs/change-requests/CR-008-observability.md",
+      "contentHash": "bd3c7cc98e2bcc094581d33d01f840914ec5985abb107a833a168f01198b950e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": false
+    },
+    "docs/change-requests/CR-009-hardening.md": {
+      "filePath": "docs/change-requests/CR-009-hardening.md",
+      "contentHash": "891d3da9571cdd81a6651df3512f5fe2b080777b8703b06d8292f040dbf4a6e5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "docs/change-requests/CR-010-handoff.md": {
+      "filePath": "docs/change-requests/CR-010-handoff.md",
+      "contentHash": "3836717e94fb1205a71a0bdf85cbba419e66a30c2741250040239cbdaf7bddc1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": false
+    },
+    "docs/curriculum-map.md": {
+      "filePath": "docs/curriculum-map.md",
+      "contentHash": "dafe32ae095e6ac3336561a2d9b2af16e6f99e1c9aca11a61e569c0983dd1d0e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": false
+    },
+    "docs/design-direction.md": {
+      "filePath": "docs/design-direction.md",
+      "contentHash": "c1d232271bd22a85757f3f68497eee905e7bffb79f62e8178117cba41854e33f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 53,
+      "hasStructuralAnalysis": false
+    },
+    "docs/failure-model.md": {
+      "filePath": "docs/failure-model.md",
+      "contentHash": "52a3787da4ca1f7026ca9b6f37792521b2def9fbb2cfa93bdaab512ca5762d4b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 49,
+      "hasStructuralAnalysis": false
+    },
+    "docs/freshness.md": {
+      "filePath": "docs/freshness.md",
+      "contentHash": "dc52df9ed903f0027be0d1f90ff9f2e62a06ac1031e7527f7b4bf87dbde7cecc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "docs/generated/.gitkeep": {
+      "filePath": "docs/generated/.gitkeep",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "docs/insurance-handoff.md": {
+      "filePath": "docs/insurance-handoff.md",
+      "contentHash": "1e5cfc9e6ce30a425e797cdeb252c434d40bb4b2716301646e1c143753eb7810",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 43,
+      "hasStructuralAnalysis": false
+    },
+    "docs/ownership-and-handoff.md": {
+      "filePath": "docs/ownership-and-handoff.md",
+      "contentHash": "75096c24671b2c8ceebea7d6f972f039a218ad31c005c84d7d3fc1d0e0d8e7be",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 50,
+      "hasStructuralAnalysis": false
+    },
+    "docs/runbooks/payment-stalled.md": {
+      "filePath": "docs/runbooks/payment-stalled.md",
+      "contentHash": "2228eb9b029bcd1d67e1e483dd3c1960337b543af5842af74d370d1f0f9d1986",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": false
+    },
+    "docs/service-catalog.md": {
+      "filePath": "docs/service-catalog.md",
+      "contentHash": "c51ce7b652fdaef4226ea51f44b03d9d8a98db20ef0a085d6cb69d3655c27e20",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "docs/source-alignment.md": {
+      "filePath": "docs/source-alignment.md",
+      "contentHash": "c7c9423f662f62d1e057e20fd4eb9b8244bb25519b3e151afad88605e41c7af5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 46,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/change-briefs/week-06-eventing.json": {
+      "filePath": "fixtures/change-briefs/week-06-eventing.json",
+      "contentHash": "1930292286034b3e3df5b767ecd5276ef94e1c3b01ada255825f6652a9e83b04",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 41,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/change-briefs/week-07-iac.json": {
+      "filePath": "fixtures/change-briefs/week-07-iac.json",
+      "contentHash": "5933864ee80a23cd730b0adb3191430ec6881e60ea6f059926b49ce3cf74b6e6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 41,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/change-briefs/week-08-observability.json": {
+      "filePath": "fixtures/change-briefs/week-08-observability.json",
+      "contentHash": "4909374bfdd6f00b9051b08b23fd244988f5ae381c8060f72706429eeafe4d3a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 41,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/change-briefs/week-09-hardening.json": {
+      "filePath": "fixtures/change-briefs/week-09-hardening.json",
+      "contentHash": "03c42e078353dbc4de5e99aedc2cc675aa4fe058d7d19b13ab452134b0ecccb1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 41,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/change-briefs/week-10-handoff.json": {
+      "filePath": "fixtures/change-briefs/week-10-handoff.json",
+      "contentHash": "2a9d748ad04afc39949b3a04f8c7ad9cf9eec10558088db1d9330f278e56145a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 41,
+      "hasStructuralAnalysis": false
+    },
+    "handoff/example-insurance-evidence.json": {
+      "filePath": "handoff/example-insurance-evidence.json",
+      "contentHash": "74bbb879d0dfb2897ae3c1299633618e702bae7681818a5bd1960f3cec73f8aa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": false
+    },
+    "handoff/insurance-evidence.schema.json": {
+      "filePath": "handoff/insurance-evidence.schema.json",
+      "contentHash": "61271cc5bf6dfb60c02c581621136cda5ba546b6743694375e8aa7a1438015a8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 88,
+      "hasStructuralAnalysis": false
+    },
+    "infra/README.md": {
+      "filePath": "infra/README.md",
+      "contentHash": "23fdf2e4d7e6c2b63ccc468927b3270b8b37f8c63598c0e62f3250ddfd4f6931",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": false
+    },
+    "infra/deployment-profile.schema.json": {
+      "filePath": "infra/deployment-profile.schema.json",
+      "contentHash": "c42530a2c0c33a8921636cd2f6e3644bdb7c887c817fb651f59933ad41d9aacc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "infra/profiles/aws.json": {
+      "filePath": "infra/profiles/aws.json",
+      "contentHash": "a1fa53c665ac375e8968cc350ee45ac721caf4b22c8bf0e4ed258e4b81ec28dc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "infra/profiles/both.json": {
+      "filePath": "infra/profiles/both.json",
+      "contentHash": "223fe53ff7460ffe90093061ff012d01aca61853b3264243dc4ea682231bbce4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": false
+    },
+    "infra/profiles/gcp.json": {
+      "filePath": "infra/profiles/gcp.json",
+      "contentHash": "c0fc163bf790a7f1259b52c109b0eb52627c9e4036c0317895db9aa56fd18585",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "pyproject.toml": {
+      "filePath": "pyproject.toml",
+      "contentHash": "c1cd92f403439a52f6f476315c9614548bc4145a59c0dc5b6a4cc6671cf1898e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 51,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/check_docs.py": {
+      "filePath": "scripts/check_docs.py",
+      "contentHash": "394fa2abdaaa5ca7d71e9335e04e3576315ea7015258285a94cacd11b66f553c",
+      "functions": [
+        {
+          "name": "check_links",
+          "params": [],
+          "returnType": "list[str]",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "check_json_documents",
+          "params": [],
+          "returnType": "list[str]",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "check_fixtures",
+          "params": [],
+          "returnType": "list[str]",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "check_links",
+        "check_json_documents",
+        "check_fixtures",
+        "main"
+      ],
+      "totalLines": 77,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/check_generated_freshness.py": {
+      "filePath": "scripts/check_generated_freshness.py",
+      "contentHash": "570469fdb34583f5b8fac69aba78abdcd27936ca65f53b6192609f6c1f105145",
+      "functions": [
+        {
+          "name": "git",
+          "params": [],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "git",
+        "main"
+      ],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/deny_egress_proxy.py": {
+      "filePath": "scripts/deny_egress_proxy.py",
+      "contentHash": "1a5964ef85b5fec6956eaba7e9dabc1d02a384445c8d155bb2ef84bdb00a2587",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [
+        {
+          "name": "DenyHandler",
+          "methods": [
+            "_deny",
+            "log_message"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 31
+        }
+      ],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "UTC",
+            "datetime"
+          ]
+        },
+        {
+          "source": "http.server",
+          "specifiers": [
+            "BaseHTTPRequestHandler",
+            "ThreadingHTTPServer"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "DenyHandler",
+        "main"
+      ],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/dev.py": {
+      "filePath": "scripts/dev.py",
+      "contentHash": "5cdb7183247f8a4e5dc575460122ef9d52907659ed0b2dc7e4b1402b568f14cc",
+      "functions": [
+        {
+          "name": "require_free_port",
+          "params": [
+            "port"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 48
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "signal",
+          "specifiers": [
+            "signal"
+          ]
+        },
+        {
+          "source": "socket",
+          "specifiers": [
+            "socket"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "require_free_port",
+        "main"
+      ],
+      "totalLines": 74,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/inspect_state.py": {
+      "filePath": "scripts/inspect_state.py",
+      "contentHash": "2be78ef17a2c637fc5567cd4efc961789d0346908f222ceeaef4438e5198daa5",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "asdict"
+          ]
+        },
+        {
+          "source": "payments_platform.config",
+          "specifiers": [
+            "Settings"
+          ]
+        },
+        {
+          "source": "payments_platform.runtime",
+          "specifiers": [
+            "PlatformRuntime"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/reset_demo.py": {
+      "filePath": "scripts/reset_demo.py",
+      "contentHash": "476899179ea7ccfeb0c82dff00f8b42964b13ce1aca7e8a5ae7ffa4bed136da0",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "payments_platform.config",
+          "specifiers": [
+            "Settings"
+          ]
+        },
+        {
+          "source": "payments_platform.runtime",
+          "specifiers": [
+            "PlatformRuntime"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/validate_handoff.py": {
+      "filePath": "scripts/validate_handoff.py",
+      "contentHash": "31ac6acbde6dde728d3a040ad9da065d34ad191dc1939a401861b1b443d34cfd",
+      "functions": [
+        {
+          "name": "validate",
+          "params": [
+            "payload"
+          ],
+          "returnType": "list[str]",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "hashlib",
+          "specifiers": [
+            "hashlib"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        }
+      ],
+      "exports": [
+        "validate",
+        "main"
+      ],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/__init__.py": {
+      "filePath": "src/payments_platform/__init__.py",
+      "contentHash": "605f3915526aebc0b903a2fe15af490f965d6d030947c752c5182b926249cd85",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/api.py": {
+      "filePath": "src/payments_platform/api.py",
+      "contentHash": "3c6c7ea0110c72d1a7a49cb5c9494827b3cd565c31529bfa5f5e586a09b215d9",
+      "functions": [
+        {
+          "name": "_money",
+          "params": [
+            "cents",
+            "currency"
+          ],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "_payment",
+          "params": [
+            "record",
+            "replayed"
+          ],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "_account",
+          "params": [
+            "record"
+          ],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "_event",
+          "params": [
+            "record"
+          ],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "_journal",
+          "params": [
+            "record"
+          ],
+          "returnType": "dict[str, object] | None",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "_reconciliation",
+          "params": [
+            "record"
+          ],
+          "returnType": "dict[str, object] | None",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "create_app",
+          "params": [
+            "settings"
+          ],
+          "returnType": "FastAPI",
+          "exported": true,
+          "lineCount": 216
+        }
+      ],
+      "classes": [
+        {
+          "name": "ResolutionRequest",
+          "methods": [],
+          "properties": [
+            "note"
+          ],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "imports": [
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "asdict"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Annotated"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "BackgroundTasks",
+            "Depends",
+            "FastAPI",
+            "Header",
+            "HTTPException",
+            "Request",
+            "status"
+          ]
+        },
+        {
+          "source": "fastapi.responses",
+          "specifiers": [
+            "JSONResponse"
+          ]
+        },
+        {
+          "source": "fastapi.staticfiles",
+          "specifiers": [
+            "StaticFiles"
+          ]
+        },
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "Field"
+          ]
+        },
+        {
+          "source": "payments_platform",
+          "specifiers": [
+            "__version__"
+          ]
+        },
+        {
+          "source": "payments_platform.config",
+          "specifiers": [
+            "Settings"
+          ]
+        },
+        {
+          "source": "payments_platform.observability",
+          "specifiers": [
+            "TRACE_ID",
+            "configure_logging",
+            "log_event",
+            "monotonic_ms",
+            "trace_id_from"
+          ]
+        },
+        {
+          "source": "payments_platform.payments.models",
+          "specifiers": [
+            "PaymentCreate"
+          ]
+        },
+        {
+          "source": "payments_platform.payments.repository",
+          "specifiers": [
+            "AccountUnavailableError",
+            "InsufficientFundsError"
+          ]
+        },
+        {
+          "source": "payments_platform.payments.service",
+          "specifiers": [
+            "IdempotencyConflictError"
+          ]
+        },
+        {
+          "source": "payments_platform.runtime",
+          "specifiers": [
+            "PlatformRuntime"
+          ]
+        },
+        {
+          "source": "payments_platform.security",
+          "specifiers": [
+            "READ_ROLES",
+            "DemoRole",
+            "is_local_origin",
+            "parse_role",
+            "require_role"
+          ]
+        }
+      ],
+      "exports": [
+        "ResolutionRequest",
+        "_money",
+        "_payment",
+        "_account",
+        "_event",
+        "_journal",
+        "_reconciliation",
+        "create_app"
+      ],
+      "totalLines": 342,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/change_briefs.py": {
+      "filePath": "src/payments_platform/change_briefs.py",
+      "contentHash": "fe75d4a379cf5b462e557872c31311d47f212235ee18a431a842b11fcbb05f22",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ChangeBriefCatalog",
+          "methods": [
+            "__init__",
+            "list"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        }
+      ],
+      "exports": [
+        "ChangeBriefCatalog"
+      ],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/config.py": {
+      "filePath": "src/payments_platform/config.py",
+      "contentHash": "460b2480360c765eb919be968d914689408887df185ba7d01631953f1774dcba",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Settings",
+          "methods": [
+            "from_env",
+            "payment_db",
+            "ledger_db",
+            "reconciliation_db",
+            "event_db"
+          ],
+          "properties": [
+            "data_dir",
+            "auto_process",
+            "trace_log",
+            "max_event_attempts"
+          ],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "Settings"
+      ],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/events/__init__.py": {
+      "filePath": "src/payments_platform/events/__init__.py",
+      "contentHash": "9ad977239f98be48d64e7e8e72f56765ba62b9f57c636cab0077c3a8baaf20ed",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/events/models.py": {
+      "filePath": "src/payments_platform/events/models.py",
+      "contentHash": "00f8d91fae730e11cdbc7628fbf4617f55880348a95b2a231fc3247a4e23eab9",
+      "functions": [],
+      "classes": [
+        {
+          "name": "StoredEvent",
+          "methods": [],
+          "properties": [
+            "event_id",
+            "topic",
+            "event_key",
+            "payload",
+            "metadata",
+            "status",
+            "attempts",
+            "created_at",
+            "last_error"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "PumpResult",
+          "methods": [],
+          "properties": [
+            "processed",
+            "failed",
+            "dead_lettered"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "CycleResult",
+          "methods": [],
+          "properties": [
+            "relayed",
+            "processed",
+            "failed",
+            "dead_lettered",
+            "rounds"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        }
+      ],
+      "exports": [
+        "StoredEvent",
+        "PumpResult",
+        "CycleResult"
+      ],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/events/pump.py": {
+      "filePath": "src/payments_platform/events/pump.py",
+      "contentHash": "2c2e27d3e8c44f5cad8593d881cb2ea2afa523d4b0bb4ddf8c8faea825c19a02",
+      "functions": [],
+      "classes": [
+        {
+          "name": "EventPump",
+          "methods": [
+            "__init__",
+            "drain_once"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 45
+        },
+        {
+          "name": "PlatformCycle",
+          "methods": [
+            "__init__",
+            "run"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "imports": [
+        {
+          "source": "collections.abc",
+          "specifiers": [
+            "Callable"
+          ]
+        },
+        {
+          "source": "payments_platform.events.models",
+          "specifiers": [
+            "CycleResult",
+            "PumpResult",
+            "StoredEvent"
+          ]
+        },
+        {
+          "source": "payments_platform.events.relay",
+          "specifiers": [
+            "OutboxRelay"
+          ]
+        },
+        {
+          "source": "payments_platform.events.store",
+          "specifiers": [
+            "EventStore"
+          ]
+        },
+        {
+          "source": "payments_platform.observability",
+          "specifiers": [
+            "TRACE_ID",
+            "log_event"
+          ]
+        }
+      ],
+      "exports": [
+        "EventPump",
+        "PlatformCycle"
+      ],
+      "totalLines": 86,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/events/relay.py": {
+      "filePath": "src/payments_platform/events/relay.py",
+      "contentHash": "50e0580b128cccb8aa5303bbb1fc3369faebeadaf8f3cc416132570003321f7c",
+      "functions": [],
+      "classes": [
+        {
+          "name": "OutboxRelay",
+          "methods": [
+            "__init__",
+            "relay"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 34
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "payments_platform.events.store",
+          "specifiers": [
+            "EventStore"
+          ]
+        },
+        {
+          "source": "payments_platform.shared.clock",
+          "specifiers": [
+            "utc_now"
+          ]
+        },
+        {
+          "source": "payments_platform.shared.db",
+          "specifiers": [
+            "connect"
+          ]
+        }
+      ],
+      "exports": [
+        "OutboxRelay"
+      ],
+      "totalLines": 45,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/events/store.py": {
+      "filePath": "src/payments_platform/events/store.py",
+      "contentHash": "5a63104d50995e4d6ac60a3a7c95ef34b0620999aba29d9d5c8d31783201ff19",
+      "functions": [],
+      "classes": [
+        {
+          "name": "EventStore",
+          "methods": [
+            "__init__",
+            "initialize",
+            "publish",
+            "pending",
+            "begin_attempt",
+            "mark_processed",
+            "mark_failed",
+            "clone_for_replay",
+            "get",
+            "list",
+            "stats",
+            "_from_row"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 192
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "payments_platform.events.models",
+          "specifiers": [
+            "StoredEvent"
+          ]
+        },
+        {
+          "source": "payments_platform.shared.clock",
+          "specifiers": [
+            "utc_now"
+          ]
+        },
+        {
+          "source": "payments_platform.shared.db",
+          "specifiers": [
+            "connect"
+          ]
+        }
+      ],
+      "exports": [
+        "EventStore"
+      ],
+      "totalLines": 205,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/ledger/__init__.py": {
+      "filePath": "src/payments_platform/ledger/__init__.py",
+      "contentHash": "4896633806b61d7f14599c3aaed5b18a5becbf55c4ea75e67d3bf7ccfa15adce",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/ledger/models.py": {
+      "filePath": "src/payments_platform/ledger/models.py",
+      "contentHash": "995c29de4802548863ab23e0e4d4b1ea7e9bfe0c565093927ded7da51bb5151b",
+      "functions": [],
+      "classes": [
+        {
+          "name": "JournalLine",
+          "methods": [
+            "to_dict"
+          ],
+          "properties": [
+            "account_code",
+            "direction",
+            "amount_cents"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "JournalEntry",
+          "methods": [
+            "debit_cents",
+            "credit_cents",
+            "to_dict"
+          ],
+          "properties": [
+            "journal_id",
+            "payment_id",
+            "source_event_id",
+            "currency",
+            "created_at",
+            "lines"
+          ],
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "imports": [
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "asdict",
+            "dataclass"
+          ]
+        }
+      ],
+      "exports": [
+        "JournalLine",
+        "JournalEntry"
+      ],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/ledger/repository.py": {
+      "filePath": "src/payments_platform/ledger/repository.py",
+      "contentHash": "ae8897349b15b3de26d1e4eed625852b8a5e962ad22510b6ad39cf20b9725ea1",
+      "functions": [],
+      "classes": [
+        {
+          "name": "LedgerRepository",
+          "methods": [
+            "__init__",
+            "initialize",
+            "post",
+            "get_for_payment",
+            "list",
+            "_entry_from_row"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 132
+        }
+      ],
+      "imports": [
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "payments_platform.ledger.models",
+          "specifiers": [
+            "JournalEntry",
+            "JournalLine"
+          ]
+        },
+        {
+          "source": "payments_platform.shared.clock",
+          "specifiers": [
+            "utc_now"
+          ]
+        },
+        {
+          "source": "payments_platform.shared.db",
+          "specifiers": [
+            "append_outbox",
+            "connect",
+            "ensure_outbox"
+          ]
+        }
+      ],
+      "exports": [
+        "LedgerRepository"
+      ],
+      "totalLines": 144,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/ledger/service.py": {
+      "filePath": "src/payments_platform/ledger/service.py",
+      "contentHash": "daf91c36ccd6e965ade1c4f536f20aeda0b611c178b10ff7afc083fb0309ce82",
+      "functions": [],
+      "classes": [
+        {
+          "name": "LedgerService",
+          "methods": [
+            "__init__",
+            "handle_payment_created"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "imports": [
+        {
+          "source": "payments_platform.events.models",
+          "specifiers": [
+            "StoredEvent"
+          ]
+        },
+        {
+          "source": "payments_platform.ledger.repository",
+          "specifiers": [
+            "LedgerRepository"
+          ]
+        }
+      ],
+      "exports": [
+        "LedgerService"
+      ],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/observability.py": {
+      "filePath": "src/payments_platform/observability.py",
+      "contentHash": "10156d4bd6245b9ccf0fe683bdf6b84f502beff08aaedc0ab02a4685cd4df43d",
+      "functions": [
+        {
+          "name": "configure_logging",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "trace_id_from",
+          "params": [
+            "value"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "log_event",
+          "params": [
+            "event"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "monotonic_ms",
+          "params": [],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "secrets",
+          "specifiers": [
+            "secrets"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "contextvars",
+          "specifiers": [
+            "ContextVar"
+          ]
+        }
+      ],
+      "exports": [
+        "configure_logging",
+        "trace_id_from",
+        "log_event",
+        "monotonic_ms"
+      ],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/payments/__init__.py": {
+      "filePath": "src/payments_platform/payments/__init__.py",
+      "contentHash": "a1aad603e645fef85a1fbce2212c5ee6dfb71ec23dfcf719ebc690f6cc870768",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/payments/models.py": {
+      "filePath": "src/payments_platform/payments/models.py",
+      "contentHash": "9b7fe61f80db9f75671cf941dd9b38fcd57f3c93b6a63cc1dba01e44e6c61e8e",
+      "functions": [],
+      "classes": [
+        {
+          "name": "PaymentState",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "Simulation",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "PaymentCreate",
+          "methods": [
+            "require_cent_precision",
+            "amount_cents"
+          ],
+          "properties": [
+            "from_account_id",
+            "beneficiary_name",
+            "beneficiary_account_masked",
+            "amount",
+            "memo",
+            "simulation"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "AccountRecord",
+          "methods": [
+            "to_dict"
+          ],
+          "properties": [
+            "account_id",
+            "display_name",
+            "customer_name",
+            "available_cents",
+            "currency",
+            "status"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "PaymentRecord",
+          "methods": [
+            "to_dict"
+          ],
+          "properties": [
+            "payment_id",
+            "idempotency_key",
+            "request_hash",
+            "from_account_id",
+            "beneficiary_name",
+            "beneficiary_account_masked",
+            "amount_cents",
+            "currency",
+            "memo_display",
+            "simulation",
+            "state",
+            "created_at",
+            "updated_at",
+            "failure_reason"
+          ],
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "imports": [
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "asdict",
+            "dataclass"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "ROUND_HALF_UP",
+            "Decimal"
+          ]
+        },
+        {
+          "source": "enum",
+          "specifiers": [
+            "StrEnum"
+          ]
+        },
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "Field",
+            "field_validator"
+          ]
+        }
+      ],
+      "exports": [
+        "PaymentState",
+        "Simulation",
+        "PaymentCreate",
+        "AccountRecord",
+        "PaymentRecord"
+      ],
+      "totalLines": 76,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/payments/repository.py": {
+      "filePath": "src/payments_platform/payments/repository.py",
+      "contentHash": "8ee450c718b28c9b483dd02b318bf73ae00971399c5f4076c1e66cc462376b56",
+      "functions": [],
+      "classes": [
+        {
+          "name": "InsufficientFundsError",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "AccountUnavailableError",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "PaymentRepository",
+          "methods": [
+            "__init__",
+            "initialize",
+            "create",
+            "update_state",
+            "get",
+            "list",
+            "accounts",
+            "_payment_from_row"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 207
+        }
+      ],
+      "imports": [
+        {
+          "source": "sqlite3",
+          "specifiers": [
+            "sqlite3"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "payments_platform.payments.models",
+          "specifiers": [
+            "AccountRecord",
+            "PaymentRecord",
+            "PaymentState"
+          ]
+        },
+        {
+          "source": "payments_platform.shared.clock",
+          "specifiers": [
+            "utc_now"
+          ]
+        },
+        {
+          "source": "payments_platform.shared.db",
+          "specifiers": [
+            "append_outbox",
+            "connect",
+            "ensure_outbox"
+          ]
+        }
+      ],
+      "exports": [
+        "InsufficientFundsError",
+        "AccountUnavailableError",
+        "PaymentRepository"
+      ],
+      "totalLines": 255,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/payments/service.py": {
+      "filePath": "src/payments_platform/payments/service.py",
+      "contentHash": "2c950c7e5cc4fff80dc1d4b05f55b99cfc4fa6117b494f865d681e11e8f9584a",
+      "functions": [],
+      "classes": [
+        {
+          "name": "IdempotencyConflictError",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "PaymentService",
+          "methods": [
+            "__init__",
+            "create",
+            "apply_projection"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 48
+        }
+      ],
+      "imports": [
+        {
+          "source": "hashlib",
+          "specifiers": [
+            "hashlib"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "sqlite3",
+          "specifiers": [
+            "sqlite3"
+          ]
+        },
+        {
+          "source": "payments_platform.events.models",
+          "specifiers": [
+            "StoredEvent"
+          ]
+        },
+        {
+          "source": "payments_platform.observability",
+          "specifiers": [
+            "TRACE_ID"
+          ]
+        },
+        {
+          "source": "payments_platform.payments.models",
+          "specifiers": [
+            "PaymentCreate",
+            "PaymentRecord",
+            "PaymentState"
+          ]
+        },
+        {
+          "source": "payments_platform.payments.repository",
+          "specifiers": [
+            "PaymentRepository"
+          ]
+        },
+        {
+          "source": "payments_platform.shared.text",
+          "specifiers": [
+            "escape_display_text",
+            "normalize_untrusted_text"
+          ]
+        }
+      ],
+      "exports": [
+        "IdempotencyConflictError",
+        "PaymentService"
+      ],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/reconciliation/__init__.py": {
+      "filePath": "src/payments_platform/reconciliation/__init__.py",
+      "contentHash": "b06f9f448f3de564152d9721b6c914be5853c5ca588977814ef8caccf6acf1b2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/reconciliation/models.py": {
+      "filePath": "src/payments_platform/reconciliation/models.py",
+      "contentHash": "2fe7cb6274e0bab99adabc932008e724499cc94cb6ff60636ff2de22ad5f2628",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ReconciliationItem",
+          "methods": [
+            "to_dict"
+          ],
+          "properties": [
+            "reconciliation_id",
+            "payment_id",
+            "journal_id",
+            "clearing_reference",
+            "expected_cents",
+            "clearing_cents",
+            "difference_cents",
+            "currency",
+            "state",
+            "reason",
+            "resolution_note_display",
+            "created_at",
+            "updated_at"
+          ],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "imports": [
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "asdict",
+            "dataclass"
+          ]
+        }
+      ],
+      "exports": [
+        "ReconciliationItem"
+      ],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/reconciliation/repository.py": {
+      "filePath": "src/payments_platform/reconciliation/repository.py",
+      "contentHash": "61f7f5713ea0788e3d7de29e7f8d5d0ca21dc5567abad48369212388c6956fb5",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ReconciliationRepository",
+          "methods": [
+            "__init__",
+            "initialize",
+            "reconcile",
+            "resolve",
+            "get_for_payment",
+            "get",
+            "list",
+            "_from_row"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 184
+        }
+      ],
+      "imports": [
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "payments_platform.reconciliation.models",
+          "specifiers": [
+            "ReconciliationItem"
+          ]
+        },
+        {
+          "source": "payments_platform.shared.clock",
+          "specifiers": [
+            "utc_now"
+          ]
+        },
+        {
+          "source": "payments_platform.shared.db",
+          "specifiers": [
+            "append_outbox",
+            "connect",
+            "ensure_outbox"
+          ]
+        }
+      ],
+      "exports": [
+        "ReconciliationRepository"
+      ],
+      "totalLines": 196,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/reconciliation/service.py": {
+      "filePath": "src/payments_platform/reconciliation/service.py",
+      "contentHash": "c812ce65ee8ff547af480291830c7057dc114c51e89dfe3b52ead9efa9844c4b",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ReconciliationService",
+          "methods": [
+            "__init__",
+            "handle_ledger_posted",
+            "resolve"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "imports": [
+        {
+          "source": "payments_platform.events.models",
+          "specifiers": [
+            "StoredEvent"
+          ]
+        },
+        {
+          "source": "payments_platform.reconciliation.repository",
+          "specifiers": [
+            "ReconciliationRepository"
+          ]
+        },
+        {
+          "source": "payments_platform.shared.text",
+          "specifiers": [
+            "escape_display_text"
+          ]
+        }
+      ],
+      "exports": [
+        "ReconciliationService"
+      ],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/runtime.py": {
+      "filePath": "src/payments_platform/runtime.py",
+      "contentHash": "ee4f6ef970cf5a555a445849df6c5369768959173f4e86617f2eaeba91b37128",
+      "functions": [],
+      "classes": [
+        {
+          "name": "PlatformRuntime",
+          "methods": [
+            "create"
+          ],
+          "properties": [
+            "settings",
+            "payments",
+            "payment_repository",
+            "ledger",
+            "ledger_repository",
+            "reconciliation",
+            "reconciliation_repository",
+            "events",
+            "cycle",
+            "change_briefs"
+          ],
+          "exported": true,
+          "lineCount": 56
+        }
+      ],
+      "imports": [
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "payments_platform.change_briefs",
+          "specifiers": [
+            "ChangeBriefCatalog"
+          ]
+        },
+        {
+          "source": "payments_platform.config",
+          "specifiers": [
+            "Settings"
+          ]
+        },
+        {
+          "source": "payments_platform.events.pump",
+          "specifiers": [
+            "EventPump",
+            "PlatformCycle"
+          ]
+        },
+        {
+          "source": "payments_platform.events.relay",
+          "specifiers": [
+            "OutboxRelay"
+          ]
+        },
+        {
+          "source": "payments_platform.events.store",
+          "specifiers": [
+            "EventStore"
+          ]
+        },
+        {
+          "source": "payments_platform.ledger.repository",
+          "specifiers": [
+            "LedgerRepository"
+          ]
+        },
+        {
+          "source": "payments_platform.ledger.service",
+          "specifiers": [
+            "LedgerService"
+          ]
+        },
+        {
+          "source": "payments_platform.payments.repository",
+          "specifiers": [
+            "PaymentRepository"
+          ]
+        },
+        {
+          "source": "payments_platform.payments.service",
+          "specifiers": [
+            "PaymentService"
+          ]
+        },
+        {
+          "source": "payments_platform.reconciliation.repository",
+          "specifiers": [
+            "ReconciliationRepository"
+          ]
+        },
+        {
+          "source": "payments_platform.reconciliation.service",
+          "specifiers": [
+            "ReconciliationService"
+          ]
+        }
+      ],
+      "exports": [
+        "PlatformRuntime"
+      ],
+      "totalLines": 75,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/security.py": {
+      "filePath": "src/payments_platform/security.py",
+      "contentHash": "c1f871411c5be9549e1d173e6450e9c680cb246f9d02cb1947904b80e60ea673",
+      "functions": [
+        {
+          "name": "parse_role",
+          "params": [
+            "x_demo_role"
+          ],
+          "returnType": "DemoRole",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "require_role",
+          "params": [
+            "role",
+            "allowed"
+          ],
+          "returnType": "DemoRole",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "is_local_origin",
+          "params": [
+            "origin"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "DemoRole",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "imports": [
+        {
+          "source": "enum",
+          "specifiers": [
+            "StrEnum"
+          ]
+        },
+        {
+          "source": "urllib.parse",
+          "specifiers": [
+            "urlparse"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "Header",
+            "HTTPException",
+            "status"
+          ]
+        }
+      ],
+      "exports": [
+        "DemoRole",
+        "parse_role",
+        "require_role",
+        "is_local_origin"
+      ],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/shared/__init__.py": {
+      "filePath": "src/payments_platform/shared/__init__.py",
+      "contentHash": "f5daea7078c33dd5b0ac415c40746f52ca28d7b305668b789b57f4225a2d631c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/shared/clock.py": {
+      "filePath": "src/payments_platform/shared/clock.py",
+      "contentHash": "c73c61b17300f07d1cbb4d29bc96f66893bd81500824076268514f57b1685b8f",
+      "functions": [
+        {
+          "name": "utc_now",
+          "params": [],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "UTC",
+            "datetime"
+          ]
+        }
+      ],
+      "exports": [
+        "utc_now"
+      ],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/shared/db.py": {
+      "filePath": "src/payments_platform/shared/db.py",
+      "contentHash": "fb8785abff1a2956a0a70fbcf5b5fa0f77279a3148496a45a62a31cbc254ffe3",
+      "functions": [
+        {
+          "name": "connect",
+          "params": [
+            "path"
+          ],
+          "returnType": "Iterator[sqlite3.Connection]",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "ensure_outbox",
+          "params": [
+            "connection"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "append_outbox",
+          "params": [
+            "connection",
+            "event_id",
+            "topic",
+            "event_key",
+            "payload",
+            "metadata"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "sqlite3",
+          "specifiers": [
+            "sqlite3"
+          ]
+        },
+        {
+          "source": "collections.abc",
+          "specifiers": [
+            "Iterator"
+          ]
+        },
+        {
+          "source": "contextlib",
+          "specifiers": [
+            "contextmanager"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "payments_platform.shared.clock",
+          "specifiers": [
+            "utc_now"
+          ]
+        }
+      ],
+      "exports": [
+        "connect",
+        "ensure_outbox",
+        "append_outbox"
+      ],
+      "totalLines": 71,
+      "hasStructuralAnalysis": true
+    },
+    "src/payments_platform/shared/text.py": {
+      "filePath": "src/payments_platform/shared/text.py",
+      "contentHash": "e743e54bc318904af88656a396a830ff778f0464f4045f24a8595188ee279036",
+      "functions": [
+        {
+          "name": "normalize_untrusted_text",
+          "params": [
+            "value"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "escape_display_text",
+          "params": [
+            "value"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "html",
+          "specifiers": [
+            "html"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        }
+      ],
+      "exports": [
+        "normalize_untrusted_text",
+        "escape_display_text"
+      ],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "tests/conftest.py": {
+      "filePath": "tests/conftest.py",
+      "contentHash": "cfe548a1bb1b59dee3a8788b4baf8412fe0f500f50893706eab747d9ecde9844",
+      "functions": [
+        {
+          "name": "client",
+          "params": [
+            "tmp_path"
+          ],
+          "returnType": "Iterator[TestClient]",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "operator_headers",
+          "params": [],
+          "returnType": "dict[str, str]",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "payment_payload",
+          "params": [],
+          "returnType": "dict[str, object]",
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "collections.abc",
+          "specifiers": [
+            "Iterator"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "fastapi.testclient",
+          "specifiers": [
+            "TestClient"
+          ]
+        },
+        {
+          "source": "payments_platform.api",
+          "specifiers": [
+            "create_app"
+          ]
+        },
+        {
+          "source": "payments_platform.config",
+          "specifiers": [
+            "Settings"
+          ]
+        }
+      ],
+      "exports": [
+        "client",
+        "operator_headers",
+        "payment_payload"
+      ],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_event_store.py": {
+      "filePath": "tests/test_event_store.py",
+      "contentHash": "7d3402d55a96290c4948042c787ed03c2f4fc7a4a38c19f49960d0fb18a4a33d",
+      "functions": [
+        {
+          "name": "test_event_store_deduplicates_event_identity",
+          "params": [
+            "tmp_path"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "payments_platform.events.store",
+          "specifiers": [
+            "EventStore"
+          ]
+        }
+      ],
+      "exports": [
+        "test_event_store_deduplicates_event_identity"
+      ],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_payment_journey.py": {
+      "filePath": "tests/test_payment_journey.py",
+      "contentHash": "be7d41cdedabf8956e3f854cd1ad4d94ffdfd296e2ba20f8064e8cdb0e8ef02f",
+      "functions": [
+        {
+          "name": "create_payment",
+          "params": [
+            "client",
+            "headers",
+            "payload",
+            "key"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_happy_path_reaches_balanced_settlement",
+          "params": [
+            "client",
+            "operator_headers",
+            "payment_payload"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "test_idempotent_retry_returns_original_and_conflict_is_rejected",
+          "params": [
+            "client",
+            "operator_headers",
+            "payment_payload"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "test_one_time_ledger_timeout_requires_a_new_cycle",
+          "params": [
+            "client",
+            "operator_headers",
+            "payment_payload"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "test_replay_does_not_duplicate_the_journal",
+          "params": [
+            "client",
+            "operator_headers",
+            "payment_payload"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "fastapi.testclient",
+          "specifiers": [
+            "TestClient"
+          ]
+        }
+      ],
+      "exports": [
+        "create_payment",
+        "test_happy_path_reaches_balanced_settlement",
+        "test_idempotent_retry_returns_original_and_conflict_is_rejected",
+        "test_one_time_ledger_timeout_requires_a_new_cycle",
+        "test_replay_does_not_duplicate_the_journal"
+      ],
+      "totalLines": 115,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_security_and_exceptions.py": {
+      "filePath": "tests/test_security_and_exceptions.py",
+      "contentHash": "7fb5431469f3a5a66b306c36b0fac395877ac922e2c0f3ef523de9315af53da9",
+      "functions": [
+        {
+          "name": "test_server_authorizes_actions_and_rejects_external_origins",
+          "params": [
+            "client",
+            "operator_headers",
+            "payment_payload"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "test_mismatch_opens_exception_and_resolution_output_is_escaped",
+          "params": [
+            "client",
+            "operator_headers",
+            "payment_payload"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 40
+        },
+        {
+          "name": "test_blocked_source_account_is_rejected",
+          "params": [
+            "client",
+            "operator_headers",
+            "payment_payload"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_change_briefs_are_explicitly_fictional_and_formative",
+          "params": [
+            "client",
+            "operator_headers"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "fastapi.testclient",
+          "specifiers": [
+            "TestClient"
+          ]
+        }
+      ],
+      "exports": [
+        "test_server_authorizes_actions_and_rejects_external_origins",
+        "test_mismatch_opens_exception_and_resolution_output_is_escaped",
+        "test_blocked_source_account_is_rejected",
+        "test_change_briefs_are_explicitly_fictional_and_formative"
+      ],
+      "totalLines": 95,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_text_safety.py": {
+      "filePath": "tests/test_text_safety.py",
+      "contentHash": "ddf8e75371e920232bbb71987345dcb7abc0fd01e8759103121c15d17e1074cf",
+      "functions": [
+        {
+          "name": "test_untrusted_text_removes_controls_and_escapes_markup",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "payments_platform.shared.text",
+          "specifiers": [
+            "escape_display_text",
+            "normalize_untrusted_text"
+          ]
+        }
+      ],
+      "exports": [
+        "test_untrusted_text_removes_controls_and_escapes_markup"
+      ],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    }
+  }
+}
