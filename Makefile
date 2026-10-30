@@ -13,7 +13,7 @@ setup:
 	npm --prefix apps/web install
 
 run: build
-	PAYMENTS_DATA_DIR=.local $(BIN)/uvicorn payments_platform.api:create_app --factory --host 127.0.0.1 --port $(API_PORT)
+	PAYMENTS_DATA_DIR=.local API_PORT=$(API_PORT) $(BIN)/python scripts/launch_platform.py
 
 dev:
 	PAYMENTS_DATA_DIR=.local API_PORT=$(API_PORT) WEB_PORT=$(WEB_PORT) $(BIN)/python scripts/dev.py

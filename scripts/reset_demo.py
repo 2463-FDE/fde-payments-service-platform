@@ -5,8 +5,12 @@ import os
 import shutil
 from pathlib import Path
 
+from payments_platform.bus.app import SUBSCRIPTIONS
+from payments_platform.bus.store import BusStore
 from payments_platform.config import Settings
-from payments_platform.runtime import PlatformRuntime
+from payments_platform.ledger.repository import LedgerRepository
+from payments_platform.payments.repository import PaymentRepository
+from payments_platform.reconciliation.repository import ReconciliationRepository
 
 
 def main() -> None:
@@ -25,7 +29,11 @@ def main() -> None:
     if target.exists():
         shutil.rmtree(target)
     if not args.remove_only:
-        PlatformRuntime.create(settings)
+        settings.data_dir.mkdir(parents=True, exist_ok=True)
+        PaymentRepository(settings.payment_db).initialize()
+        LedgerRepository(settings.ledger_db).initialize()
+        ReconciliationRepository(settings.reconciliation_db).initialize()
+        BusStore(settings.event_db).initialize(SUBSCRIPTIONS)
         print(f"Reset synthetic fixture at {target}")
 
 

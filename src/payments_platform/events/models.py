@@ -22,12 +22,3 @@ class PumpResult:
     processed: int = 0
     failed: int = 0
     dead_lettered: int = 0
-
-
-@dataclass(frozen=True)
-class CycleResult:
-    relayed: int
-    processed: int
-    failed: int
-    dead_lettered: int
-    rounds: int

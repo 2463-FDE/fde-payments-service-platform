@@ -20,26 +20,16 @@ def require_free_port(port: int) -> None:
 
 
 def main() -> int:
-    api_port = int(os.getenv("API_PORT", "8461"))
+    """Start the full local platform plus the Vite dev server."""
     web_port = int(os.getenv("WEB_PORT", "8462"))
-    require_free_port(api_port)
     require_free_port(web_port)
 
     environment = os.environ.copy()
     environment.setdefault("PAYMENTS_DATA_DIR", str(ROOT / ".local"))
-    environment["API_PORT"] = str(api_port)
     environment["WEB_PORT"] = str(web_port)
 
     commands = [
-        [
-            str(ROOT / ".venv" / "bin" / "uvicorn"),
-            "payments_platform.api:create_app",
-            "--factory",
-            "--host",
-            "127.0.0.1",
-            "--port",
-            str(api_port),
-        ],
+        [str(ROOT / ".venv" / "bin" / "python"), "scripts/launch_platform.py"],
         ["npm", "--prefix", "apps/web", "run", "dev"],
     ]
     processes = [subprocess.Popen(command, cwd=ROOT, env=environment) for command in commands]
@@ -57,9 +47,8 @@ def main() -> int:
 
     signal.signal(signal.SIGINT, stop)
     signal.signal(signal.SIGTERM, stop)
-    print(f"API: http://127.0.0.1:{api_port}/api/health")
-    print(f"Web: http://127.0.0.1:{web_port}")
-    print("Both listeners were started by this script. Press Ctrl+C to stop only these processes.")
+    print(f"Web dev server: http://127.0.0.1:{web_port}")
+    print("All listeners were started by this script. Press Ctrl+C to stop only these processes.")
 
     try:
         return max(process.wait() for process in processes)
