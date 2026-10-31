@@ -1,6 +1,6 @@
 # ADR-0001: Compose bounded services locally
 
-- Status: accepted
+- Status: partially superseded by [ADR-0004](ADR-0004-process-separation.md) — the ownership model stands; the single-process composition does not
 - Date: 2026-10-30
 
 ## Context

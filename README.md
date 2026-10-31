@@ -6,16 +6,18 @@ A fresh, fictional regional-bank payment operations brownfield for teams of two 
 
 ## What works now
 
-A learner can initiate an ACH-style payment, reuse or conflict an idempotency key, inspect the local event chain, verify a balanced journal, reconcile a synthetic clearing record, retry a controlled ledger timeout, open a controlled amount mismatch, and resolve the exception with a bounded local role.
+A learner can initiate an ACH-style payment, reuse or conflict an idempotency key, inspect the local event chain, verify a balanced journal, reconcile a synthetic clearing record, retry a controlled ledger timeout, open a controlled amount mismatch, resolve the exception with a bounded local role, kill one service and watch the platform degrade honestly, restart it and watch the backlog catch up, and read the frozen 1996 teller-import history that every change must keep carrying.
 
-The application is a small modular service composition:
+The platform is four independently runnable loopback processes:
 
-- payment initiation owns accounts, reservations, idempotency, and its outbox;
-- ledger owns exactly-once journal posting per payment and balanced lines;
-- reconciliation owns the synthetic clearing comparison and exception resolution;
-- a SQLite event fixture relays outboxes and records attempts, retries, delivery, and replay.
+- the **payment gateway** (8461) owns accounts, reservations, idempotency, payment state projection, the teller-import history and the frozen public v1 API that the legacy branch terminal still reads;
+- the **ledger service** (8463) owns exactly-once journal posting per payment and balanced lines;
+- the **reconciliation service** (8464) owns the synthetic clearing comparison and exception resolution;
+- the **event-bus fixture** (8465) owns event identity, per-consumer deliveries, leases, redelivery, dead letters and replay audit.
 
-The fixture is **not Kafka**. SQLite is **not PostgreSQL**. The local logs are **not an OpenTelemetry backend**. Later curriculum work must produce real evidence before making those claims.
+Each service has its own SQLite store and transactional outbox and reaches its siblings only over versioned local HTTP contracts. `make run` starts all four through a small launcher that can also skip (`--without`) or restart (`--only`) one service for failure drills.
+
+The bus fixture is **not Kafka**. SQLite is **not PostgreSQL**. The local logs are **not an OpenTelemetry backend**. The shared internal token is **not service identity**. Later curriculum work must produce real evidence before making those claims.
 
 ## First run
 
@@ -26,15 +28,15 @@ make setup
 make run
 ```
 
-Open <http://127.0.0.1:8461>. The production-style local command builds the TypeScript interface and serves it from FastAPI.
+Open <http://127.0.0.1:8461>. The production-style local command builds the TypeScript interface, serves it from the gateway, and runs the ledger, reconciliation and event-bus processes beside it.
 
-For separate Vite and API processes:
+For a separate Vite dev server on top of the full platform:
 
 ```bash
 make dev
 ```
 
-Open <http://127.0.0.1:8462>. The script refuses occupied ports and stops only the two processes it starts.
+Open <http://127.0.0.1:8462>. The scripts refuse occupied ports and stop only the processes they start.
 
 Reset only this repository's synthetic state:
 

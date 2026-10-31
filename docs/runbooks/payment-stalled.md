@@ -6,15 +6,16 @@ The payment remains `accepted` or `ledger-posted`, or the proof lane shows an ev
 
 ## Start from operator evidence
 
-1. Open **Proof lane** and note the payment ID, current state, event topic, attempt count and last error.
-2. Confirm the API identity at `/api/health` says `Morrowfield Payment Control` and `synthetic-local-only`.
-3. Inspect the same local state without a browser:
+1. Check the service board first. A stalled payment with a red process is a degraded dependency, not an event failure: switch to [the degraded-service runbook](service-degraded.md).
+2. Open **Proof lane** and note the payment ID, current state, event topic, attempt count and last error.
+3. Confirm the API identity at `/api/health` says `Morrowfield Payment Control` and `synthetic-local-only`.
+4. Inspect the same local state without a browser:
 
    ```bash
    PAYMENTS_DATA_DIR=.local .venv/bin/python scripts/inspect_state.py
    ```
 
-4. If `payment.created.v1` is in `retry` after the controlled one-time timeout, use **Retry eligible event** or:
+5. If `payment.created.v1` is in `retry` after the controlled one-time timeout, use **Retry eligible event** or:
 
    ```bash
    curl -sS -X POST \
@@ -22,7 +23,8 @@ The payment remains `accepted` or `ledger-posted`, or the proof lane shows an ev
      http://127.0.0.1:8461/api/operations/cycle
    ```
 
-5. Confirm one journal exists, its debit equals its credit, and reconciliation then appears.
+6. Confirm one journal exists, its debit equals its credit, and reconciliation then appears.
+7. A teller-import docket (legacy chip, `pay_teller_*`) is never stalled: it is frozen 1996 history with no events, no journal and, for `pay_teller_000455`, an exception that predates reconciliation. Do not try to advance it.
 
 ## Do not replay blindly
 
