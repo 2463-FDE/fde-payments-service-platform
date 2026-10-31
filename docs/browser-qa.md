@@ -1,6 +1,22 @@
 # Browser and accessibility QA
 
-Date: **2026-10-30 UTC**.
+Date: **2026-10-30 UTC**. Final-depth addendum: **2026-10-31 UTC**.
+
+## Final-depth process and UI acceptance
+
+The changed four-process head was exercised in fresh task-owned contexts after the gateway identity and deny-only proxy were proven before navigation. The platform used loopback ports 18461/18463/18464/18465 with disposable data under `.tmp/final-depth-qa`; the proxy used 18469. Each Chrome context had its own profile, named `chrome-devtools-axi` session, explicit proxy/bypass flags and a unique reserved `.invalid` CONNECT denial recorded before the first local navigation. Browser background requests were denied without upstream connections.
+
+Current-depth evidence:
+
+- a normal payment crossed the gateway, bus fixture, ledger and reconciliation processes and reached `settled` with three processed events and one balanced journal;
+- after the task-owned ledger process was SIGKILLed, a new payment stayed `accepted`, the service board named `ledger` as down, the bus showed one item in flight and the journal region said the ledger store was unreachable rather than empty;
+- restarting only the ledger against the same data directory and advancing one cycle reported `relayed: 1`, `processed: 3`, no degraded services, then the same payment reached `settled` without replay;
+- Chrome mobile emulation at 320x720, 390x844 and 768x1024 reported document `scrollWidth === clientWidth`; coarse/touch controls were at least 48px high;
+- at 390px, the Auditor role disabled every initiation field and action while preserving readable service status and explicit permission copy;
+- the final current-depth console contained no messages;
+- the Impeccable detector's one warning (a three-pixel side accent on the legacy note) was corrected to a one-pixel ruled border; the confirmation run returned no findings.
+
+The genuine Chrome 200% result below remains evidence for the completed prototype UI. A fresh changed-head browser-UI zoom setting could not be driven through the available DevTools bridge: keyboard zoom commands left the page at 100%. Final-depth mobile/tablet/desktop overflow checks passed, but this addendum does **not** claim a new native-200% result for the changed head.
 
 ## Isolation evidence
 
