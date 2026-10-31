@@ -32,6 +32,13 @@
 # .impeccable/mocks/
 # .archify/**/review-*/
 
+# Generated Archify transport and validation receipts are indexed by the
+# source candidates and manifest; analyze those source documents instead.
+docs/architecture/*.html
+docs/architecture/*.delivery.json
+docs/architecture/evidence/
+.ua/
+
 # --- Detected directories (uncomment to exclude) ---
 
 # docs/
