@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/sources/system-overview.architecture.json",
+    "sha256": "9c9250fee8c8bf31903af048a81e9d30cee3057a80d7d30fd222ff9bab4fc4f2",
+    "bytes": 7986
+  },
+  "artifact": {
+    "path": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/system-overview.html",
+    "sha256": "4ecfe56f839a5937630caa1923d0eb6a8c2ff0add3f3924aab6527a9dec8ea68",
+    "bytes": 858403
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/evidence/system-overview/depth-1/system-overview.finalize.json",
+    "summaryReceipt": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/evidence/system-overview/depth-1/system-overview.finalize-summary.json",
+    "browserCheckReceipt": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/evidence/system-overview/depth-1/system-overview.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-31T16:35:42.645Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2323,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 2,
+      "routesOverSuggestedBends": 3
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "ledgerWrites",
+            "from": "ledger",
+            "to": "ledgerStore",
+            "label": "journal + outbox",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "right": {
+            "id": "reconciliationPublishes",
+            "from": "reconciliation",
+            "to": "bus",
+            "label": "matched / exception",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "point": [
+            1127,
+            218
+          ]
+        },
+        {
+          "left": {
+            "id": "ledgerPublishes",
+            "from": "ledger",
+            "to": "bus",
+            "label": "ledger.posted.v1",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "right": {
+            "id": "busDeliversRecon",
+            "from": "bus",
+            "to": "reconciliation",
+            "label": "ledger.posted.v1",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "point": [
+            864,
+            88
+          ],
+          "sharedNode": "bus"
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "operatorUsesWorkbench",
+            "from": "operator",
+            "to": "workbench",
+            "label": "operate + diagnose",
+            "collectionIndex": 0,
+            "artifactIndex": 1
+          },
+          "bends": 3,
+          "stretch": 1.34
+        },
+        {
+          "relationship": {
+            "id": "workbenchCallsGateway",
+            "from": "workbench",
+            "to": "gateway",
+            "label": "same-origin public v1",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "bends": 3,
+          "stretch": 1.308
+        },
+        {
+          "relationship": {
+            "id": "busDeliversLedger",
+            "from": "bus",
+            "to": "ledger",
+            "label": "payment.created.v1",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "bends": 3,
+          "stretch": 1.247
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "ledger → ledgerStore crosses reconciliation → bus: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "ledger → bus and bus → reconciliation cross next to bus: move node ledger or reconciliation so the two reach bus from different sides (for example one level with it, one directly above or below it).",
+      "operator → workbench needs 3 bends: move node operator or workbench so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "workbench → gateway needs 3 bends: move node workbench or gateway so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "bus → ledger needs 3 bends: move node bus or ledger so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

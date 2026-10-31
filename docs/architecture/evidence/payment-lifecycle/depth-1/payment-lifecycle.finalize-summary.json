@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "lifecycle",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/sources/payment-lifecycle.lifecycle.json",
+    "sha256": "5845839d045d37ad225f69c082758d7512ad5ff1aa7555d4868583618cb8dd3c",
+    "bytes": 5826
+  },
+  "artifact": {
+    "path": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/payment-lifecycle.html",
+    "sha256": "ff6d7e2df5dc3962b0be121f06f7e94b65fa5ac4a28c07eaf9aaafb41f08708e",
+    "bytes": 848426
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/evidence/payment-lifecycle/depth-1/payment-lifecycle.finalize.json",
+    "summaryReceipt": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/evidence/payment-lifecycle/depth-1/payment-lifecycle.finalize-summary.json",
+    "browserCheckReceipt": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/evidence/payment-lifecycle/depth-1/payment-lifecycle.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-31T16:35:42.645Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2027,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "leasedLedger",
+            "from": "leased",
+            "to": "ledgerPosted",
+            "label": "handler + ack",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "right": {
+            "id": "acceptedDown",
+            "from": "accepted",
+            "to": "dependencyDown",
+            "label": "sibling down",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "point": [
+            334,
+            144
+          ]
+        }
+      ],
+      "detours": [],
+      "truncated": false
+    },
+    "repair": "Advisory only: this mode places or routes these relationships itself. Report them; do not remove relationships or meaning to reduce crossings."
+  }
+}

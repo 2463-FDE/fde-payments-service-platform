@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="generator" content="archify 3.2.0">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>Payment lifecycle with retry and reconciliation branches Diagram</title>
+  <title>Payment, delivery and legacy state layers Diagram</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -5194,17 +5194,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
            data-preset-badge-blueprint="BLUEPRINT / REV 01"
            data-preset-badge-editorial="EDITORIAL / FIELD NOTE">
         <div class="pulse-dot"></div>
-        <h1>Payment lifecycle with retry and reconciliation branches</h1>
+        <h1>Payment, delivery and legacy state layers</h1>
       </div>
     </div>
 
-    <script id="archify-source-evidence-data" type="application/json">{"schemaVersion":1,"verified":true,"repository":{"url":"https://example.invalid/fde-payments-service-platform.git","revision":"a9b87a2ae039003aa36f8cece13d4fd45bd0d464","shortRevision":"a9b87a2","label":"example.invalid/fde-payments-service-platform.git","linkMode":"local-only"},"referenceCount":14,"nodes":{"accepted":[{"path":"src/payments_platform/payments/models.py","line":10,"endLine":14},{"path":"src/payments_platform/payments/repository.py","line":124,"endLine":171}],"ledgerPosted":[{"path":"src/payments_platform/ledger/repository.py","line":49,"endLine":95},{"path":"src/payments_platform/payments/service.py","line":53,"endLine":58}],"settled":[{"path":"src/payments_platform/reconciliation/repository.py","line":56,"endLine":104},{"path":"src/payments_platform/payments/service.py","line":57,"endLine":58}],"retry":[{"path":"src/payments_platform/events/store.py","line":126,"endLine":142},{"path":"src/payments_platform/events/pump.py","line":42,"endLine":56}],"deadLetter":[{"path":"src/payments_platform/events/store.py","line":126,"endLine":142}],"exception":[{"path":"src/payments_platform/reconciliation/repository.py","line":56,"endLine":104},{"path":"src/payments_platform/payments/service.py","line":59,"endLine":64}],"resolvedEvidence":[{"path":"src/payments_platform/reconciliation/repository.py","line":116,"endLine":146}],"replayed":[{"path":"src/payments_platform/events/store.py","line":144,"endLine":159},{"path":"src/payments_platform/api.py","line":267,"endLine":287}]}}</script>
+    <script id="archify-source-evidence-data" type="application/json">{"schemaVersion":1,"verified":true,"repository":{"url":"https://example.invalid/fde-payments-service-platform.git","revision":"ba00203521aa1a78446f12d136a661a9de9f36f5","shortRevision":"ba00203","label":"example.invalid/fde-payments-service-platform.git","linkMode":"local-only"},"referenceCount":15,"nodes":{"accepted":[{"path":"src/payments_platform/payments/repository.py","line":230,"endLine":307}],"ledgerPosted":[{"path":"src/payments_platform/ledger/repository.py","line":38,"endLine":102},{"path":"src/payments_platform/runtime.py","line":86,"endLine":96}],"settled":[{"path":"src/payments_platform/reconciliation/repository.py","line":39,"endLine":114}],"leased":[{"path":"src/payments_platform/bus/store.py","line":179,"endLine":228}],"retry":[{"path":"src/payments_platform/bus/store.py","line":149,"endLine":177},{"path":"src/payments_platform/bus/store.py","line":245,"endLine":270}],"deadLetter":[{"path":"src/payments_platform/bus/store.py","line":245,"endLine":270}],"dependencyDown":[{"path":"src/payments_platform/runtime.py","line":107,"endLine":164},{"path":"docs/runbooks/service-degraded.md","line":7,"endLine":13}],"exception":[{"path":"src/payments_platform/reconciliation/repository.py","line":56,"endLine":104}],"legacySettled":[{"path":"src/payments_platform/payments/repository.py","line":52,"endLine":116},{"path":"src/payments_platform/payments/repository.py","line":188,"endLine":228}],"legacyException":[{"path":"src/payments_platform/payments/repository.py","line":103,"endLine":115},{"path":"src/payments_platform/payments/repository.py","line":315,"endLine":342}]}}</script>
     <script id="archify-i18n-data" type="application/json">{"locale":"en","messages":{"viewer.kind.frontend":"Frontend","viewer.kind.backend":"Backend","viewer.kind.database":"Database","viewer.kind.cloud":"Cloud","viewer.kind.security":"Security","viewer.kind.messagebus":"Message bus","viewer.kind.external":"External","viewer.kind.neutral":"Neutral","viewer.kind.node":"Node","viewer.kind.start":"Start","viewer.kind.active":"Active","viewer.kind.waiting":"Waiting","viewer.kind.decision":"Decision","viewer.kind.success":"Success","viewer.kind.failure":"Failure","viewer.toolbar.actions":"Diagram actions","viewer.theme.toggle.title":"Toggle theme (T)","viewer.theme.toggle":"Toggle color theme","viewer.theme.dark":"Dark","viewer.theme.light":"Light","viewer.preset.choose.title":"Choose visual style (S cycles)","viewer.preset.choose":"Choose visual style","viewer.preset.style":"Style","viewer.preset.menu":"Visual style","viewer.preset.identity":"Visual identity","viewer.preset.cycles":"to cycle","viewer.preset.classic":"Classic","viewer.preset.classic.short":"Classic","viewer.preset.classic.hint":"Stable technical default","viewer.preset.flow":"Signal Flow","viewer.preset.flow.short":"Flow","viewer.preset.flow.hint":"Motion-forward presentation","viewer.preset.blueprint":"Blueprint","viewer.preset.blueprint.hint":"Engineering review","viewer.preset.editorial":"Editorial","viewer.preset.editorial.hint":"Publication and launch notes","viewer.preset.badge.signalFlow":"SIGNAL FLOW","viewer.preset.badge.blueprint":"BLUEPRINT / REV 01","viewer.preset.badge.editorial":"EDITORIAL / FIELD NOTE","viewer.preset.badge.editorialPlate":"ARCHIFY / PLATE 04","viewer.preset.current":"Visual style: {style}. Choose visual style","viewer.motion.live":"Live","viewer.motion.still":"Still","viewer.motion.pause":"Pause motion","viewer.motion.resume":"Resume motion","viewer.motion.reduced":"Motion paused by reduced-motion preference","viewer.motion.hidden":"Motion paused while this page is hidden","viewer.motion.yielding":"Pause motion; currently yielding to {owner}","viewer.motion.yielding.title":"Live preview enabled · yielding to {owner}","viewer.owner.route":"Route Probe","viewer.owner.lens":"Semantic Lens","viewer.owner.relationship":"Relationship Preview","viewer.owner.intent":"Intent Trace","viewer.owner.focus":"semantic focus","viewer.owner.legend":"legend preview","viewer.owner.reader":"reader interaction","viewer.present.enter":"Enter presentation stage","viewer.present.enter.title":"Presentation stage (F)","viewer.present.exit":"Exit presentation stage","viewer.present.exit.title":"Exit presentation stage (F or Escape)","viewer.present.present":"Present","viewer.present.exit.label":"Exit","viewer.export.button":"Export","viewer.export.button.title":"Export diagram (E)","viewer.export.diagram":"Export diagram","viewer.export.menu":"Export","viewer.export.subtitle":"Portable, clean outputs","viewer.export.share":"Share","viewer.export.shareCard":"Share Card","viewer.export.routeShareCard":"Route Share Card","viewer.export.reachShareCard":"Reach Share Card","viewer.export.copyDiagram":"Copy diagram","viewer.export.clipboardPng":"PNG to clipboard","viewer.export.raster":"Raster images","viewer.export.image":"Image","viewer.export.lossless":"Lossless image","viewer.export.compact":"Compact image","viewer.export.modern":"Modern image","viewer.export.vectorMotion":"Vector and motion","viewer.export.vectorMotion.heading":"Vector \u0026 motion","viewer.export.editable":"Editable vector","viewer.export.svg.auto":"SVG · Auto","viewer.export.svg.auto.hint":"Matches host theme","viewer.export.svg.light":"SVG · Light","viewer.export.svg.light.hint":"Always light","viewer.export.svg.dark":"SVG · Dark","viewer.export.svg.dark.hint":"Always dark","viewer.export.motion6s":"6s motion","viewer.export.unsupported":"Not supported by this browser","viewer.export.clipboardUnsupported":"Clipboard image write not supported by this browser","viewer.export.clipboardUnsupported.short":"Clipboard image write not supported in this browser.","viewer.export.motionUnavailable":"Motion capture unavailable in this browser","viewer.export.webmUnavailable":"WebM unavailable in this browser","viewer.export.failed":"Export failed: {message}","viewer.export.unknownVariant":"Unknown Share Card variant: {variant}","viewer.export.routeRequired":"Trace a route before exporting a Route Share Card","viewer.export.reachRequired":"Trace authored reach before exporting a Reach Share Card","viewer.export.unknown":"unknown","viewer.export.routeFailed":"Route Share Card export failed: {message}","viewer.export.reachFailed":"Reach Share Card export failed: {message}","viewer.export.copyFailed":"Copy failed: {message}","viewer.export.copiedPng":"Copied PNG to clipboard","viewer.export.downloadedRoute":"Downloaded Route Share Card","viewer.export.downloadedReach":"Downloaded Reach Share Card","viewer.export.downloadedWebm":"Downloaded WebM","viewer.export.recording":"Recording 6 seconds of motion…","viewer.export.card.routeSummary.one":"Path: {source} → {target} · {count} step","viewer.export.card.routeSummary.other":"Path: {source} → {target} · {count} steps","viewer.export.card.reachSummary":"Authored {direction} from {origin} · {nodes} · {links} · max {hops}","viewer.export.card.node.one":"{count} node","viewer.export.card.node.other":"{count} nodes","viewer.export.card.link.one":"{count} link","viewer.export.card.link.other":"{count} links","viewer.export.card.hop.one":"{count} hop","viewer.export.card.hop.other":"{count} hops","viewer.export.card.routeBadge":"ARCHIFY · ROUTE · {hops}","viewer.export.card.reachBadge":"ARCHIFY · {direction} REACH","viewer.export.direction.upstream":"Upstream","viewer.export.direction.downstream":"Downstream","viewer.export.error.canvasUnavailable":"Canvas unavailable for {label}","viewer.export.error.contextUnavailable":"2D canvas context unavailable for {label}","viewer.export.error.toBlobUnavailable":"canvas.toBlob unavailable for {label}","viewer.export.error.toBlobNull":"canvas.toBlob returned no data for {label}","viewer.export.error.variantsCombined":"Share Card variants cannot be combined","viewer.export.error.viewerState":"Share Card export could not remove temporary viewer state","viewer.export.error.routeState":"Route Card export could not preserve the resolved route safely","viewer.export.error.reachState":"Reach Card export could not preserve authored reach safely","viewer.export.error.webmRequirements":"WebM motion export requires a trace animation and browser MediaRecorder support","viewer.export.error.mediaRecorder":"MediaRecorder failed","viewer.export.error.emptyWebm":"MediaRecorder produced an empty WebM","viewer.export.error.webmBackground":"SVG background could not be loaded for WebM export","viewer.guide.title":"Explore this system","viewer.focus.selectedNodes":"{count} selected nodes","viewer.guide.eyebrow":"Diagram guide","viewer.guide.close":"Close diagram guide","viewer.guide.inspecting":"Inspecting compiled semantics","viewer.guide.actions":"Diagram exploration actions","viewer.guide.find":"Find any node","viewer.guide.find.hint":"Search labels, responsibilities, kinds, and stable IDs.","viewer.guide.route":"Trace a route","viewer.guide.route.aria":"Trace a directed route","viewer.guide.route.hint":"Ask how two semantic nodes connect in authored direction.","viewer.guide.map":"See the whole system","viewer.guide.map.hint":"Open Semantic Radar with a live viewport and stable nodes.","viewer.guide.lens":"Compare semantic kinds","viewer.guide.lens.hint":"Count roles, reveal their traffic, and compare direct authored links.","viewer.guide.present":"Enter Presentation Stage","viewer.guide.present.hint":"Give the live diagram the viewport without changing export.","viewer.guide.shortcuts":"Additional keyboard shortcuts","viewer.guide.shortcut.export":"Export","viewer.guide.shortcut.theme":"Theme","viewer.guide.shortcut.style":"Style","viewer.guide.shortcut.reset":"Reset","viewer.guide.shortcut.zoomIn":"Zoom in","viewer.guide.shortcut.zoomOut":"Zoom out","viewer.guide.shortcut.close":"Close","viewer.guide.credit":"Find Archify useful? A star on GitHub helps","viewer.guide.star":"Star","viewer.guide.facts":"{nodes} · {relationships}","viewer.guide.fact.node.one":"{count} semantic node","viewer.guide.fact.node.other":"{count} semantic nodes","viewer.guide.fact.relationship.one":"{count} relationship","viewer.guide.fact.relationship.other":"{count} relationships","viewer.guide.open":"Open diagram guide","viewer.finder.title":"Find a node","viewer.finder.close":"Close node finder","viewer.finder.placeholder":"Search labels or IDs","viewer.finder.search":"Search diagram nodes","viewer.finder.results":"Diagram nodes","viewer.finder.empty":"No matching nodes","viewer.finder.result.focus":"Focus {label}","viewer.finder.result.routeStart":"Choose {label} as route start","viewer.finder.result.routeTarget":"Choose {label} as route destination, {links}","viewer.finder.status.empty":"No matching nodes","viewer.finder.status.count.one":"{count} matching node","viewer.finder.status.count.other":"{count} matching nodes","viewer.finder.noun.nodes":"nodes","viewer.finder.link.one":"{count} link","viewer.finder.link.other":"{count} links","viewer.finder.result.focus.one":"Focus {label}, {count} related connection","viewer.finder.result.focus.other":"Focus {label}, {count} related connections","viewer.finder.status.filtered":"{visible} of {available} {noun}","viewer.finder.status.all":"{available} {noun}","viewer.passport.eyebrow":"Semantic passport","viewer.passport.metadata":"Node metadata","viewer.passport.evidence":"Verified source evidence","viewer.passport.verified":"Verified source","viewer.passport.verificationScope":"Verified against local Git at the pinned revision. Remote access has not been checked.","viewer.passport.reach":"Authored reach","viewer.passport.reach.trace":"Trace authored reachability","viewer.passport.upstream":"Upstream","viewer.passport.downstream":"Downstream","viewer.passport.upstream.trace":"Trace upstream authored reachability","viewer.passport.downstream.trace":"Trace downstream authored reachability","viewer.passport.close":"Close semantic passport","viewer.passport.move":"Move semantic passport. Drag, use arrow keys, or press Home to reset.","viewer.passport.copy":"Copy link","viewer.passport.copy.focus":"Copy link to focused node","viewer.passport.relations":"Relations","viewer.passport.relations.show":"Show connected relationships","viewer.passport.relations.hide":"Hide connected relationships","viewer.passport.relations.list":"Connected relationships","viewer.passport.copyRelation":"Copy relation","viewer.passport.copyNode":"Copy node","viewer.passport.copyPinned":"Copy link to pinned relationship","viewer.passport.copySource":"Copy link to source node","viewer.passport.copy.focused.success":"Focused node link copied","viewer.passport.copy.pinned.success":"Pinned relationship link copied","viewer.passport.copy.focused.failed":"Could not copy focused node link","viewer.passport.copy.pinned.failed":"Could not copy pinned relationship link","viewer.passport.relationship.none":"No connected relationships","viewer.passport.relationship.count.one":"{count} relation","viewer.passport.relationship.count.other":"{count} relations","viewer.passport.relationship.show.one":"Show {count} connected relationship","viewer.passport.relationship.show.other":"Show {count} connected relationships","viewer.passport.relationship.summary":"{out} outgoing · {in} incoming{loops}","viewer.passport.relationship.loops":" · {count} loop","viewer.passport.relationship.explorer":"Direct relationship explorer","viewer.passport.relationship.help":"Use arrow keys to explore relationships. Press Enter or Space to pin details; Escape clears.","viewer.passport.relationship.loopsBack":"loops back","viewer.passport.relationship.connectsTo":"connects to","viewer.passport.relationship.connectsFrom":"connects from","viewer.passport.relationship.pinned":"Pinned relationship · {from} → {to} · {label}","viewer.passport.relationship.inspect":"Inspect relationship {index} of {total}: {from} to {to}, {label}. Press Enter for details.","viewer.passport.relationship.group.out":"Outgoing","viewer.passport.relationship.group.in":"Incoming","viewer.passport.relationship.group.loop":"Self loops","viewer.passport.relationship.row":"{group}: {relationship}, {neighbor}","viewer.passport.relationship.direction.out":"OUT →","viewer.passport.relationship.direction.in":"← IN","viewer.passport.relationship.direction.loop":"LOOP","viewer.passport.sourceCount.one":"{count} verified source reference","viewer.passport.sourceCount.other":"{count} verified source references","viewer.passport.repository.open":"Open verified repository revision {revision}","viewer.passport.source.open":"Open verified source {path} at revision {revision}","viewer.passport.source.openLink":"Open ↗","viewer.passport.reach.upstream.one":"Trace {count} upstream authored node","viewer.passport.reach.upstream.other":"Trace {count} upstream authored nodes","viewer.passport.reach.downstream.one":"Trace {count} downstream authored node","viewer.passport.reach.downstream.other":"Trace {count} downstream authored nodes","viewer.passport.reach.noUpstream":"No upstream authored nodes","viewer.passport.reach.noDownstream":"No downstream authored nodes","viewer.passport.reach.status":"{direction} · {nodes} nodes · {links} links · max {hops} hops","viewer.route.eyebrow":"Path","viewer.route.start":"Click where the path starts","viewer.route.start.find":"Find start","viewer.route.start.find.aria":"Find a route start","viewer.route.copy":"Copy link","viewer.route.copy.aria":"Copy link to traced route","viewer.route.clear":"Clear","viewer.route.clear.aria":"Clear route probe","viewer.route.traced":"Path","viewer.route.pickTwo":"Click two nodes on the diagram","viewer.route.pickOne":"Click a node on the diagram","viewer.route.controls":"Route journey controls","viewer.route.previous":"Previous route position","viewer.route.play":"Play route journey","viewer.route.pause":"Pause route journey","viewer.route.replay":"Replay route journey","viewer.route.next":"Next route position","viewer.route.journey":"Journey","viewer.route.pause.label":"Pause","viewer.route.replay.label":"Replay","viewer.route.overview":"Overview","viewer.route.overview.aria":"Show complete route overview","viewer.route.instructions":"Click a start, then an end. Paths follow the arrows.","viewer.route.destination":"Where does the path from {label} end?","viewer.route.destination.find":"Find target","viewer.route.destination.find.aria":"Find a reachable route destination","viewer.route.differentDestination":"Choose a different destination","viewer.route.distinct":"Pick two different nodes.","viewer.route.unreachable":"Cannot reach {label} from here","viewer.route.unreachable.detail":"{target} cannot be reached from {source} along the arrows. Pick a highlighted node.","viewer.route.start.instructions":"Next, pick the end. Only nodes you can reach will light up.","viewer.route.copy.success":"Traced route link copied","viewer.route.copy.failed":"Could not copy traced route link","viewer.route.position":"Route position {index} of {total}: {label}","viewer.route.step":"Step {index} of {total} · {phase} · {label}","viewer.route.motionRequired":"Automatic journey requires Live motion","viewer.route.trigger.clear":"Clear traced route","viewer.route.overview.status":"{nodes} · {hops} · shortest path","viewer.route.overview.node.one":"{count} node","viewer.route.overview.node.other":"{count} nodes","viewer.route.overview.hop.one":"{count} step","viewer.route.overview.hop.other":"{count} steps","viewer.route.phase.playing":"Playing","viewer.route.phase.complete":"Complete","viewer.route.phase.inspecting":"Inspecting","viewer.route.destination.count.one":"{count} reachable node is highlighted. Click it.","viewer.route.destination.count.other":"{count} reachable nodes are highlighted. Click one.","viewer.route.noOutgoing":"No arrows lead out of this node. Clear it and pick another start.","viewer.route.result.title":"{source} to {target}","viewer.route.finder.source.title":"Choose route start","viewer.route.finder.source.placeholder":"Search route sources","viewer.route.finder.source.empty":"No matching route sources","viewer.route.finder.source.results":"Nodes that can start a route","viewer.route.finder.source.noun":"route sources","viewer.route.finder.source.badge":"start","viewer.route.finder.target.title":"Destination from {label}","viewer.route.finder.target.placeholder":"Search reachable destinations","viewer.route.finder.target.empty":"No matching reachable destinations","viewer.route.finder.target.results":"Reachable route destinations","viewer.route.finder.target.noun":"reachable destinations","viewer.route.hop.one":"{count} hop","viewer.route.hop.other":"{count} hops","viewer.lens.eyebrow":"Semantic lens","viewer.lens.title":"Compare system roles","viewer.lens.close":"Close semantic lens","viewer.lens.instruction":"Choose up to two semantic kinds. One reveals its real traffic; two compare only direct authored relationships.","viewer.lens.kinds":"Semantic kinds","viewer.lens.choose":"Choose a kind to inspect its nodes and touching relationships.","viewer.lens.copy":"Copy link to semantic lens","viewer.lens.clear":"Clear semantic lens","viewer.lens.open":"Open semantic lens","viewer.lens.openActive":"Open active semantic lens","viewer.lens.legend":"Semantic legend","viewer.lens.legend.inspect.one":"Inspect {label}, {count} node","viewer.lens.legend.inspect.other":"Inspect {label}, {count} nodes","viewer.lens.kind.count.one":"{label}, {count} node","viewer.lens.kind.count.other":"{label}, {count} nodes","viewer.lens.compare.one":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} direct relationship","viewer.lens.compare.other":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} direct relationships","viewer.lens.single":"{nodes} · {relationships} · connected peers remain visible","viewer.lens.node.one":"{count} {label} node","viewer.lens.node.other":"{count} {label} nodes","viewer.lens.relationship.one":"{count} touching relationship","viewer.lens.relationship.other":"{count} touching relationships","viewer.radar.title":"Semantic radar","viewer.radar.building":"Building overview","viewer.radar.openFull":"Open full semantic radar","viewer.radar.open":"Open radar","viewer.radar.close":"Close semantic radar","viewer.radar.surface":"Diagram overview. Click a node to focus it, or use arrow keys to pan.","viewer.radar.click":"Click node","viewer.radar.drag":"Drag to pan","viewer.radar.space":"Semantic radar needs more MAP space.","viewer.radar.nodes":"Semantic diagram radar nodes","viewer.radar.focus":"Focus {label} from Semantic Radar","viewer.radar.status":"{count} nodes · {viewport}","viewer.radar.fullMap":"{count} nodes · full map","viewer.radar.compacted":"Radar compacted to avoid covering the Semantic Passport or MAP controls.","viewer.radar.cancelWaiting":"Cancel semantic radar waiting for more MAP space","viewer.radar.needsSpace":"Semantic radar needs more visible MAP space","viewer.radar.viewport.full":"full map","viewer.radar.viewport.width":"{percent}% width","viewer.radar.viewport.scale":"{percent}% viewport","viewer.nav.controls":"Diagram view controls","viewer.nav.route":"Trace a directed route","viewer.nav.route.title":"Trace route (R)","viewer.nav.route.short":"ROUTE","viewer.nav.radar":"Open semantic radar","viewer.nav.radar.title":"Semantic radar (M)","viewer.nav.radar.short":"MAP","viewer.nav.lens":"Open semantic lens","viewer.nav.lens.title":"Semantic lens (L)","viewer.nav.lens.short":"LENS","viewer.nav.find":"Find a node","viewer.nav.find.title":"Find a node (/)","viewer.outline.title":"Node index","viewer.rail.show":"Notes \u0026 index","viewer.rail.controls":"Side panel","viewer.rail.collapse":"Collapse side panel","viewer.rail.bottom":"Move panel below the diagram","viewer.rail.right":"Move panel beside the diagram","viewer.nav.guide":"Open diagram guide","viewer.nav.guide.title":"Diagram guide (?)","viewer.nav.zoomOut":"Zoom out","viewer.nav.zoomOut.title":"Zoom out (-)","viewer.nav.reset":"Reset diagram view","viewer.nav.reset.title":"Reset view (0)","viewer.nav.read":"READ","viewer.nav.zoomIn":"Zoom in","viewer.nav.zoomIn.title":"Zoom in (+)","viewer.nav.camera":"{hint}. Reset diagram view","viewer.nav.camera.title":"{semantic}{hint} · reset view (0)","viewer.nav.camera.semantic":"Semantic camera active · ","viewer.nav.level.map":"MAP","viewer.nav.level.read":"READ","viewer.nav.level.full":"FULL","viewer.nav.level.auto":"AUTO","viewer.nav.detail.map":"Zoom in to reveal relationship labels and node context","viewer.nav.detail.read":"Zoom in again to reveal tags and annotations","viewer.nav.detail.full":"Full diagram detail","viewer.intent.summary":"{label}. {out} outgoing, {in} incoming{loops}. {total} connections. Press Enter for details.","viewer.intent.loops":", {count} self loop","viewer.common.copied":"Copied","viewer.common.copyFailed":"Copy failed","viewer.common.copyLink":"Copy link","viewer.common.clear":"Clear","viewer.common.close":"Close"}}</script>
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / PLATE 04">
-      <svg viewBox="0 0 927 540" data-reader-fit="intrinsic-height" data-lifecycle-layout="main-path-v3" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-motion-choreography="walk">
-        <title id="archify-diagram-title">Payment lifecycle with retry and reconciliation branches</title>
+      <svg viewBox="0 0 1358 656" data-reader-fit="intrinsic-height" data-lifecycle-layout="main-path-v3" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-motion-choreography="walk">
+        <title id="archify-diagram-title">Payment, delivery and legacy state layers</title>
         <desc id="archify-diagram-description">A lifecycle diagram generated by Archify.</desc>
         <!-- Definitions -->
         <defs>
@@ -5233,214 +5233,240 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         <!-- Transition paths -->
         <g data-graph-role="automatic-crossover" style="--step:0">
-          <path data-graph-role="automatic-crossover-underlay" d="M 268 60 L 390 60" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="accepted" data-edge-to="ledgerPosted" data-edge-label="journal posted" data-edge-key="0" data-edge-id="acceptedLedger" data-composition-points="268,60;390,60" data-composition-crossover="halo" data-composition-independent="true" d="M 268 60 L 390 60" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 293.4032258064515 60 L 421.4032258064515 60" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="accepted" data-edge-to="ledgerPosted" data-edge-label="project journal" data-edge-key="0" data-edge-id="acceptedLedger" data-composition-points="293.4032258064515,60;421.4032258064515,60" data-composition-crossover="halo" data-composition-independent="true" d="M 293.4032258064515 60 L 421.4032258064515 60" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:1">
-          <path data-graph-role="automatic-crossover-underlay" d="M 580 60 L 702 60" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="ledgerPosted" data-edge-to="settled" data-edge-label="amount matches" data-edge-key="1" data-edge-id="ledgerSettled" data-composition-points="580,60;702,60" data-composition-crossover="halo" data-composition-independent="true" d="M 580 60 L 702 60" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 597.4032258064515 60 L 713.4032258064515 60" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ledgerPosted" data-edge-to="settled" data-edge-label="project match" data-edge-key="1" data-edge-id="ledgerSettled" data-composition-points="597.4032258064515,60;713.4032258064515,60" data-composition-crossover="halo" data-composition-independent="true" d="M 597.4032258064515 60 L 713.4032258064515 60" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:2">
-          <path data-graph-role="automatic-crossover-underlay" d="M 162 92 L 162 204" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="accepted" data-edge-to="retry" data-edge-label="delivery fails" data-edge-key="2" data-edge-id="acceptedRetry" data-composition-points="162,92;162,204" data-composition-crossover="halo" data-composition-independent="true" d="M 162 92 L 162 204" class="a-dashed" data-animate="edge" style="--step:2" stroke-width="1.2" marker-end="url(#arrowhead-dashed)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 162 92 L 162 202" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="accepted" data-edge-to="leased" data-edge-label="worker polls" data-edge-key="2" data-edge-id="acceptedLeased" data-composition-points="162,92;162,202" data-composition-crossover="halo" data-composition-independent="true" d="M 162 92 L 162 202" class="a-dashed" data-animate="edge" style="--step:2" stroke-width="1.2" marker-end="url(#arrowhead-dashed)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:3">
-          <path data-graph-role="automatic-crossover-underlay" d="M 180.2 204 L 180.2 144 Q 180.2 132 192.2 132 L 447 132 Q 459 132 459 120 L 459 92" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="retry" data-edge-to="ledgerPosted" data-edge-label="next attempt succeeds" data-edge-key="3" data-edge-id="retryLedger" data-composition-points="180.2,204;180.2,132;459,132;459,92" data-composition-crossover="halo" data-composition-independent="true" d="M 180.2 204 L 180.2 144 Q 180.2 132 192.2 132 L 447 132 Q 459 132 459 120 L 459 92" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 246 202 L 246 156 Q 246 144 258 144 L 431.4 144 Q 443.4 144 443.4 132 L 443.4 92" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leased" data-edge-to="ledgerPosted" data-edge-label="handler + ack" data-edge-key="3" data-edge-id="leasedLedger" data-composition-points="246,202;246,144;443.4,144;443.4,92" data-composition-crossover="halo" data-composition-independent="true" d="M 246 202 L 246 156 Q 246 144 258 144 L 431.4 144 Q 443.4 144 443.4 132 L 443.4 92" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.2" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:4">
-          <path data-graph-role="automatic-crossover-underlay" d="M 167.2 268 L 167.2 296 Q 167.2 308 179.2 308 L 582.7 308 Q 594.7 308 594.7 320 L 594.7 398" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="retry" data-edge-to="deadLetter" data-edge-label="third failure" data-edge-key="4" data-edge-id="retryDead" data-composition-points="167.2,268;167.2,308;594.7,308;594.7,398" data-composition-crossover="halo" data-composition-independent="true" d="M 167.2 268 L 167.2 296 Q 167.2 308 179.2 308 L 582.7 308 Q 594.7 308 594.7 320 L 594.7 398" class="a-security" data-animate="edge" style="--step:4" stroke-width="1.2" marker-end="url(#arrowhead-security)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 162 266 L 162 358" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="leased" data-edge-to="retry" data-edge-label="nack / expiry" data-edge-key="4" data-edge-id="leasedRetry" data-composition-points="162,266;162,358" data-composition-crossover="halo" data-composition-independent="true" d="M 162 266 L 162 358" class="a-dashed" data-animate="edge" style="--step:4" stroke-width="1.2" marker-end="url(#arrowhead-dashed)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:5">
-          <path data-graph-role="automatic-crossover-underlay" d="M 620.7 398 L 620.7 320 Q 620.7 308 632.7 308 L 731.2 308 Q 743.2 308 743.2 296 L 743.2 268" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="deadLetter" data-edge-to="replayed" data-edge-label="repair + confirmed replay" data-edge-key="5" data-edge-id="deadReplay" data-composition-points="620.7,398;620.7,308;743.2,308;743.2,268" data-composition-crossover="halo" data-composition-independent="true" d="M 620.7 398 L 620.7 320 Q 620.7 308 632.7 308 L 731.2 308 Q 743.2 308 743.2 296 L 743.2 268" class="a-security" data-animate="edge" style="--step:5" stroke-width="1.2" marker-end="url(#arrowhead-security)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 162 422 L 162 514" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="retry" data-edge-to="deadLetter" data-edge-label="third failure" data-edge-key="5" data-edge-id="retryDead" data-composition-points="162,422;162,514" data-composition-crossover="halo" data-composition-independent="true" d="M 162 422 L 162 514" class="a-security" data-animate="edge" style="--step:5" stroke-width="1.2" marker-end="url(#arrowhead-security)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:6">
-          <path data-graph-role="automatic-crossover-underlay" d="M 743.2 204 L 743.2 144 Q 743.2 132 731.2 132 L 523 132 Q 511 132 511 120 L 511 92" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="replayed" data-edge-to="ledgerPosted" data-edge-label="idempotent consume" data-edge-key="6" data-edge-id="replayLedger" data-composition-points="743.2,204;743.2,132;511,132;511,92" data-composition-crossover="halo" data-composition-independent="true" d="M 743.2 204 L 743.2 144 Q 743.2 132 731.2 132 L 523 132 Q 511 132 511 120 L 511 92" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 271.4 92 L 271.4 114 Q 271.4 126 283.4 126 L 322 126 Q 334 126 334 138 L 334 202" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="accepted" data-edge-to="dependencyDown" data-edge-label="sibling down" data-edge-key="6" data-edge-id="acceptedDown" data-composition-points="271.4,92;271.4,126;334,126;334,202" data-composition-crossover="halo" data-composition-independent="true" d="M 271.4 92 L 271.4 114 Q 271.4 126 283.4 126 L 322 126 Q 334 126 334 138 L 334 202" class="a-security" data-animate="edge" style="--step:6" stroke-width="1.2" marker-end="url(#arrowhead-security)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:7">
-          <path data-graph-role="automatic-crossover-underlay" d="M 485 92 L 485 204" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="ledgerPosted" data-edge-to="exception" data-edge-label="amount differs" data-edge-key="7" data-edge-id="ledgerException" data-composition-points="485,92;485,204" data-composition-crossover="halo" data-composition-independent="true" d="M 485 92 L 485 204" class="a-security" data-animate="edge" style="--step:7" stroke-width="1.2" marker-end="url(#arrowhead-security)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 469.4 202 L 469.4 92" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="dependencyDown" data-edge-to="ledgerPosted" data-edge-label="restart drains" data-edge-key="7" data-edge-id="downLedger" data-composition-points="469.4,202;469.4,92" data-composition-crossover="halo" data-composition-independent="true" d="M 469.4 202 L 469.4 92" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.2" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:8">
-          <path data-graph-role="automatic-crossover-underlay" d="M 455.2 268 L 455.2 314 Q 455.2 326 443.2 326 L 350.7 326 Q 338.7 326 338.7 338 L 338.7 398" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="exception" data-edge-to="resolvedEvidence" data-edge-label="analyst records resolution" data-edge-key="8" data-edge-id="exceptionResolved" data-composition-points="455.2,268;455.2,326;338.7,326;338.7,398" data-composition-crossover="halo" data-composition-independent="true" d="M 455.2 268 L 455.2 314 Q 455.2 326 443.2 326 L 350.7 326 Q 338.7 326 338.7 338 L 338.7 398" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 575.4 92 L 575.4 118 Q 575.4 126 583.4 126 L 583.4 126 Q 591.4 126 591.4 134 L 591.4 202" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ledgerPosted" data-edge-to="exception" data-edge-label="difference" data-edge-key="8" data-edge-id="ledgerException" data-composition-points="575.4,92;575.4,126;591.4,126;591.4,202" data-composition-crossover="halo" data-composition-independent="true" d="M 575.4 92 L 575.4 118 Q 575.4 126 583.4 126 L 583.4 126 Q 591.4 126 591.4 134 L 591.4 202" class="a-security" data-animate="edge" style="--step:8" stroke-width="1.2" marker-end="url(#arrowhead-security)"/>
         </g>
 
 
         <!-- States -->
-        <g id="node-accepted" data-node-id="accepted" data-node-label="Accepted" tabindex="0" role="button" aria-label="Focus Accepted, payment + reservation committed, Lifecycle state" aria-pressed="false" data-node-kind="start" data-node-sublabel="payment + reservation committed" data-node-tag="payment state" data-node-context="Lifecycle state">
-          <title>Accepted · payment + reservation committed · Lifecycle state · payment state</title>
-          <rect x="56" y="28" width="212" height="64" rx="8" class="c-mask"/>
-          <rect x="56" y="28" width="212" height="64" rx="8" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
-          <g aria-hidden="true" data-lifecycle-initial-marker=""><circle cx="30" cy="60" r="4.5" style="fill: var(--arrow-emphasis)"/><path d="M 34.5 60 L 49 60" class="a-emphasis" stroke-width="1.4"/><path d="M 48 56.5 L 55 60 L 48 63.5 Z" style="fill: var(--arrow-emphasis)"/></g>
+        <g id="node-accepted" data-node-id="accepted" data-node-label="Accepted" tabindex="0" role="button" aria-label="Focus Accepted, payment + outbox durable, Lifecycle state" aria-pressed="false" data-node-kind="start" data-node-sublabel="payment + outbox durable" data-node-tag="payment state" data-node-context="Lifecycle state">
+          <title>Accepted · payment + outbox durable · Lifecycle state · payment state</title>
+          <rect x="119.40322580645147" y="28" width="174" height="64" rx="8" class="c-mask"/>
+          <rect x="119.40322580645147" y="28" width="174" height="64" rx="8" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g aria-hidden="true" data-lifecycle-initial-marker=""><circle cx="93.40322580645147" cy="60" r="4.5" style="fill: var(--arrow-emphasis)"/><path d="M 97.90322580645147 60 L 112.40322580645147 60" class="a-emphasis" stroke-width="1.4"/><path d="M 111.40322580645147 56.5 L 118.40322580645147 60 L 111.40322580645147 63.5 Z" style="fill: var(--arrow-emphasis)"/></g>
           
-          <text data-detail="fine" x="79" y="42" class="t-frontend" font-size="8" font-weight="700">01</text>
-          <text data-node-label="" data-detail-anchor="" x="162" y="51" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Accepted</text>
-          <text data-detail="context" x="162" y="68" class="t-muted" font-size="9" text-anchor="middle">payment + reservation committed</text>
-          <text data-detail="fine" x="162" y="83" class="t-frontend" font-size="8" text-anchor="middle">payment state</text>
+          <text data-detail="fine" x="142.40322580645147" y="42" class="t-frontend" font-size="8" font-weight="700">01</text>
+          <text data-node-label="" data-detail-anchor="" x="206.40322580645147" y="51" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Accepted</text>
+          <text data-detail="context" x="206.40322580645147" y="68" class="t-muted" font-size="9" text-anchor="middle">payment + outbox durable</text>
+          <text data-detail="fine" x="206.40322580645147" y="83" class="t-frontend" font-size="8" text-anchor="middle">payment state</text>
         </g>
 
-        <g id="node-ledgerPosted" data-node-id="ledgerPosted" data-node-label="Ledger posted" tabindex="0" role="button" aria-label="Focus Ledger posted, one balanced journal exists, Lifecycle state" aria-pressed="false" data-node-kind="active" data-node-sublabel="one balanced journal exists" data-node-tag="payment state" data-node-context="Lifecycle state">
-          <title>Ledger posted · one balanced journal exists · Lifecycle state · payment state</title>
-          <rect x="390" y="28" width="190" height="64" rx="8" class="c-mask"/>
-          <rect x="390" y="28" width="190" height="64" rx="8" class="c-frontend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+        <g id="node-ledgerPosted" data-node-id="ledgerPosted" data-node-label="Ledger posted" tabindex="0" role="button" aria-label="Focus Ledger posted, balanced journal durable, Lifecycle state" aria-pressed="false" data-node-kind="active" data-node-sublabel="balanced journal durable" data-node-tag="payment state" data-node-context="Lifecycle state">
+          <title>Ledger posted · balanced journal durable · Lifecycle state · payment state</title>
+          <rect x="421.4032258064515" y="28" width="176" height="64" rx="8" class="c-mask"/>
+          <rect x="421.4032258064515" y="28" width="176" height="64" rx="8" class="c-frontend" data-animate="node" style="--step:1" stroke-width="1.5"/>
           
-          <text data-detail="fine" x="413" y="42" class="t-frontend" font-size="8" font-weight="700">02</text>
-          <text data-node-label="" data-detail-anchor="" x="485" y="51" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Ledger posted</text>
-          <text data-detail="context" x="485" y="68" class="t-muted" font-size="9" text-anchor="middle">one balanced journal exists</text>
-          <text data-detail="fine" x="485" y="83" class="t-frontend" font-size="8" text-anchor="middle">payment state</text>
+          <text data-detail="fine" x="444.4032258064515" y="42" class="t-frontend" font-size="8" font-weight="700">02</text>
+          <text data-node-label="" data-detail-anchor="" x="508.60322580645146" y="51" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Ledger posted</text>
+          <text data-detail="context" x="509.4032258064515" y="68" class="t-muted" font-size="9" text-anchor="middle">balanced journal durable</text>
+          <text data-detail="fine" x="509.4032258064515" y="83" class="t-frontend" font-size="8" text-anchor="middle">payment state</text>
         </g>
 
-        <g id="node-settled" data-node-id="settled" data-node-label="Settled" tabindex="0" role="button" aria-label="Focus Settled, clearing amount matched, Lifecycle state" aria-pressed="false" data-node-kind="success" data-node-sublabel="clearing amount matched" data-node-tag="payment state" data-node-context="Lifecycle state">
-          <title>Settled · clearing amount matched · Lifecycle state · payment state</title>
-          <rect x="702" y="28" width="169" height="64" rx="8" class="c-mask"/>
-          <rect x="702" y="28" width="169" height="64" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <rect x="705" y="31" width="163" height="58" rx="5" class="c-backend" style="fill: none" stroke-width="1"/>
-          <g aria-hidden="true" data-semantic-sigil="success" class="semantic-sigil s-backend" transform="translate(708 34) scale(0.6875)">
+        <g id="node-settled" data-node-id="settled" data-node-label="Settled" tabindex="0" role="button" aria-label="Focus Settled, clearing match durable, Lifecycle state" aria-pressed="false" data-node-kind="success" data-node-sublabel="clearing match durable" data-node-tag="payment state" data-node-context="Lifecycle state">
+          <title>Settled · clearing match durable · Lifecycle state · payment state</title>
+          <rect x="713.4032258064515" y="28" width="163" height="64" rx="8" class="c-mask"/>
+          <rect x="713.4032258064515" y="28" width="163" height="64" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <rect x="716.4032258064515" y="31" width="157" height="58" rx="5" class="c-backend" style="fill: none" stroke-width="1"/>
+          <g aria-hidden="true" data-semantic-sigil="success" class="semantic-sigil s-backend" transform="translate(719.4032258064515 34) scale(0.6875)">
             <circle cx="8" cy="8" r="5.3"/>
             <path d="m5.2 8 1.8 1.8 3.8-4"/>
           </g>
-          <text data-detail="fine" x="725" y="42" class="t-backend" font-size="8" font-weight="700">03</text>
-          <text data-node-label="" data-detail-anchor="" x="786.5" y="51" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Settled</text>
-          <text data-detail="context" x="786.5" y="68" class="t-muted" font-size="9" text-anchor="middle">clearing amount matched</text>
-          <text data-detail="fine" x="786.5" y="83" class="t-backend" font-size="8" text-anchor="middle">payment state</text>
+          <text data-detail="fine" x="736.4032258064515" y="42" class="t-backend" font-size="8" font-weight="700">03</text>
+          <text data-node-label="" data-detail-anchor="" x="794.9032258064515" y="51" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Settled</text>
+          <text data-detail="context" x="794.9032258064515" y="68" class="t-muted" font-size="9" text-anchor="middle">clearing match durable</text>
+          <text data-detail="fine" x="794.9032258064515" y="83" class="t-backend" font-size="8" text-anchor="middle">payment state</text>
         </g>
 
-        <g id="node-retry" data-node-id="retry" data-node-label="Event retry" tabindex="0" role="button" aria-label="Focus Event retry, attempt failed; payment still accepted, Lifecycle state" aria-pressed="false" data-node-kind="waiting" data-node-sublabel="attempt failed; payment still accepted" data-node-tag="event status" data-node-context="Lifecycle state">
-          <title>Event retry · attempt failed; payment still accepted · Lifecycle state · event status</title>
-          <rect x="57.166666666666686" y="204" width="220" height="64" rx="8" class="c-mask"/>
-          <rect x="57.166666666666686" y="204" width="220" height="64" rx="8" class="c-cloud" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="waiting" class="semantic-sigil s-cloud" transform="translate(63.166666666666686 210) scale(0.6875)">
+        <g id="node-leased" data-node-id="leased" data-node-label="Delivery leased" tabindex="0" role="button" aria-label="Focus Delivery leased, attempt incremented with expiry, Lifecycle state" aria-pressed="false" data-node-kind="active" data-node-sublabel="attempt incremented with expiry" data-node-tag="bus delivery" data-node-context="Lifecycle state">
+          <title>Delivery leased · attempt incremented with expiry · Lifecycle state · bus delivery</title>
+          <rect x="56" y="202" width="212" height="64" rx="8" class="c-mask"/>
+          <rect x="56" y="202" width="212" height="64" rx="8" class="c-frontend" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          
+          <text data-node-label="" data-detail-anchor="" x="162" y="225" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Delivery leased</text>
+          <text data-detail="context" x="162" y="242" class="t-muted" font-size="9" text-anchor="middle">attempt incremented with expiry</text>
+          <text data-detail="fine" x="162" y="257" class="t-frontend" font-size="8" text-anchor="middle">bus delivery</text>
+        </g>
+
+        <g id="node-retry" data-node-id="retry" data-node-label="Available for retry" tabindex="0" role="button" aria-label="Focus Available for retry, nack or expired lease, Lifecycle state" aria-pressed="false" data-node-kind="waiting" data-node-sublabel="nack or expired lease" data-node-tag="bus delivery" data-node-context="Lifecycle state">
+          <title>Available for retry · nack or expired lease · Lifecycle state · bus delivery</title>
+          <rect x="61" y="358" width="202" height="64" rx="8" class="c-mask"/>
+          <rect x="61" y="358" width="202" height="64" rx="8" class="c-cloud" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="waiting" class="semantic-sigil s-cloud" transform="translate(67 364) scale(0.6875)">
             <path d="M4 2.5h8M4 13.5h8M5 3c0 2.8 2 3.2 3 5-1 1.8-3 2.2-3 5M11 3c0 2.8-2 3.2-3 5 1 1.8 3 2.2 3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="167.16666666666669" y="227" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Event retry</text>
-          <text data-detail="context" x="167.16666666666669" y="244" class="t-muted" font-size="9" text-anchor="middle">attempt failed; payment still accepted</text>
-          <text data-detail="fine" x="167.16666666666669" y="259" class="t-cloud" font-size="8" text-anchor="middle">event status</text>
+          <text data-node-label="" data-detail-anchor="" x="152.6" y="381" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Available for retry</text>
+          <text data-detail="context" x="162" y="398" class="t-muted" font-size="9" text-anchor="middle">nack or expired lease</text>
+          <text data-detail="fine" x="162" y="413" class="t-cloud" font-size="8" text-anchor="middle">bus delivery</text>
         </g>
 
-        <g id="node-deadLetter" data-node-id="deadLetter" data-node-label="Dead letter" tabindex="0" role="button" aria-label="Focus Dead letter, three attempts exhausted, Lifecycle state" aria-pressed="false" data-node-kind="failure" data-node-sublabel="three attempts exhausted" data-node-tag="event status" data-node-context="Lifecycle state">
-          <title>Dead letter · three attempts exhausted · Lifecycle state · event status</title>
-          <rect x="520.6666666666667" y="398" width="174" height="64" rx="8" class="c-mask"/>
-          <rect x="520.6666666666667" y="398" width="174" height="64" rx="8" class="c-security" data-animate="node" style="--step:5" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(526.6666666666667 404) scale(0.6875)">
+        <g id="node-deadLetter" data-node-id="deadLetter" data-node-label="Dead letter" tabindex="0" role="button" aria-label="Focus Dead letter, three failed attempts, Lifecycle state" aria-pressed="false" data-node-kind="failure" data-node-sublabel="three failed attempts" data-node-tag="bus delivery" data-node-context="Lifecycle state">
+          <title>Dead letter · three failed attempts · Lifecycle state · bus delivery</title>
+          <rect x="83" y="514" width="158" height="64" rx="8" class="c-mask"/>
+          <rect x="83" y="514" width="158" height="64" rx="8" class="c-security" data-animate="node" style="--step:6" stroke-width="1.5"/>
+          <rect x="86" y="517" width="152" height="58" rx="5" class="c-security" style="fill: none" stroke-width="1"/>
+          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(89 520) scale(0.6875)">
             <circle cx="8" cy="8" r="5.3"/>
             <path d="m5.7 5.7 4.6 4.6m0-4.6-4.6 4.6"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="607.6666666666667" y="421" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Dead letter</text>
-          <text data-detail="context" x="607.6666666666667" y="438" class="t-muted" font-size="9" text-anchor="middle">three attempts exhausted</text>
-          <text data-detail="fine" x="607.6666666666667" y="453" class="t-security" font-size="8" text-anchor="middle">event status</text>
+          <text data-node-label="" data-detail-anchor="" x="159.4" y="537" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Dead letter</text>
+          <text data-detail="context" x="162" y="554" class="t-muted" font-size="9" text-anchor="middle">three failed attempts</text>
+          <text data-detail="fine" x="162" y="569" class="t-security" font-size="8" text-anchor="middle">bus delivery</text>
+        </g>
+
+        <g id="node-dependencyDown" data-node-id="dependencyDown" data-node-label="Sibling down" tabindex="0" role="button" aria-label="Focus Sibling down, durable work waits for restart, Lifecycle state" aria-pressed="false" data-node-kind="waiting" data-node-sublabel="durable work waits for restart" data-node-tag="operational state" data-node-context="Lifecycle state">
+          <title>Sibling down · durable work waits for restart · Lifecycle state · operational state</title>
+          <rect x="312" y="202" width="206" height="64" rx="8" class="c-mask"/>
+          <rect x="312" y="202" width="206" height="64" rx="8" class="c-cloud" data-animate="node" style="--step:7" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="waiting" class="semantic-sigil s-cloud" transform="translate(318 208) scale(0.6875)">
+            <path d="M4 2.5h8M4 13.5h8M5 3c0 2.8 2 3.2 3 5-1 1.8-3 2.2-3 5M11 3c0 2.8-2 3.2-3 5 1 1.8 3 2.2 3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="415" y="225" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Sibling down</text>
+          <text data-detail="context" x="415" y="242" class="t-muted" font-size="9" text-anchor="middle">durable work waits for restart</text>
+          <text data-detail="fine" x="415" y="257" class="t-cloud" font-size="8" text-anchor="middle">operational state</text>
         </g>
 
         <g id="node-exception" data-node-id="exception" data-node-label="Clearing exception" tabindex="0" role="button" aria-label="Focus Clearing exception, difference recorded with reason, Lifecycle state" aria-pressed="false" data-node-kind="failure" data-node-sublabel="difference recorded with reason" data-node-tag="payment + reconciliation" data-node-context="Lifecycle state">
           <title>Clearing exception · difference recorded with reason · Lifecycle state · payment + reconciliation</title>
-          <rect x="349.1666666666667" y="204" width="212" height="64" rx="8" class="c-mask"/>
-          <rect x="349.1666666666667" y="204" width="212" height="64" rx="8" class="c-security" data-animate="node" style="--step:8" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(355.1666666666667 210) scale(0.6875)">
+          <rect x="562" y="202" width="212" height="64" rx="8" class="c-mask"/>
+          <rect x="562" y="202" width="212" height="64" rx="8" class="c-security" data-animate="node" style="--step:9" stroke-width="1.5"/>
+          <rect x="565" y="205" width="206" height="58" rx="5" class="c-security" style="fill: none" stroke-width="1"/>
+          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(568 208) scale(0.6875)">
             <circle cx="8" cy="8" r="5.3"/>
             <path d="m5.7 5.7 4.6 4.6m0-4.6-4.6 4.6"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="454.3666666666667" y="227" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Clearing exception</text>
-          <text data-detail="context" x="455.1666666666667" y="244" class="t-muted" font-size="9" text-anchor="middle">difference recorded with reason</text>
-          <text data-detail="fine" x="455.1666666666667" y="259" class="t-security" font-size="8" text-anchor="middle">payment + reconciliation</text>
+          <text data-node-label="" data-detail-anchor="" x="667.2" y="225" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Clearing exception</text>
+          <text data-detail="context" x="668" y="242" class="t-muted" font-size="9" text-anchor="middle">difference recorded with reason</text>
+          <text data-detail="fine" x="668" y="257" class="t-security" font-size="8" text-anchor="middle">payment + reconciliation</text>
         </g>
 
-        <g id="node-resolvedEvidence" data-node-id="resolvedEvidence" data-node-label="Resolution recorded" tabindex="0" role="button" aria-label="Focus Resolution recorded, item resolved; payment remains exception, Lifecycle state" aria-pressed="false" data-node-kind="neutral" data-node-sublabel="item resolved; payment remains exception" data-node-tag="reconciliation state" data-node-context="Lifecycle state">
-          <title>Resolution recorded · item resolved; payment remains exception · Lifecycle state · reconciliation state</title>
-          <rect x="228.66666666666674" y="398" width="220" height="64" rx="8" class="c-mask"/>
-          <rect x="228.66666666666674" y="398" width="220" height="64" rx="8" class="c-external" data-animate="node" style="--step:9" stroke-width="1.5"/>
-          <rect x="231.66666666666674" y="401" width="214" height="58" rx="5" class="c-external" style="fill: none" stroke-width="1"/>
-          <g aria-hidden="true" data-semantic-sigil="stop" class="semantic-sigil s-external" transform="translate(234.66666666666674 404) scale(0.6875)">
-            <circle cx="8" cy="8" r="5.3"/>
-            <rect x="6.1" y="6.1" width="3.8" height="3.8" rx=".5" class="sigil-fill"/>
+        <g id="node-legacySettled" data-node-id="legacySettled" data-node-label="Legacy settled" tabindex="0" role="button" aria-label="Focus Legacy settled, rev-1 teller row; journal on microfiche, Lifecycle state" aria-pressed="false" data-node-kind="external" data-node-sublabel="rev-1 teller row; journal on microfiche" data-node-tag="frozen history" data-node-context="Lifecycle state">
+          <title>Legacy settled · rev-1 teller row; journal on microfiche · Lifecycle state · frozen history</title>
+          <rect x="818" y="202" width="220" height="64" rx="8" class="c-mask"/>
+          <rect x="818" y="202" width="220" height="64" rx="8" class="c-external" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <rect x="821" y="205" width="214" height="58" rx="5" class="c-external" style="fill: none" stroke-width="1"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(824 208) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="338.26666666666677" y="421" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Resolution recorded</text>
-          <text data-detail="context" x="338.66666666666674" y="438" class="t-muted" font-size="8.8" text-anchor="middle">item resolved; payment remains exception</text>
-          <text data-detail="fine" x="338.66666666666674" y="453" class="t-muted" font-size="8" text-anchor="middle">reconciliation state</text>
+          <text data-node-label="" data-detail-anchor="" x="928" y="225" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Legacy settled</text>
+          <text data-detail="context" x="928" y="242" class="t-muted" font-size="9" text-anchor="middle">rev-1 teller row; journal on microfiche</text>
+          <text data-detail="fine" x="928" y="257" class="t-muted" font-size="8" text-anchor="middle">frozen history</text>
         </g>
 
-        <g id="node-replayed" data-node-id="replayed" data-node-label="Replay event" tabindex="0" role="button" aria-label="Focus Replay event, new transport ID, same business key, Lifecycle state" aria-pressed="false" data-node-kind="active" data-node-sublabel="new transport ID, same business key" data-node-tag="operator action" data-node-context="Lifecycle state">
-          <title>Replay event · new transport ID, same business key · Lifecycle state · operator action</title>
-          <rect x="633.1666666666667" y="204" width="220" height="64" rx="8" class="c-mask"/>
-          <rect x="633.1666666666667" y="204" width="220" height="64" rx="8" class="c-frontend" data-animate="node" style="--step:6" stroke-width="1.5"/>
-          
-          <text data-node-label="" data-detail-anchor="" x="743.1666666666667" y="227" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Replay event</text>
-          <text data-detail="context" x="743.1666666666667" y="244" class="t-muted" font-size="9" text-anchor="middle">new transport ID, same business key</text>
-          <text data-detail="fine" x="743.1666666666667" y="259" class="t-frontend" font-size="8" text-anchor="middle">operator action</text>
+        <g id="node-legacyException" data-node-id="legacyException" data-node-label="Legacy exception" tabindex="0" role="button" aria-label="Focus Legacy exception, no reconciliation record explains it, Lifecycle state" aria-pressed="false" data-node-kind="external" data-node-sublabel="no reconciliation record explains it" data-node-tag="frozen history" data-node-context="Lifecycle state">
+          <title>Legacy exception · no reconciliation record explains it · Lifecycle state · frozen history</title>
+          <rect x="1082" y="202" width="220" height="64" rx="8" class="c-mask"/>
+          <rect x="1082" y="202" width="220" height="64" rx="8" class="c-external" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <rect x="1085" y="205" width="214" height="58" rx="5" class="c-external" style="fill: none" stroke-width="1"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(1088 208) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1192" y="225" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Legacy exception</text>
+          <text data-detail="context" x="1192" y="242" class="t-muted" font-size="9" text-anchor="middle">no reconciliation record explains it</text>
+          <text data-detail="fine" x="1192" y="257" class="t-muted" font-size="8" text-anchor="middle">frozen history</text>
         </g>
 
         <!-- Transition labels -->
-        <g data-detail="context" data-edge-from="accepted" data-edge-to="ledgerPosted" data-edge-label="journal posted" data-edge-key="0" data-edge-id="acceptedLedger">
-          <rect x="281" y="38" width="96" height="16" rx="4" class="c-mask"/>
-          <text x="329" y="49.5" class="t-edge-emphasis" font-size="10" text-anchor="middle">journal posted</text>
+        <g data-detail="context" data-edge-from="accepted" data-edge-to="ledgerPosted" data-edge-label="project journal" data-edge-key="0" data-edge-id="acceptedLedger">
+          <rect x="306.4032258064515" y="38" width="102" height="16" rx="4" class="c-mask"/>
+          <text x="357.4032258064515" y="49.5" class="t-edge-emphasis" font-size="10" text-anchor="middle">project journal</text>
         </g>
-        <g data-detail="context" data-edge-from="ledgerPosted" data-edge-to="settled" data-edge-label="amount matches" data-edge-key="1" data-edge-id="ledgerSettled">
-          <rect x="593" y="38" width="96" height="16" rx="4" class="c-mask"/>
-          <text x="641" y="49.5" class="t-edge-emphasis" font-size="10" text-anchor="middle">amount matches</text>
+        <g data-detail="context" data-edge-from="ledgerPosted" data-edge-to="settled" data-edge-label="project match" data-edge-key="1" data-edge-id="ledgerSettled">
+          <rect x="610.4032258064515" y="38" width="90" height="16" rx="4" class="c-mask"/>
+          <text x="655.4032258064515" y="49.5" class="t-edge-emphasis" font-size="10" text-anchor="middle">project match</text>
         </g>
-        <g data-detail="context" data-edge-from="accepted" data-edge-to="retry" data-edge-label="delivery fails" data-edge-key="2" data-edge-id="acceptedRetry">
-          <rect x="60" y="140" width="96" height="16" rx="4" class="c-mask"/>
-          <text x="108" y="151.5" class="t-edge-dashed" font-size="10" text-anchor="middle">delivery fails</text>
+        <g data-detail="context" data-edge-from="accepted" data-edge-to="leased" data-edge-label="worker polls" data-edge-key="2" data-edge-id="acceptedLeased">
+          <rect x="72" y="139" width="84" height="16" rx="4" class="c-mask"/>
+          <text x="114" y="150.5" class="t-edge-dashed" font-size="10" text-anchor="middle">worker polls</text>
         </g>
-        <g data-detail="context" data-edge-from="retry" data-edge-to="ledgerPosted" data-edge-label="next attempt succeeds" data-edge-key="3" data-edge-id="retryLedger">
-          <rect x="186.2" y="154" width="266" height="28" rx="4" class="c-mask"/>
-          <text x="319.2" y="165.5" class="t-muted" font-size="10" text-anchor="middle">next attempt succeeds</text>
-          <text data-detail="fine" x="319.2" y="177.5" class="t-muted" font-size="9" text-anchor="middle">The controlled timeout succeeds on attempt two.</text>
+        <g data-detail="context" data-edge-from="leased" data-edge-to="ledgerPosted" data-edge-label="handler + ack" data-edge-key="3" data-edge-id="leasedLedger">
+          <rect x="347.4" y="110" width="90" height="16" rx="4" class="c-mask"/>
+          <text x="392.4" y="121.5" class="t-muted" font-size="10" text-anchor="middle">handler + ack</text>
         </g>
-        <g data-detail="context" data-edge-from="retry" data-edge-to="deadLetter" data-edge-label="third failure" data-edge-key="4" data-edge-id="retryDead">
-          <rect x="498.70000000000005" y="345" width="90" height="16" rx="4" class="c-mask"/>
-          <text x="543.7" y="356.5" class="t-edge-security" font-size="10" text-anchor="middle">third failure</text>
+        <g data-detail="context" data-edge-from="leased" data-edge-to="retry" data-edge-label="nack / expiry" data-edge-key="4" data-edge-id="leasedRetry">
+          <rect x="66" y="304" width="90" height="16" rx="4" class="c-mask"/>
+          <text x="111" y="315.5" class="t-edge-dashed" font-size="10" text-anchor="middle">nack / expiry</text>
         </g>
-        <g data-detail="context" data-edge-from="deadLetter" data-edge-to="replayed" data-edge-label="repair + confirmed replay" data-edge-key="5" data-edge-id="deadReplay">
-          <rect x="626.7" y="345" width="162" height="16" rx="4" class="c-mask"/>
-          <text x="707.7" y="356.5" class="t-edge-security" font-size="10" text-anchor="middle">repair + confirmed replay</text>
+        <g data-detail="context" data-edge-from="retry" data-edge-to="deadLetter" data-edge-label="third failure" data-edge-key="5" data-edge-id="retryDead">
+          <rect x="66" y="460" width="90" height="16" rx="4" class="c-mask"/>
+          <text x="111" y="471.5" class="t-edge-security" font-size="10" text-anchor="middle">third failure</text>
         </g>
-        <g data-detail="context" data-edge-from="replayed" data-edge-to="ledgerPosted" data-edge-label="idempotent consume" data-edge-key="6" data-edge-id="replayLedger">
-          <rect x="517" y="98" width="282" height="28" rx="4" class="c-mask"/>
-          <text x="658" y="109.5" class="t-muted" font-size="10" text-anchor="middle">idempotent consume</text>
-          <text data-detail="fine" x="658" y="121.5" class="t-muted" font-size="9" text-anchor="middle">A prior journal is returned instead of duplicated.</text>
+        <g data-detail="context" data-edge-from="accepted" data-edge-to="dependencyDown" data-edge-label="sibling down" data-edge-key="6" data-edge-id="acceptedDown">
+          <rect x="340" y="156" width="84" height="16" rx="4" class="c-mask"/>
+          <text x="382" y="167.5" class="t-edge-security" font-size="10" text-anchor="middle">sibling down</text>
         </g>
-        <g data-detail="context" data-edge-from="ledgerPosted" data-edge-to="exception" data-edge-label="amount differs" data-edge-key="7" data-edge-id="ledgerException">
-          <rect x="491" y="140" width="96" height="16" rx="4" class="c-mask"/>
-          <text x="539" y="151.5" class="t-edge-security" font-size="10" text-anchor="middle">amount differs</text>
+        <g data-detail="context" data-edge-from="dependencyDown" data-edge-to="ledgerPosted" data-edge-label="restart drains" data-edge-key="7" data-edge-id="downLedger">
+          <rect x="475.4" y="139" width="96" height="16" rx="4" class="c-mask"/>
+          <text x="523.4" y="150.5" class="t-muted" font-size="10" text-anchor="middle">restart drains</text>
         </g>
-        <g data-detail="context" data-edge-from="exception" data-edge-to="resolvedEvidence" data-edge-label="analyst records resolution" data-edge-key="8" data-edge-id="exceptionResolved">
-          <rect x="164.7" y="354" width="168" height="16" rx="4" class="c-mask"/>
-          <text x="248.7" y="365.5" class="t-muted" font-size="10" text-anchor="middle">analyst records resolution</text>
+        <g data-detail="context" data-edge-from="ledgerPosted" data-edge-to="exception" data-edge-label="difference" data-edge-key="8" data-edge-id="ledgerException">
+          <rect x="513.4" y="166" width="72" height="16" rx="4" class="c-mask"/>
+          <text x="549.4" y="177.5" class="t-edge-security" font-size="10" text-anchor="middle">difference</text>
         </g>
 
         <!-- Legend -->
         <g data-legend="" data-legend-bridge="">
-          <text x="40" y="488" class="t-primary" font-size="12" font-weight="650">Legend</text>
-          <g data-legend-semantic-kind="start" data-legend-kind="start" data-legend-label="initial state" data-legend-x="40" data-legend-baseline="508" data-legend-width="136">
-            <circle cx="44.5" cy="504.5" r="4.5" style="fill: var(--arrow-emphasis)"/><path d="M 49 504.5 L 58 504.5" class="a-emphasis" stroke-width="1.4"/><path d="M 57 501 L 64 504.5 L 57 508 Z" style="fill: var(--arrow-emphasis)"/>
-            <text x="74" y="508" class="t-muted" font-size="10" font-weight="500">initial state</text>
+          <text x="40" y="604" class="t-primary" font-size="12" font-weight="650">Legend</text>
+          <g data-legend-semantic-kind="start" data-legend-kind="start" data-legend-label="initial state" data-legend-x="40" data-legend-baseline="624" data-legend-width="136">
+            <circle cx="44.5" cy="620.5" r="4.5" style="fill: var(--arrow-emphasis)"/><path d="M 49 620.5 L 58 620.5" class="a-emphasis" stroke-width="1.4"/><path d="M 57 617 L 64 620.5 L 57 624 Z" style="fill: var(--arrow-emphasis)"/>
+            <text x="74" y="624" class="t-muted" font-size="10" font-weight="500">initial state</text>
           </g>
-          <g data-legend-semantic-kind="active" data-legend-kind="active" data-legend-label="active" data-legend-x="198" data-legend-baseline="508" data-legend-width="81">
-            <rect x="198" y="500" width="14" height="9" rx="2" class="c-frontend" stroke-width="1"/>
-            <text x="220" y="508" class="t-muted" font-size="10" font-weight="500">active</text>
+          <g data-legend-semantic-kind="active" data-legend-kind="active" data-legend-label="active" data-legend-x="198" data-legend-baseline="624" data-legend-width="81">
+            <rect x="198" y="616" width="14" height="9" rx="2" class="c-frontend" stroke-width="1"/>
+            <text x="220" y="624" class="t-muted" font-size="10" font-weight="500">active</text>
           </g>
-          <g data-legend-semantic-kind="waiting" data-legend-kind="waiting" data-legend-label="waiting" data-legend-x="301" data-legend-baseline="508" data-legend-width="87">
-            <rect x="301" y="500" width="14" height="9" rx="2" class="c-cloud" stroke-width="1"/>
-            <text x="323" y="508" class="t-muted" font-size="10" font-weight="500">waiting</text>
+          <g data-legend-semantic-kind="waiting" data-legend-kind="waiting" data-legend-label="waiting" data-legend-x="301" data-legend-baseline="624" data-legend-width="87">
+            <rect x="301" y="616" width="14" height="9" rx="2" class="c-cloud" stroke-width="1"/>
+            <text x="323" y="624" class="t-muted" font-size="10" font-weight="500">waiting</text>
           </g>
-          <g data-legend-semantic-kind="success" data-legend-kind="success" data-legend-label="success" data-legend-x="410" data-legend-baseline="508" data-legend-width="87">
-            <rect x="410" y="500" width="14" height="9" rx="2" class="c-backend" stroke-width="1"/>
-            <text x="432" y="508" class="t-muted" font-size="10" font-weight="500">success</text>
+          <g data-legend-semantic-kind="success" data-legend-kind="success" data-legend-label="success" data-legend-x="410" data-legend-baseline="624" data-legend-width="87">
+            <rect x="410" y="616" width="14" height="9" rx="2" class="c-backend" stroke-width="1"/>
+            <text x="432" y="624" class="t-muted" font-size="10" font-weight="500">success</text>
           </g>
-          <g data-legend-semantic-kind="failure" data-legend-kind="failure" data-legend-label="failure / exit" data-legend-x="519" data-legend-baseline="508" data-legend-width="130">
-            <rect x="519" y="500" width="14" height="9" rx="2" class="c-security" stroke-width="1"/>
-            <text x="541" y="508" class="t-muted" font-size="10" font-weight="500">failure / exit</text>
+          <g data-legend-semantic-kind="failure" data-legend-kind="failure" data-legend-label="failure / exit" data-legend-x="519" data-legend-baseline="624" data-legend-width="130">
+            <rect x="519" y="616" width="14" height="9" rx="2" class="c-security" stroke-width="1"/>
+            <text x="541" y="624" class="t-muted" font-size="10" font-weight="500">failure / exit</text>
           </g>
-          <g data-legend-semantic-kind="neutral" data-legend-kind="neutral" data-legend-label="neutral" data-legend-x="671" data-legend-baseline="508" data-legend-width="87">
-            <rect x="671" y="500" width="14" height="9" rx="2" class="c-external" stroke-width="1"/>
-            <text x="693" y="508" class="t-muted" font-size="10" font-weight="500">neutral</text>
+          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="external" data-legend-x="671" data-legend-baseline="624" data-legend-width="93">
+            <rect x="671" y="616" width="14" height="9" rx="2" class="c-external" stroke-width="1"/>
+            <text x="693" y="624" class="t-muted" font-size="10" font-weight="500">external</text>
           </g>
-          <g data-legend-semantic-kind="final" data-legend-x="780" data-legend-baseline="508" data-legend-width="93">
-            <rect x="780" y="500" width="14" height="9" rx="2" class="c-external" stroke-width="1"/><rect x="782.5" y="502.5" width="9" height="4" rx="1" class="c-external" style="fill: none" stroke-width="0.8"/>
-            <text x="804" y="508" class="t-muted" font-size="10" font-weight="500">final state</text>
+          <g data-legend-semantic-kind="final" data-legend-x="786" data-legend-baseline="624" data-legend-width="93">
+            <rect x="786" y="616" width="14" height="9" rx="2" class="c-external" stroke-width="1"/><rect x="788.5" y="618.5" width="9" height="4" rx="1" class="c-external" style="fill: none" stroke-width="0.8"/>
+            <text x="810" y="624" class="t-muted" font-size="10" font-weight="500">final state</text>
           </g>
         </g>
       </svg>
@@ -5623,23 +5649,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="card">
         <div class="card-header">
           <div class="card-dot cyan"></div>
-          <h3>State layers</h3>
+          <h3>Three state layers</h3>
         </div>
         <ul>
-          <li>Accepted, ledger-posted, settled and exception are payment projection states.</li>
-          <li>Retry and dead letter belong to event delivery.</li>
-          <li>Resolved belongs to the reconciliation item, not the payment state.</li>
+          <li>Accepted, ledger-posted, settled and exception are payment projections.</li>
+          <li>Leased, retry and dead letter belong to one delivery; every lease increments attempts.</li>
+          <li>After repair, confirmed replay re-enters idempotent consumption with a new event identity.</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-dot rose"></div>
-          <h3>Safety boundaries</h3>
+          <div class="card-dot amber"></div>
+          <h3>History and operator evidence</h3>
         </div>
         <ul>
-          <li>Automatic processing stops on a failed round so the retry is observable.</li>
-          <li>Replay creates a new transport event but consumers still enforce business idempotency.</li>
+          <li>A down sibling leaves durable work waiting; restart drains it without replay.</li>
+          <li>Teller-import rows start and end as frozen evidence and emit no events.</li>
+          <li>An analyst may resolve an item, but the projected payment remains exception.</li>
         </ul>
       </div>
     </div>

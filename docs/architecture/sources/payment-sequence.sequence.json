@@ -2,142 +2,98 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "Payment request to settled or exception evidence",
+    "title": "Payment request across four local processes",
     "locale": "en",
     "output": "docs/architecture/payment-sequence.html",
     "quality_profile": "showcase",
     "repository": {
       "url": "https://example.invalid/fde-payments-service-platform.git",
       "link_mode": "local-only",
-      "revision": "a9b87a2ae039003aa36f8cece13d4fd45bd0d464"
+      "revision": "ba00203521aa1a78446f12d136a661a9de9f36f5"
     },
     "views": [
       {
         "id": "acceptance",
-        "label": "Request acceptance",
-        "focus": ["operator", "web", "api", "paymentDb"],
-        "note": "The synchronous path ends with an accepted docket."
+        "label": "Local acceptance",
+        "focus": ["operator", "web", "gateway", "paymentStore"],
+        "note": "The gateway commits the payment and outbox before any sibling must be reachable."
       },
       {
-        "id": "eventChain",
+        "id": "custody",
         "label": "Async custody",
-        "focus": ["api", "paymentDb", "events", "ledgerDb", "reconDb"],
-        "note": "The background cycle relays and consumes service outboxes."
+        "focus": ["gateway", "paymentStore", "bus", "ledger", "reconciliation"],
+        "note": "Each worker relays its own outbox and leases only its subscribed deliveries."
       },
       {
-        "id": "proofRead",
-        "label": "Proof read",
-        "focus": ["web", "api", "paymentDb", "events", "ledgerDb", "reconDb"],
-        "note": "The UI polls one aggregate evidence response."
+        "id": "proof",
+        "label": "Aggregate proof",
+        "focus": ["web", "gateway", "bus", "ledger", "reconciliation"],
+        "note": "The gateway reads sibling evidence over HTTP and reports down dependencies explicitly."
       }
     ]
   },
   "participants": [
-    {
-      "id": "operator",
-      "type": "external",
-      "label": "Operator",
-      "sublabel": "local role",
-      "sources": [{"path": "apps/web/src/App.tsx", "line": 127, "end_line": 173}]
-    },
-    {
-      "id": "web",
-      "type": "frontend",
-      "label": "React workbench",
-      "sublabel": "payment docket",
-      "sources": [{"path": "apps/web/src/api.ts", "line": 19, "end_line": 83}]
-    },
-    {
-      "id": "api",
-      "type": "security",
-      "label": "FastAPI",
-      "sublabel": "role + request boundary",
-      "sources": [{"path": "src/payments_platform/api.py", "line": 210, "end_line": 260}]
-    },
-    {
-      "id": "paymentDb",
-      "type": "database",
-      "label": "Payment store",
-      "sublabel": "reservation + outbox",
-      "sources": [{"path": "src/payments_platform/payments/repository.py", "line": 94, "end_line": 177}]
-    },
-    {
-      "id": "events",
-      "type": "messagebus",
-      "label": "Event fixture",
-      "sublabel": "relay + pump",
-      "sources": [
-        {"path": "src/payments_platform/events/relay.py", "line": 16, "end_line": 44},
-        {"path": "src/payments_platform/events/pump.py", "line": 18, "end_line": 84}
-      ]
-    },
-    {
-      "id": "ledgerDb",
-      "type": "database",
-      "label": "Ledger store",
-      "sublabel": "balanced journal + outbox",
-      "sources": [{"path": "src/payments_platform/ledger/repository.py", "line": 38, "end_line": 102}]
-    },
-    {
-      "id": "reconDb",
-      "type": "database",
-      "label": "Recon store",
-      "sublabel": "comparison + outbox",
-      "sources": [{"path": "src/payments_platform/reconciliation/repository.py", "line": 39, "end_line": 114}]
-    }
+    {"id": "operator", "type": "external", "label": "Operator", "sublabel": "local demo role", "sources": [{"path": "apps/web/src/App.tsx", "line": 134, "end_line": 180}]},
+    {"id": "web", "type": "frontend", "label": "React workbench", "sublabel": "same-origin client", "sources": [{"path": "apps/web/src/api.ts", "line": 20, "end_line": 77}]},
+    {"id": "gateway", "type": "backend", "label": "Gateway :8461", "sublabel": "public v1 + projection", "sources": [{"path": "src/payments_platform/api.py", "line": 296, "end_line": 371}]},
+    {"id": "paymentStore", "type": "database", "label": "Payment store", "sublabel": "payment + outbox", "sources": [{"path": "src/payments_platform/payments/repository.py", "line": 230, "end_line": 307}]},
+    {"id": "bus", "type": "messagebus", "label": "Bus fixture :8465", "sublabel": "publish, lease, ack", "sources": [{"path": "src/payments_platform/bus/app.py", "line": 98, "end_line": 162}, {"path": "src/payments_platform/bus/store.py", "line": 104, "end_line": 270}]},
+    {"id": "ledger", "type": "backend", "label": "Ledger :8463", "sublabel": "journal store + worker", "sources": [{"path": "src/payments_platform/ledger/app.py", "line": 45, "end_line": 110}, {"path": "src/payments_platform/ledger/repository.py", "line": 38, "end_line": 102}]},
+    {"id": "reconciliation", "type": "backend", "label": "Reconciliation", "sublabel": "comparison store + worker", "sources": [{"path": "src/payments_platform/reconciliation/app.py", "line": 46, "end_line": 127}, {"path": "src/payments_platform/reconciliation/repository.py", "line": 39, "end_line": 114}]}
   ],
   "segments": [
-    {"from": 150, "to": 400, "label": "Synchronous acceptance"},
-    {"from": 410, "to": 610, "label": "Background event cycle"},
-    {"from": 620, "to": 960, "label": "Evidence projection"}
+    {"from": 150, "to": 410, "label": "Synchronous acceptance"},
+    {"from": 420, "to": 850, "label": "Versioned event custody"},
+    {"from": 860, "to": 1160, "label": "Operator proof read"}
   ],
   "messages": [
     {"id": "enterPayment", "from": "operator", "to": "web", "y": 165, "label": "enter synthetic payment"},
-    {"id": "postPayment", "from": "web", "to": "api", "y": 195, "label": "POST /api/payments + Idempotency-Key", "variant": "emphasis"},
-    {"id": "authorizeCreate", "from": "api", "to": "paymentDb", "y": 225, "label": "reserve + payment + outbox", "variant": "security", "note": "Checks account, hash and funds."},
-    {"id": "acceptedPayment", "from": "paymentDb", "to": "api", "y": 280, "label": "new or idempotent payment", "variant": "return", "note": "Changed payload under the same key returns conflict instead."},
-    {"id": "acceptedDocket", "from": "api", "to": "web", "y": 335, "label": "201 new / 200 replay", "variant": "return", "note": "The response can still show accepted while background custody advances."},
-    {"id": "showDocket", "from": "web", "to": "operator", "y": 390, "label": "open proof lane", "variant": "return"},
-    {"id": "runCycle", "from": "api", "to": "events", "y": 425, "label": "run background cycle", "variant": "dashed"},
-    {"id": "deliverPaymentCreated", "from": "events", "to": "ledgerDb", "y": 455, "label": "payment.created.v1", "variant": "dashed", "note": "Timeout may retry before journaling."},
-    {"id": "publishLedgerPosted", "from": "ledgerDb", "to": "events", "y": 510, "label": "ledger.posted.v1", "variant": "dashed"},
-    {"id": "deliverLedgerPosted", "from": "events", "to": "reconDb", "y": 540, "label": "compare clearing amount", "variant": "dashed"},
-    {"id": "publishOutcome", "from": "reconDb", "to": "events", "y": 570, "label": "matched or exception", "variant": "dashed"},
-    {"id": "projectOutcome", "from": "events", "to": "paymentDb", "y": 600, "label": "project payment state", "variant": "dashed"},
-    {"id": "pollDetail", "from": "web", "to": "api", "y": 640, "label": "GET /api/payments/{id}", "variant": "emphasis"},
-    {"id": "readPayment", "from": "api", "to": "paymentDb", "y": 670, "label": "read state", "variant": "default"},
-    {"id": "paymentState", "from": "paymentDb", "to": "api", "y": 700, "label": "payment", "variant": "return"},
-    {"id": "readEvents", "from": "api", "to": "events", "y": 730, "label": "read event attempts", "variant": "default"},
-    {"id": "eventEvidence", "from": "events", "to": "api", "y": 760, "label": "event evidence", "variant": "return"},
-    {"id": "readJournal", "from": "api", "to": "ledgerDb", "y": 790, "label": "read journal", "variant": "default"},
-    {"id": "journalEvidence", "from": "ledgerDb", "to": "api", "y": 820, "label": "balanced lines", "variant": "return"},
-    {"id": "readComparison", "from": "api", "to": "reconDb", "y": 850, "label": "read comparison", "variant": "default"},
-    {"id": "comparisonEvidence", "from": "reconDb", "to": "api", "y": 880, "label": "match / exception", "variant": "return"},
-    {"id": "proofResponse", "from": "api", "to": "web", "y": 910, "label": "one proof response", "variant": "return"},
-    {"id": "renderProof", "from": "web", "to": "operator", "y": 940, "label": "render causal evidence", "variant": "return"}
+    {"id": "postPayment", "from": "web", "to": "gateway", "y": 195, "label": "POST /api/payments + Idempotency-Key", "variant": "emphasis", "note": "The gateway enforces local origin, operator role and request shape."},
+    {"id": "commitPayment", "from": "gateway", "to": "paymentStore", "y": 270, "label": "reserve + payment + outbox", "variant": "security", "note": "One SQLite transaction; sibling availability is not part of this commit."},
+    {"id": "accepted", "from": "paymentStore", "to": "gateway", "y": 350, "label": "new or idempotent payment", "variant": "return"},
+    {"id": "docket", "from": "gateway", "to": "web", "y": 380, "label": "201 new / 200 replay", "variant": "return"},
+    {"id": "relayPayment", "from": "gateway", "to": "bus", "y": 435, "label": "POST /bus/v1/events", "variant": "dashed", "note": "The outbox is marked dispatched only after the fixture accepts the event."},
+    {"id": "leaseLedger", "from": "ledger", "to": "bus", "y": 500, "label": "poll ledger subscription", "variant": "dashed"},
+    {"id": "paymentDelivery", "from": "bus", "to": "ledger", "y": 530, "label": "leased payment.created.v1", "variant": "dashed", "note": "Ledger writes one balanced journal plus outbox; a crash before ack lets the lease redeliver."},
+    {"id": "ackPayment", "from": "ledger", "to": "bus", "y": 610, "label": "ack delivery", "variant": "return"},
+    {"id": "publishJournal", "from": "ledger", "to": "bus", "y": 655, "label": "publish ledger.posted.v1", "variant": "dashed"},
+    {"id": "leaseRecon", "from": "reconciliation", "to": "bus", "y": 685, "label": "poll reconciliation subscription", "variant": "dashed"},
+    {"id": "journalDelivery", "from": "bus", "to": "reconciliation", "y": 715, "label": "leased ledger.posted.v1", "variant": "dashed", "note": "Reconciliation compares the synthetic clearing amount and writes its outcome plus outbox."},
+    {"id": "publishOutcome", "from": "reconciliation", "to": "bus", "y": 795, "label": "publish matched or exception", "variant": "dashed"},
+    {"id": "projectOutcome", "from": "bus", "to": "gateway", "y": 825, "label": "lease outcome to payment-projection", "variant": "dashed"},
+    {"id": "persistProjection", "from": "gateway", "to": "paymentStore", "y": 855, "label": "update payment state", "variant": "default"},
+    {"id": "pollDetail", "from": "web", "to": "gateway", "y": 895, "label": "GET /api/payments/{id}", "variant": "emphasis"},
+    {"id": "readPayment", "from": "gateway", "to": "paymentStore", "y": 925, "label": "read payment state"},
+    {"id": "readEvents", "from": "gateway", "to": "bus", "y": 955, "label": "GET /bus/v1/events", "variant": "default"},
+    {"id": "readJournal", "from": "gateway", "to": "ledger", "y": 985, "label": "GET ledger-internal-v1", "variant": "default"},
+    {"id": "readComparison", "from": "gateway", "to": "reconciliation", "y": 1015, "label": "GET reconciliation-internal-v1", "variant": "default"},
+    {"id": "proofResponse", "from": "gateway", "to": "web", "y": 1050, "label": "payment + events + evidence + dependencies", "variant": "return", "note": "An unreachable sibling returns an explicit dependency state, not false empty evidence."},
+    {"id": "renderProof", "from": "web", "to": "operator", "y": 1130, "label": "render settled, retry or degraded proof", "variant": "return"}
   ],
   "activations": [
-    {"participant": "web", "from": 190, "to": 395, "type": "frontend"},
-    {"participant": "api", "from": 195, "to": 340, "type": "security"},
-    {"participant": "events", "from": 420, "to": 610, "type": "messagebus"},
-    {"participant": "api", "from": 635, "to": 915, "type": "backend"},
-    {"participant": "web", "from": 635, "to": 945, "type": "frontend"}
+    {"participant": "web", "from": 190, "to": 405, "type": "frontend"},
+    {"participant": "gateway", "from": 195, "to": 385, "type": "backend"},
+    {"participant": "bus", "from": 430, "to": 870, "type": "messagebus"},
+    {"participant": "ledger", "from": 495, "to": 665, "type": "backend"},
+    {"participant": "reconciliation", "from": 680, "to": 805, "type": "backend"},
+    {"participant": "gateway", "from": 820, "to": 1060, "type": "backend"},
+    {"participant": "web", "from": 890, "to": 1140, "type": "frontend"}
   ],
   "cards": [
     {
       "dot": "emerald",
-      "title": "Idempotency",
+      "title": "Business idempotency",
       "items": [
-        "The request hash protects one key from changed business payloads.",
-        "Ledger uniqueness protects the journal when a source event is replayed."
+        "The request hash prevents one key from changing payload.",
+        "Ledger and reconciliation uniqueness keep redelivery from duplicating outcomes."
       ]
     },
     {
       "dot": "amber",
-      "title": "Timing",
+      "title": "Failure consequence",
       "items": [
-        "The HTTP response accepts the docket before the background cycle finishes.",
-        "The workbench polls only until settled, exception, retry or dead letter."
+        "Acceptance can succeed while a sibling is down because the gateway owns its local commit.",
+        "A restart drains durable outbox and delivery work; replay is not normal recovery."
       ]
     }
   ]

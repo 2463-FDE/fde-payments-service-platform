@@ -13,22 +13,26 @@ Start with the [system overview](system-overview.html), then open only the view 
 ## Portable overview
 
 ```text
-React workbench
-  -> FastAPI composition root
-       -> payment service -> payments.sqlite3 + payment outbox
-       -> ledger service -> ledger.sqlite3 + ledger outbox
-       -> reconciliation service -> reconciliation.sqlite3 + reconciliation outbox
-       -> outbox relay -> events.sqlite3 -> event pump -> bounded handlers
+React workbench -> payment gateway :8461 -> payments.sqlite3 + outbox
+                         |
+                         v
+                 event fixture :8465 -> events.sqlite3 + leased deliveries
+                         |
+             +-----------+-----------+
+             v                       v
+      ledger :8463             reconciliation :8464
+      ledger.sqlite3           reconciliation.sqlite3
+      + outbox                  + outbox
 ```
 
-The process boundary is intentionally small. The service and data ownership boundaries are real in code. Kafka, cloud services, separate deployments and hosted observability are planned learner work, not implemented nodes.
+The four loopback processes and their versioned HTTP seams are implemented. Each process owns one SQLite file and its transaction boundary. The transport remains a SQLite-backed event fixture, not Kafka; cloud placement, hosted telemetry and hardened identity remain learner work.
 
 ## Provenance and regeneration
 
 The machine-readable [manifest](manifest.json) lists every HTML artifact, candidate and receipt. Archify candidate JSON and code line references live under `docs/architecture/sources`; finalize and browser-check receipts live under `docs/architecture/evidence`.
 
-The project has no origin remote. For evidence validation only, generation used a clean ignored clone pinned to commit `a9b87a2ae039003aa36f8cece13d4fd45bd0d464` and assigned the non-resolving local-only identity `https://example.invalid/fde-payments-service-platform.git`. No fetch, push or remote repository was created.
+The project has no origin remote. Evidence validation reused the existing ignored evidence clone, advanced from this local worktree to implementation commit `ba00203521aa1a78446f12d136a661a9de9f36f5`, with the non-resolving local-only identity `https://example.invalid/fde-payments-service-platform.git`. No external fetch, push or remote repository access occurred.
 
-All five automated finalize pipelines passed validation, delivery, strict artifact checking and browser checking. Their original separate browser contexts are unverified for pre-navigation ownership and deny enforcement because process-specific receipts were not retained, so they are not used for that local-only safety claim.
+All five finalize pipelines passed candidate validation, deterministic delivery, strict artifact checking and automated browser checking. Every browser launch used a task-owned Chrome wrapper, a unique pre-navigation `.invalid` denial and the deny-only proxy on `127.0.0.1:18469`; artifact-bound browser receipts and guarded-context receipts are indexed by the manifest under `evidence/*/depth-1/`.
 
-Each unchanged HTML artifact was subsequently browser-checked again in a fresh Archify Chrome process after a unique pre-navigation `.invalid` denial, with the effective launch routed through the task-owned deny-only proxy. The new browser-check and guarded-context receipts are in each artifact's `evidence/*/guarded-review-1/` directory and are indexed by the manifest. They were not separately perceptually reviewed. The lifecycle receipt carries one advisory resolved crossover; it is disclosed in the manifest. Learners do not need Archify to open the HTML or use the fallback docs.
+No perceptual visual-review claim is made. Automated advisories remain disclosed in the finalize receipts for the system-overview routes, one ERD detour and one lifecycle crossover. Learners do not need Archify to open the portable HTML or use the fallback docs.

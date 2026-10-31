@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "9348677b-9b89-4683-8ca7-4f8950fb53f6",
+  "receiptId": "2f7b277a-9ea9-4fcc-9a99-45ad23f9f4e4",
   "status": "current",
   "command": "deliver",
   "type": "lifecycle",
   "input": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/sources/payment-lifecycle.lifecycle.json",
   "output": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/payment-lifecycle.html",
   "specification": {
-    "sha256": "ff96005be8fd5ee48a12a9b192ced8575cd30309f14a984fdbe2344a045d0dae",
-    "bytes": 5936
+    "sha256": "5845839d045d37ad225f69c082758d7512ad5ff1aa7555d4868583618cb8dd3c",
+    "bytes": 5826
   },
   "artifact": {
-    "sha256": "3a0a21584a15c94cdde7df49b6c393d6461d31d6f6b1b3a313f76faf7ae33471",
-    "bytes": 845758
+    "sha256": "ff6d7e2df5dc3962b0be121f06f7e94b65fa5ac4a28c07eaf9aaafb41f08708e",
+    "bytes": 848426
   }
 }

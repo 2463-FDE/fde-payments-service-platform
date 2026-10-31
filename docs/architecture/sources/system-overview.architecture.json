@@ -2,33 +2,33 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "Morrowfield Payment Control: implemented local architecture",
+    "title": "Morrowfield Payment Control: implemented process topology",
     "locale": "en",
     "output": "docs/architecture/system-overview.html",
     "quality_profile": "showcase",
     "repository": {
       "url": "https://example.invalid/fde-payments-service-platform.git",
       "link_mode": "local-only",
-      "revision": "a9b87a2ae039003aa36f8cece13d4fd45bd0d464"
+      "revision": "ba00203521aa1a78446f12d136a661a9de9f36f5"
     },
     "views": [
       {
         "id": "mainJourney",
         "label": "Payment journey",
-        "focus": ["operator", "workbench", "api", "payment", "fixture", "ledger", "reconciliation"],
-        "note": "The implemented request and asynchronous custody path."
+        "focus": ["operator", "workbench", "gateway", "paymentStore", "bus", "ledger", "reconciliation"],
+        "note": "A request becomes durable payment state, then crosses three versioned HTTP process seams."
       },
       {
-        "id": "ownership",
+        "id": "ownedState",
         "label": "Owned state",
-        "focus": ["payment", "ledger", "reconciliation", "fixture"],
-        "note": "Each boundary owns a separate SQLite store and outbox."
+        "focus": ["gateway", "paymentStore", "bus", "busStore", "ledger", "ledgerStore", "reconciliation", "reconciliationStore"],
+        "note": "Each runtime owns one SQLite file; cross-store IDs are contract links, not shared transactions."
       },
       {
-        "id": "trust",
-        "label": "Local trust boundary",
-        "focus": ["workbench", "api"],
-        "note": "Same-origin UI plus server-enforced demo roles; not production identity."
+        "id": "failureSurface",
+        "label": "Partial failure",
+        "focus": ["workbench", "gateway", "bus", "ledger", "reconciliation"],
+        "note": "The gateway accepts locally, reports unreachable siblings and leaves durable work for restart."
       }
     ]
   },
@@ -37,141 +37,148 @@
       "id": "operator",
       "type": "external",
       "label": "Payment operator",
-      "sublabel": "local synthetic workflow",
-      "pos": [40, 80],
-      "size": [140, 64],
-      "sources": [{"path": "apps/web/src/App.tsx", "line": 127, "end_line": 173}]
+      "sublabel": "synthetic local workflow",
+      "pos": [40, 120],
+      "size": [138, 64],
+      "sources": [{"path": "apps/web/src/App.tsx", "line": 134, "end_line": 180}]
     },
     {
       "id": "workbench",
       "type": "frontend",
       "label": "React workbench",
-      "sublabel": "initiate, proof, exceptions, briefs",
-      "pos": [220, 80],
-      "size": [168, 68],
+      "sublabel": "dockets, proof, service board",
+      "pos": [220, 120],
+      "size": [166, 68],
       "sources": [
-        {"path": "apps/web/src/App.tsx", "line": 175, "end_line": 209},
-        {"path": "apps/web/src/api.ts", "line": 19, "end_line": 83}
+        {"path": "apps/web/src/App.tsx", "line": 182, "end_line": 224},
+        {"path": "apps/web/src/components/ServiceBoard.tsx", "line": 16, "end_line": 71}
       ]
     },
     {
-      "id": "api",
-      "type": "security",
-      "label": "FastAPI composition root",
-      "sublabel": "same-origin boundary + demo roles",
-      "pos": [430, 80],
-      "size": [184, 68],
-      "sources": [
-        {"path": "src/payments_platform/api.py", "line": 126, "end_line": 176},
-        {"path": "src/payments_platform/api.py", "line": 210, "end_line": 240}
-      ]
-    },
-    {
-      "id": "payment",
+      "id": "gateway",
       "type": "backend",
-      "label": "Payment initiation",
-      "sublabel": "accounts, reservation, idempotency, outbox",
-      "pos": [760, 80],
+      "label": "Payment gateway :8461",
+      "sublabel": "public v1 + payment projection",
+      "pos": [430, 120],
+      "size": [190, 72],
+      "tag": "independent process",
+      "sources": [
+        {"path": "src/payments_platform/api.py", "line": 127, "end_line": 160},
+        {"path": "src/payments_platform/runtime.py", "line": 39, "end_line": 105}
+      ]
+    },
+    {
+      "id": "paymentStore",
+      "type": "database",
+      "label": "payments.sqlite3",
+      "sublabel": "accounts, rev-1 history, outbox",
+      "pos": [430, 390],
       "size": [190, 72],
       "sources": [
-        {"path": "src/payments_platform/payments/service.py", "line": 18, "end_line": 50},
-        {"path": "src/payments_platform/payments/repository.py", "line": 94, "end_line": 177}
+        {"path": "src/payments_platform/payments/repository.py", "line": 128, "end_line": 228},
+        {"path": "src/payments_platform/payments/repository.py", "line": 230, "end_line": 307}
       ]
     },
     {
-      "id": "fixture",
+      "id": "bus",
       "type": "messagebus",
-      "label": "SQLite event fixture",
-      "sublabel": "relay, attempts, retry, dead letter, replay",
+      "label": "Event-bus fixture :8465",
+      "sublabel": "HTTP publish, leases, redelivery",
+      "pos": [760, 120],
+      "size": [194, 74],
       "tag": "not Kafka",
-      "pos": [760, 380],
-      "size": [190, 76],
       "sources": [
-        {"path": "src/payments_platform/events/relay.py", "line": 11, "end_line": 44},
-        {"path": "src/payments_platform/events/pump.py", "line": 13, "end_line": 84},
-        {"path": "src/payments_platform/events/store.py", "line": 46, "end_line": 159}
+        {"path": "src/payments_platform/bus/app.py", "line": 13, "end_line": 23},
+        {"path": "src/payments_platform/bus/app.py", "line": 56, "end_line": 125},
+        {"path": "src/payments_platform/bus/store.py", "line": 46, "end_line": 52}
       ]
+    },
+    {
+      "id": "busStore",
+      "type": "database",
+      "label": "events.sqlite3",
+      "sublabel": "events, subscriptions, deliveries",
+      "pos": [760, 390],
+      "size": [194, 72],
+      "sources": [{"path": "src/payments_platform/bus/store.py", "line": 59, "end_line": 102}]
     },
     {
       "id": "ledger",
       "type": "backend",
-      "label": "Double-entry ledger",
-      "sublabel": "one balanced journal per payment",
-      "pos": [1020, 380],
-      "size": [180, 68],
-      "sources": [{"path": "src/payments_platform/ledger/repository.py", "line": 38, "end_line": 102}]
+      "label": "Ledger service :8463",
+      "sublabel": "payment.created.v1 consumer",
+      "pos": [1040, 120],
+      "size": [174, 72],
+      "tag": "independent process",
+      "sources": [{"path": "src/payments_platform/ledger/app.py", "line": 45, "end_line": 110}]
+    },
+    {
+      "id": "ledgerStore",
+      "type": "database",
+      "label": "ledger.sqlite3",
+      "sublabel": "balanced journal + outbox",
+      "pos": [1040, 390],
+      "size": [174, 72],
+      "sources": [{"path": "src/payments_platform/ledger/repository.py", "line": 16, "end_line": 102}]
     },
     {
       "id": "reconciliation",
       "type": "backend",
-      "label": "Reconciliation",
-      "sublabel": "clearing comparison + analyst resolution",
-      "pos": [1020, 80],
-      "size": [180, 72],
-      "sources": [{"path": "src/payments_platform/reconciliation/repository.py", "line": 39, "end_line": 146}]
+      "label": "Reconciliation :8464",
+      "sublabel": "ledger.posted.v1 consumer",
+      "pos": [1280, 120],
+      "size": [184, 72],
+      "tag": "independent process",
+      "sources": [{"path": "src/payments_platform/reconciliation/app.py", "line": 46, "end_line": 127}]
+    },
+    {
+      "id": "reconciliationStore",
+      "type": "database",
+      "label": "reconciliation.sqlite3",
+      "sublabel": "comparison, exception, outbox",
+      "pos": [1280, 390],
+      "size": [184, 72],
+      "sources": [{"path": "src/payments_platform/reconciliation/repository.py", "line": 16, "end_line": 146}]
     }
   ],
   "boundaries": [
-    {
-      "kind": "security-group",
-      "label": "Task-owned localhost",
-      "wraps": ["workbench", "api"],
-      "pad": 22
-    },
-    {
-      "kind": "region",
-      "label": "Payment-owned SQLite",
-      "wraps": ["payment"],
-      "pad": 18
-    },
-    {
-      "kind": "region",
-      "label": "Event fixture SQLite",
-      "wraps": ["fixture"],
-      "pad": 18
-    },
-    {
-      "kind": "region",
-      "label": "Ledger-owned SQLite",
-      "wraps": ["ledger"],
-      "pad": 18
-    },
-    {
-      "kind": "region",
-      "label": "Reconciliation-owned SQLite",
-      "wraps": ["reconciliation"],
-      "pad": 18
-    }
+    {"kind": "security-group", "label": "Task-owned loopback only", "wraps": ["workbench", "gateway", "bus", "ledger", "reconciliation"], "pad": 18},
+    {"kind": "region", "label": "Gateway-owned state", "wraps": ["gateway", "paymentStore"], "pad": 18},
+    {"kind": "region", "label": "Bus-owned state", "wraps": ["bus", "busStore"], "pad": 18},
+    {"kind": "region", "label": "Ledger-owned state", "wraps": ["ledger", "ledgerStore"], "pad": 18},
+    {"kind": "region", "label": "Reconciliation-owned state", "wraps": ["reconciliation", "reconciliationStore"], "pad": 18}
   ],
   "connections": [
-    {"id": "operatorUsesWorkbench", "from": "operator", "to": "workbench", "label": "operate + inspect", "variant": "emphasis"},
-    {"id": "workbenchCallsApi", "from": "workbench", "to": "api", "label": "same-origin JSON + role", "variant": "security"},
-    {"id": "apiCreatesPayment", "from": "api", "to": "payment", "label": "POST + idempotency key", "variant": "emphasis"},
-    {"id": "paymentPublishes", "from": "payment", "to": "fixture", "label": "payment.created via outbox", "variant": "dashed"},
-    {"id": "fixtureDeliversLedger", "from": "fixture", "to": "ledger", "label": "deliver payment.created", "variant": "dashed"},
-    {"id": "ledgerProgresses", "from": "ledger", "to": "reconciliation", "label": "ledger.posted via fixture", "variant": "dashed"},
-    {"id": "reconciliationProjects", "from": "reconciliation", "to": "payment", "label": "matched / exception via fixture", "variant": "dashed"},
-    {"id": "apiReadsFixture", "from": "api", "to": "fixture", "label": "read attempts", "variant": "default"},
-    {"id": "apiReadsLedger", "from": "api", "to": "ledger", "label": "read journal", "variant": "default", "fromSide": "bottom", "toSide": "bottom", "via": [[522, 520], [1110, 520]], "labelSegment": 1},
-    {"id": "apiReadsReconciliation", "from": "api", "to": "reconciliation", "label": "read comparison", "variant": "default", "fromSide": "top", "toSide": "top", "via": [[522, 30], [1110, 30]], "labelSegment": 1}
+    {"id": "operatorUsesWorkbench", "from": "operator", "to": "workbench", "label": "operate + diagnose", "variant": "emphasis"},
+    {"id": "workbenchCallsGateway", "from": "workbench", "to": "gateway", "label": "same-origin public v1", "variant": "security"},
+    {"id": "gatewayWritesPayment", "from": "gateway", "to": "paymentStore", "label": "transaction + outbox"},
+    {"id": "gatewayPublishes", "from": "gateway", "to": "bus", "label": "bus-v1 publish / poll", "variant": "dashed"},
+    {"id": "busPersists", "from": "bus", "to": "busStore", "label": "events + leased deliveries"},
+    {"id": "busDeliversLedger", "from": "bus", "to": "ledger", "label": "payment.created.v1", "variant": "dashed"},
+    {"id": "ledgerWrites", "from": "ledger", "to": "ledgerStore", "label": "journal + outbox"},
+    {"id": "ledgerPublishes", "from": "ledger", "to": "bus", "label": "ledger.posted.v1", "variant": "dashed", "fromSide": "top", "toSide": "top"},
+    {"id": "busDeliversRecon", "from": "bus", "to": "reconciliation", "label": "ledger.posted.v1", "variant": "dashed", "fromSide": "top", "toSide": "top"},
+    {"id": "reconciliationWrites", "from": "reconciliation", "to": "reconciliationStore", "label": "comparison + outbox"},
+    {"id": "reconciliationPublishes", "from": "reconciliation", "to": "bus", "label": "matched / exception", "variant": "dashed", "fromSide": "bottom", "toSide": "bottom"},
+    {"id": "busProjectsPayment", "from": "bus", "to": "gateway", "label": "payment-projection consumer", "variant": "dashed", "fromSide": "bottom", "toSide": "bottom"}
   ],
   "cards": [
     {
       "dot": "cyan",
-      "title": "Implemented",
+      "title": "Implemented estate",
       "items": [
-        "One FastAPI process composes bounded payment, ledger and reconciliation services.",
-        "Every boundary owns a separate SQLite database and transactional outbox.",
-        "The workbench reads one causal payment proof across all stores."
+        "Four independently runnable loopback processes communicate over versioned HTTP contracts.",
+        "Every domain store has its own transaction and outbox; no cross-store commit exists.",
+        "The frozen public v1 shape and teller-import rows remain executable compatibility obligations."
       ]
     },
     {
       "dot": "amber",
-      "title": "Explicit limits",
+      "title": "Deliberate teaching debt",
       "items": [
-        "The event transport is a deterministic SQLite fixture, not Kafka.",
-        "The role header is local teaching scaffolding, not production authentication.",
-        "Cloud placement and hosted observability remain unsolved learner work."
+        "The event transport is a SQLite-backed fixture, not Kafka.",
+        "All internal callers share one static fixture token, not production service identity.",
+        "Cloud placement, hosted telemetry and hardened rollout remain unsolved learner work."
       ]
     }
   ]

@@ -1,0 +1,41 @@
+{
+  "artifact": {
+    "bytes": 902326,
+    "path": "/Users/jestercharles/.treehouse/fde-payments-service-platform-eaf35a/1/fde-payments-service-platform/docs/architecture/local-data-model.html",
+    "sha256": "56f72920ea2723912ff731d761d198d54c5cbc59442abf7e14de2ee0db0e86dd"
+  },
+  "browserCheckReceipt": "docs/architecture/evidence/local-data-model/depth-1/local-data-model.browser-check.json",
+  "browserCheckReceiptSha256": "fde6f01b27e21e858714afa47eb2e6f7b3524258527a696633e2bc30d8d25e94",
+  "browserOwnership": {
+    "browserContextOwned": true,
+    "chromeWrapper": ".tmp/final-depth-qa/archify-chrome-guard.sh",
+    "chromeWrapperSha256": "e622594c75f1bf00c1543586a3a72321cda3bfd9abcb157bd7ca554924d21802",
+    "launcher": "task-owned Archify finalize process"
+  },
+  "claims": {
+    "automatedBrowserCheck": "passed",
+    "externalNetworkAccess": "denied by task-owned proxy",
+    "perceptualVisualReview": "not-requested"
+  },
+  "evidenceKind": "guarded-browser-context",
+  "networkGuard": {
+    "browserArgs": [
+      "--proxy-server=http://127.0.0.1:18469",
+      "--proxy-bypass-list=127.0.0.1,localhost",
+      "--disable-background-networking"
+    ],
+    "externalEgressAllowed": false,
+    "loopbackAllowed": true,
+    "preNavigationDenyVerified": true,
+    "probe": {
+      "action": "denied-without-upstream-connection",
+      "at": "2026-10-31T16:37:23.368685+00:00",
+      "client": "127.0.0.1",
+      "method": "CONNECT",
+      "target": "archify-depth-erd-retry-pre-navigation.invalid:443"
+    },
+    "proxy": "http://127.0.0.1:18469"
+  },
+  "schemaVersion": 1,
+  "status": "pass"
+}
