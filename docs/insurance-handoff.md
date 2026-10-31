@@ -37,20 +37,22 @@ The example has `compatibilityStatus: example-only-not-tested` and no evidence f
 
 Do not transfer policy identifiers, claim records, people, addresses, documents, prompts containing customer content, vector data, graph data, screenshots, messages, learner submissions, or private evaluation reports.
 
-## Recorded contract milestone
+## Recorded depth export
 
-On 2026-10-30, the consumer checked the exact committed producer export without copying it into this repository:
+On 2026-10-31, the consumer checked the exact committed depth export in the clean producer worktree without copying it into this repository:
 
-- producer export commit: `c6073716343f22274917c8fce407c181db405717`;
-- producer HEAD observed at check time: `ce76b17c40a64a222c3f59d912baa9186adbca2a`;
+- producer export commit: `93d0d02183b35dade26b085995588999d73da1c6`;
+- producer HEAD observed at check time: `7dd652726bca4d171fe9a1a514309c8028365f3c`;
 - export path: `handoff/payments-insurance-evidence.json`;
-- export SHA-256: `13bcbb84bad51be2f2b5cbd21b99c8af37432b14498df81134595f2a06de1ded`;
+- export SHA-256: `4635e36e7ee576e592e99cb0f9899f6eb47b5c95cf6da01a943a35980c5c1b4a`;
 - consumer schema: `handoff/insurance-evidence.schema.json`, contract version `1.0`, SHA-256 `61271cc5bf6dfb60c02c581621136cda5ba546b6743694375e8aa7a1438015a8`;
-- strict local validator: passed;
-- named committed evidence digests: 6 of 6 matched.
+- strict contract shape and local validator: passed;
+- named committed evidence digests: 11 of 11 matched.
 
-This accepts the bytes as a conforming synthetic contract, not as tested team compatibility. The producer correctly declares `compatibilityStatus: example-only-not-tested`; the applicability, local ADR and consumer-rerun steps above remain open.
+This accepts the bytes as a conforming synthetic contract, not as cross-project runtime compatibility. The producer correctly keeps `compatibilityStatus: example-only-not-tested`.
 
-## Remaining applicability work
+## Consumer disposition
 
-The producer has supplied a real committed manifest and all six named evidence files; the technical contract and digest prerequisite is complete. Broader adoption remains `not tested` until this payments repository evaluates domain applicability, records the resulting local decision and reruns only the relevant payments checks. No learner or cohort pilot, runtime coupling, or invented manual-review gate is required.
+[ADR-0006](adr/ADR-0006-insurance-evidence-applicability.md) records the payment-domain review: human authority, versioned compatibility, idempotency conflict handling and transactional outbox/dedupe are accepted with payment-owned evidence; a runtime relationship export is deferred. The relevant payments checks passed in `make check`.
+
+No runtime coupling, learner or cohort pilot, producer browser-evidence inheritance, or broader compatibility claim follows from this review. Any future export must be revalidated by digest and applicability rather than treated as transitively accepted.
