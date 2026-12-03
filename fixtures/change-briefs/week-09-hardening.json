@@ -3,12 +3,16 @@
   "week": 9,
   "fictional": true,
   "title": "Replace demo authority with a production-shaped trust boundary",
-  "requester": {"name": "Samira Cole", "role": "security architect", "fictional": true},
+  "requester": {
+    "name": "Samira Cole",
+    "role": "security architect",
+    "fictional": true
+  },
   "sourceObjectives": [
     "Threat modeling, OWASP LLM threats, RBAC, least privilege, privacy and secrets hygiene",
     "Cross-cloud identity, automated scanning, audit and red-team exercises"
   ],
-  "request": "Threat-model the payment path and replace the local role header in a new hardened profile. Keep the demo profile obvious and isolated for first-days use.",
+  "request": "Threat-model the payment path and the document-intake pipeline, and replace the local role header in a new hardened profile. Keep the demo profile obvious and isolated for first-days use.",
   "constraints": [
     "Do not add a real identity provider to the default quickstart",
     "No credentials are committed",
@@ -31,10 +35,19 @@
     "Red-team idempotency, replay, output handling and role confusion"
   ],
   "acceptanceEvidence": [
-    "Threat model with trust boundaries",
+    "Threat model with trust boundaries, including uploaded documents and model output",
     "Hardened authentication and authorization profile",
+    "Each agent and tool holding only the permissions it needs",
+    "Red-team cases for prompt injection inside a document, one customer's documents leaking to another, and unsafe handling of model output",
     "Adversarial tests and scanning results",
     "Residual risk and governance mapping"
   ],
-  "ownerSeams": ["API security", "service identity", "shared threat model"]
+  "ownerSeams": [
+    "API security",
+    "service identity",
+    "shared threat model"
+  ],
+  "stretch": [
+    "Add a canary document whose embedded instruction would leak data if followed, and prove the pipeline ignores it."
+  ]
 }

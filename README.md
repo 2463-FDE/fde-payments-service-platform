@@ -21,7 +21,7 @@ The bus fixture is **not Kafka**. SQLite is **not PostgreSQL**. The local logs a
 
 ## First run
 
-Requirements: Python 3.11 or newer, Node.js, npm, and Make. No Docker, cloud account, model key, or authoring tool is required.
+Requirements: Python 3.11 or newer, Node.js, npm, and Make. No Docker, cloud account, or authoring tool is required. A personal FDE gateway key is needed only for the Week 6-10 agent work.
 
 ```bash
 make setup
@@ -111,5 +111,5 @@ The committed Understand Anything graph and onboarding guide are generated after
 - No Kafka broker, consumer group, schema registry, or broker failure has run.
 - No cloud resource or Terraform plan has been created by this starter.
 - No OpenTelemetry collector or hosted observability backend is configured.
-- No real identity provider, email provider, model provider, Neo4j instance, or production data source is used.
+- No real identity provider, email provider, Neo4j instance, or production data source is used. From Week 6, learner-built agents call Claude Haiku only through the FDE program gateway ([model access](docs/model-access.md)).
 - Compatibility with the separately built `fde-pc-insurance-modernization` repository is not yet tested. The prerequisite is a synthetic manifest that passes `handoff/insurance-evidence.schema.json` and the validation described in [the handoff guide](docs/insurance-handoff.md).

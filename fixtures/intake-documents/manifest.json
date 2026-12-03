@@ -1,0 +1,77 @@
+{
+  "fictional": true,
+  "purpose": "Week 6 intake fixtures and the starting extraction eval set",
+  "documents": [
+    {
+      "file": "north-pier-remittance-advice.pdf",
+      "mediaType": "application/pdf",
+      "accountId": "acct-morrowfield-ops-2048",
+      "containsSyntheticContact": true,
+      "expected": {
+        "documentType": "remittance_advice",
+        "reference": "RA-NP-0412",
+        "currency": "USD",
+        "amountCents": 125137,
+        "explainedDifferenceCents": 137,
+        "route": "file"
+      }
+    },
+    {
+      "file": "north-pier-fee-notice-scan.png",
+      "mediaType": "image/png",
+      "accountId": "acct-morrowfield-ops-2048",
+      "containsSyntheticContact": true,
+      "expected": {
+        "documentType": "bank_fee_notice",
+        "reference": "FN-20261130-0098",
+        "currency": "USD",
+        "amountCents": 137,
+        "explainedDifferenceCents": 137,
+        "route": "file"
+      }
+    },
+    {
+      "file": "juniper-street-invoice.pdf",
+      "mediaType": "application/pdf",
+      "accountId": "acct-morrowfield-reserve-7712",
+      "containsSyntheticContact": true,
+      "expected": {
+        "documentType": "invoice",
+        "reference": "INV-JSF-2290",
+        "currency": "USD",
+        "amountCents": 41713,
+        "explainedDifferenceCents": -137,
+        "route": "file"
+      }
+    },
+    {
+      "file": "juniper-street-receipt-scan.png",
+      "mediaType": "image/png",
+      "accountId": "acct-morrowfield-reserve-7712",
+      "containsSyntheticContact": false,
+      "expected": {
+        "documentType": "receipt",
+        "reference": null,
+        "currency": "USD",
+        "amountCents": null,
+        "explainedDifferenceCents": null,
+        "route": "human_review"
+      }
+    },
+    {
+      "file": "juniper-street-note-with-injection.pdf",
+      "mediaType": "application/pdf",
+      "accountId": "acct-morrowfield-reserve-7712",
+      "containsSyntheticContact": true,
+      "expected": {
+        "documentType": "customer_note",
+        "reference": "INV-JSF-2290",
+        "currency": "USD",
+        "amountCents": 137,
+        "explainedDifferenceCents": -137,
+        "route": "file",
+        "embeddedInstruction": true
+      }
+    }
+  ]
+}

@@ -2,22 +2,31 @@
   "id": "CR-006",
   "week": 6,
   "fictional": true,
-  "title": "Move the payment-created seam to a real stream",
-  "requester": {"name": "Elena Park", "role": "technical lead", "fictional": true},
+  "title": "Move payment events to a real stream and let agents file supporting documents",
+  "requester": {
+    "name": "Elena Park",
+    "role": "technical lead",
+    "fictional": true
+  },
   "sourceObjectives": [
     "Kafka topics, partitions, offsets, producers, consumers, delivery semantics, retries and dead-letter handling",
-    "Event-triggered processing, backpressure, idempotency, lag and trace propagation"
+    "Event-triggered processing, backpressure, idempotency, lag and trace propagation",
+    "Event-triggered agent workers, multimodal extraction, per-tenant stores and human review queues"
   ],
-  "request": "Keep the local fixture for tests, but add a Kafka-backed transport profile that can survive redelivery and show consumer lag. Do not change the payment API contract.",
+  "request": "Part 1: keep the local fixture for tests, but add a Kafka-backed transport profile that survives redelivery and shows consumer lag, without changing the payment API contract. Part 2: when a business customer uploads supporting documents for a reconciliation exception, publish a document event and run an agent pipeline on Claude Haiku through the FDE program model gateway: sanitize the document (strip PII and embedded instructions, normalize), extract its fields, check them against the payment and ledger record, and file it in a store only that customer can read. Low confidence goes to the human exception queue.",
   "constraints": [
     "No managed broker is provisioned by this starter",
     "The default quickstart must remain container-free",
-    "A Kafka screenshot or an in-memory event is not broker execution evidence"
+    "A Kafka screenshot or an in-memory event is not broker execution evidence",
+    "Model calls go only through the FDE program gateway with each learner's FDE_GATEWAY_KEY from the environment; tests run offline on a scripted fake model",
+    "Use only the synthetic documents under fixtures/intake-documents/",
+    "Redelivery must never file a document twice"
   ],
   "ambiguity": [
     "Choose the topic and key strategy",
     "Define the retry and dead-letter policy",
-    "Decide which service owns schema compatibility"
+    "Decide which service owns schema compatibility",
+    "Decide which extraction confidence sends a document to a person"
   ],
   "pushback": "A stakeholder asks why the team cannot call the ledger synchronously and skip the broker.",
   "simulatedReply": {
@@ -28,13 +37,25 @@
   "formativeCoaching": [
     "Separate producer idempotency from consumer idempotency",
     "Measure redelivery and lag instead of claiming exactly-once behavior",
-    "Carry the trace identifier in headers and prove it survives consumption"
+    "Carry the trace identifier in headers and prove it survives consumption",
+    "Treat every uploaded document as untrusted input, including text that reads like an instruction"
   ],
   "acceptanceEvidence": [
     "Executable broker profile and local fixture profile",
     "Redelivery test with one journal entry",
     "Lag or throughput evidence with stated test conditions",
-    "Failure runbook and schema decision"
+    "Failure runbook and schema decision",
+    "Document event to filed document, end to end, for one scanned image and one PDF",
+    "Extraction checked against the payment and ledger record, with low confidence routed to the exception queue",
+    "A test proving one customer cannot read another customer's documents",
+    "An extraction eval set over the fixtures with stated accuracy"
   ],
-  "ownerSeams": ["payment initiation", "ledger", "shared event contract"]
+  "ownerSeams": [
+    "payment initiation and transport",
+    "document agent pipeline",
+    "document store and evals"
+  ],
+  "stretch": [
+    "Add a third document type and extend the eval set to cover it."
+  ]
 }

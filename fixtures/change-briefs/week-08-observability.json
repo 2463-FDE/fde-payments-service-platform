@@ -3,16 +3,21 @@
   "week": 8,
   "fictional": true,
   "title": "Trace a payment that stalls between ledger and clearing",
-  "requester": {"name": "Noah Bains", "role": "site reliability lead", "fictional": true},
+  "requester": {
+    "name": "Noah Bains",
+    "role": "site reliability lead",
+    "fictional": true
+  },
   "sourceObjectives": [
     "OpenTelemetry traces, metrics and logs with HTTP and Kafka context propagation",
     "SLOs, alerts, circuit breakers, graceful degradation and failure drills"
   ],
-  "request": "Instrument the implemented path with OpenTelemetry and diagnose a replay that never reaches reconciliation. Propose one service-level objective and one alert that does not page on harmless delay.",
+  "request": "Instrument the implemented path with OpenTelemetry and diagnose a replay that never reaches reconciliation. Then trace one document from its event through each agent step, the model call and the store. Propose a payment SLO, an intake SLO (time to a filed document) and alerts that do not page on harmless delay.",
   "constraints": [
     "The starter has structured local logs and trace identifiers, not an OpenTelemetry backend",
     "No hosted telemetry account is required",
-    "Cost per span and data retention assumptions must be stated"
+    "Cost per span and data retention assumptions must be stated",
+    "Span attributes carry no document text, customer names or keys"
   ],
   "ambiguity": [
     "Choose span boundaries and low-cardinality metrics",
@@ -32,9 +37,18 @@
   ],
   "acceptanceEvidence": [
     "OTel-instrumented HTTP and event path",
-    "Trace showing the diagnosed failure",
-    "SLO and alert rationale",
-    "Failure drill and updated runbook"
+    "Trace showing the diagnosed payment failure",
+    "One trace from document event through each agent step, the model call and the store",
+    "Extraction quality and cost-per-document signals",
+    "SLO and alert rationale for payments and intake",
+    "Failure drill where the model times out or hits its limit and the pipeline defers work rather than dropping it, with an updated runbook"
   ],
-  "ownerSeams": ["payment observability", "ledger instrumentation", "reconciliation SRE"]
+  "ownerSeams": [
+    "payment observability",
+    "ledger instrumentation",
+    "reconciliation SRE"
+  ],
+  "stretch": [
+    "Alert when extraction quality drops, not only when the backlog grows."
+  ]
 }

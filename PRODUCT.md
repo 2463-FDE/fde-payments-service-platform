@@ -40,7 +40,7 @@ Learners work from a bank-operations style control desk with a payment form, eve
 - Inject a deterministic one-time ledger timeout or clearing amount mismatch.
 - Authorize every server action through explicit local demo roles. Demo headers are teaching scaffolding, not production authentication.
 - Keep AWS, GCP, Both, Kafka, Neo4j, Terraform, Ansible, and hosted observability as later optional learning paths. Local fixtures are not evidence those systems ran.
-- Never send email, invoke a model, provision infrastructure, contact production, or require containers for first-days execution.
+- Never send email, provision infrastructure, contact production, or require containers for first-days execution. Model calls start in Week 6 and go only through the FDE program gateway with the learner's own key ([model access](docs/model-access.md)); the first-days path needs no key.
 - Inferred from the autonomous implementation brief: the framework and local stack above are delegated choices; no human selection round was available in this worker session.
 
 ## Brand Commitments

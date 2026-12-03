@@ -117,6 +117,7 @@ export interface ChangeBrief {
   formativeCoaching: string[];
   acceptanceEvidence: string[];
   ownerSeams: string[];
+  stretch?: string[];
   sourceFile: string;
 }
 

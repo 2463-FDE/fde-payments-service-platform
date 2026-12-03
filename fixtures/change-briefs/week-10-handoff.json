@@ -3,12 +3,16 @@
   "week": 10,
   "fictional": true,
   "title": "Prepare a reversible clearing cutover",
-  "requester": {"name": "Theo Nguyen", "role": "engagement lead", "fictional": true},
+  "requester": {
+    "name": "Theo Nguyen",
+    "role": "engagement lead",
+    "fictional": true
+  },
   "sourceObjectives": [
     "Rollout planning, ambiguity resolution, regression, performance and observability verification",
     "Security sign-off, rollback readiness, ADR consolidation and final handoff"
   ],
-  "request": "Plan a phased cutover from the local clearing fixture to a production adapter. Show rollback triggers, ownership, validation evidence and the final handoff package.",
+  "request": "Plan a phased cutover from the local clearing fixture to a production adapter, and run the intake pipeline in shadow mode beside the manual exception queue. Show rollback triggers, ownership, validation evidence and the final handoff package.",
   "constraints": [
     "No production deployment occurs in this repository",
     "The release plan must preserve in-flight payment evidence",
@@ -32,9 +36,18 @@
   ],
   "acceptanceEvidence": [
     "Phased rollout and rollback plan",
+    "Shadow-run comparison of the intake pipeline against the manual exception queue",
+    "A kill switch that returns all documents to the manual queue",
     "System-wide smoke and failure-drill results",
     "Consolidated ADR and runbook index",
-    "Named 2-3 person ownership and final handoff checklist"
+    "Named 2-3 person ownership, including the eval set, model costs and limits, and a final handoff checklist"
   ],
-  "ownerSeams": ["rollout lead", "service owners", "shared evidence curator"]
+  "ownerSeams": [
+    "rollout lead",
+    "service owners",
+    "shared evidence curator"
+  ],
+  "stretch": [
+    "Propose the threshold at which the pipeline may file documents without shadow review, with evidence."
+  ]
 }

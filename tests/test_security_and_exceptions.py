@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 
@@ -92,3 +95,19 @@ def test_change_briefs_are_explicitly_fictional_and_formative(
     assert all(brief["fictional"] is True for brief in briefs)
     assert all(brief["formativeCoaching"] for brief in briefs)
     assert all("grade" not in str(brief).lower() for brief in briefs)
+    assert all(brief.get("stretch") for brief in briefs)
+    assert "document" in briefs[0]["request"]
+
+
+def test_intake_documents_are_synthetic_and_scoped_to_seed_accounts() -> None:
+    root = Path(__file__).resolve().parents[1] / "fixtures" / "intake-documents"
+    manifest = json.loads((root / "manifest.json").read_text())
+    assert manifest["fictional"] is True
+    accounts = {"acct-morrowfield-ops-2048", "acct-morrowfield-reserve-7712"}
+    routes = set()
+    for doc in manifest["documents"]:
+        assert (root / doc["file"]).stat().st_size > 0
+        assert doc["accountId"] in accounts
+        routes.add(doc["expected"]["route"])
+    assert {"file", "human_review"} <= routes
+    assert any(doc["expected"].get("embeddedInstruction") for doc in manifest["documents"])
