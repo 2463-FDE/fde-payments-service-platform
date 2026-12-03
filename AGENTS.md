@@ -11,6 +11,17 @@ This file is the project's committed home for project-intrinsic agent knowledge:
 - Architecture HTML is portable output; candidate JSON, source ranges and receipts live under `docs/architecture/` for regeneration.
 - The Understand Anything graph is source-bound to its recorded commit. After source changes, regenerate it with `UNDERSTAND_NO_WORKTREE_REDIRECT=1` and update the graph-derived onboarding guide.
 
+## Review guidelines
+
+For Codex (and any reviewer) on learner pull requests. Learners fork this repo for the FDE program; the PR to their fork's `main` is their team's end-of-week delivery and is treated as a production push.
+
+- **Context:** Morrowfield Payment Control is a synthetic regional bank's payment platform (payment gateway, ledger, reconciliation, event-bus fixture). Teams of two or three work in Weeks 6-10. The client's asks are `docs/change-requests/CR-006` to `CR-010`, with source briefs in `fixtures/change-briefs/`.
+- **Review against the ask:** find the change request this PR targets (the PR or its review request names it; otherwise infer from the week). Judge whether the PR delivers that request and nothing it does not ask for.
+- **Major (must fix before merging to `main`):** the PR misses or breaks the targeted request; it changes the frozen public v1 API or drops the 1996 teller-import history; it breaks idempotency, exactly-once journal posting or balanced lines; a service reaches into another's store instead of its versioned HTTP contract; docs or code claim Kafka, PostgreSQL, OpenTelemetry or cloud resources without real execution evidence; real data or credentials are added; `make check` fails or `make run` no longer starts.
+- **Minor:** missing failure-drill or redelivery evidence, unclear naming, runbooks or the service catalog not updated, weak test coverage for new paths.
+- **Scope creep:** flag work beyond the targeted request (later weeks' topics, new services, new frameworks, speculative features) as a finding to remove or defer. Do not suggest new features, rewrites or extra infrastructure. Prefer the smallest change that meets the ask.
+- **Output:** list major findings first, then minor, then scope creep; each with file and line and the concrete change to make. End with one line: `Delivery: ready` or `Delivery: fix first`.
+
 ## Maintaining this file
 
 Keep this file for knowledge useful to almost every future agent session in this project.
