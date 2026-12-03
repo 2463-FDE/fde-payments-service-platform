@@ -18,3 +18,7 @@ Instrument the HTTP and event path with OpenTelemetry, trace a payment that stal
 ## Minimum evidence
 
 A trace spanning the services, metrics and structured logs that support the diagnosis, an alert proven by a controlled failure, recovery evidence and an updated runbook. Local trace IDs alone are not OpenTelemetry evidence.
+
+## Intake pipeline
+
+Also trace one document from its event through each agent step, the model call and the store; add an intake SLO (time to a filed document), an extraction-quality signal and cost per document; and drill a model timeout or limit where the pipeline defers work rather than dropping it. Span attributes carry no document text, customer names or keys.

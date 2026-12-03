@@ -18,3 +18,7 @@ Plan a phased move from the local clearing fixture to a production adapter. Pres
 ## Minimum evidence
 
 A phased rollout and rollback plan, system-wide smoke and failure-drill results, consolidated ADR and runbook index, final ownership model and a handoff package another team can reproduce without private tools.
+
+## Intake pipeline rollout
+
+Run the intake pipeline in shadow mode beside the manual exception queue and compare results. Rollback is a kill switch that returns every document to the manual queue. The handoff names who owns the eval set, model costs and limits.

@@ -19,3 +19,7 @@ Threat-model the payment path and add a hardened profile that replaces user-sele
 ## Minimum evidence
 
 A threat model, hardened authentication and authorization tests, adversarial cases for replay, idempotency, role confusion and output handling, scanning results, governance mapping and residual risk. A signed token alone is not a complete hardening result.
+
+## Intake pipeline threats
+
+Extend the threat model to uploaded documents and model output: prompt injection inside a document (see the note fixture in [`fixtures/intake-documents/`](../../fixtures/intake-documents/manifest.json)), one customer's documents leaking to another, agents or tools holding more permission than they need, and unsafe handling of model output. Each gets a red-team case.

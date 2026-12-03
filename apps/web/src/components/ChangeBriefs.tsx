@@ -51,6 +51,12 @@ export function ChangeBriefs({ briefs }: Props) {
                   <small>{brief.simulatedReply.from}; available after {brief.simulatedReply.availableAfterSeconds} seconds in a facilitated exercise. No message was sent.</small>
                 </div>
               </div>
+              {brief.stretch?.length ? (
+                <details className="coaching-disclosure">
+                  <summary>Stretch (optional)</summary>
+                  <ul>{brief.stretch.map((item) => <li key={item}>{item}</li>)}</ul>
+                </details>
+              ) : null}
               <details className="coaching-disclosure">
                 <summary>Show formative coaching</summary>
                 <ul>{brief.formativeCoaching.map((item) => <li key={item}>{item}</li>)}</ul>

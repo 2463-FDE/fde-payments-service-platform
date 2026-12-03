@@ -3,16 +3,21 @@
   "week": 7,
   "fictional": true,
   "title": "Make cloud placement reviewable before anything is created",
-  "requester": {"name": "Rina Solberg", "role": "platform lead", "fictional": true},
+  "requester": {
+    "name": "Rina Solberg",
+    "role": "platform lead",
+    "fictional": true
+  },
   "sourceObjectives": [
     "Terraform plan discipline, modules, state, AWS and GCP providers",
     "Ansible inventory, playbooks, idempotency and CI plan review"
   ],
-  "request": "Design AWS, GCP and Both profiles for the same service boundaries. Produce plan-only evidence and a configuration path. Do not apply infrastructure.",
+  "request": "Pick one primary cloud and make it reviewable in full: the payment services plus the Week 6 intake pipeline (broker, agent workers, model access, per-customer document store, secrets). Produce plan-only evidence and a configuration path. Do not apply infrastructure. The other cloud gets a placement memo.",
   "constraints": [
     "No cloud credentials or spend",
     "No remote state is created",
-    "Local execution remains the supported first-days path"
+    "Local execution remains the supported first-days path",
+    "The gateway key is referenced as a secret, never written into configuration or state"
   ],
   "ambiguity": [
     "Choose the smallest provider resources that preserve the teaching objective",
@@ -31,10 +36,18 @@
     "Make teardown and drift responsibilities explicit"
   ],
   "acceptanceEvidence": [
-    "Validated Terraform configuration for AWS, GCP and Both",
-    "Saved plan summaries with no apply",
+    "Validated Terraform configuration and saved plan for the primary cloud, including the intake pipeline, with no apply",
     "Ansible check-mode evidence",
-    "Placement memo covering egress, state and ownership"
+    "CI that runs the extraction eval set and blocks a merge on regression",
+    "AI review of the plan diff, approved by a person",
+    "Placement memo for the other cloud covering egress, state and ownership"
   ],
-  "ownerSeams": ["platform profile", "service configuration", "shared CI policy"]
+  "ownerSeams": [
+    "platform profile",
+    "service configuration",
+    "shared CI policy"
+  ],
+  "stretch": [
+    "Add the Both profile as a validated plan."
+  ]
 }

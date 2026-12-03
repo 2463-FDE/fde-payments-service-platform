@@ -7,6 +7,7 @@ This file is the project's committed home for project-intrinsic agent knowledge:
 - Service ownership is payment, ledger, reconciliation, and event fixture. Each domain store has its own SQLite file and transactional outbox; see `docs/service-catalog.md` and `docs/failure-model.md`.
 - Payment creation requires `Idempotency-Key`. Replay additionally requires operator role and `X-Confirm-Replay: replay-local-event`.
 - `scripts/reset_demo.py` removes only the configured local data directory. Do not edit `.local` databases as a recovery technique.
+- Week 6-10 agent work calls models only through the FDE program gateway with `FDE_GATEWAY_KEY` from the environment (`docs/model-access.md`); tests stay offline. Intake documents under `fixtures/intake-documents/` are synthetic; regenerate them with `scripts/generate_intake_documents.py`, never add real ones.
 - Keep the Week 6-10 briefs under `fixtures/change-briefs/` unsolved. Their target implementations require new execution evidence.
 - Architecture HTML is portable output; candidate JSON, source ranges and receipts live under `docs/architecture/` for regeneration.
 - The Understand Anything graph is source-bound to its recorded commit. After source changes, regenerate it with `UNDERSTAND_NO_WORKTREE_REDIRECT=1` and update the graph-derived onboarding guide.
